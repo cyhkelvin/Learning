@@ -7,13 +7,8 @@ on:
   pull_request_review:
     types:
       - 'submitted'
-  pull_request:
-    types:
-      - 'opened'
-  issues:
-    types:
-      - 'opened'
-      - 'reopened'
+  # 免費額度限制（每分鐘 5 次）：不在開 PR／開 issue 時自動執行，
+  # 只在留言以 @gemini-cli 開頭時回應。改用付費方案後可恢復 pull_request、issues 觸發。
   issue_comment:
     types:
       - 'created'
