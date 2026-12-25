@@ -1,0 +1,43 @@
+name: Deploy Quartz site to GitHub Pages
+
+# 筆記在 content/，設定在 quartz.config.yaml；repo 不需要放 Quartz 原始碼。
+# PR：只建置，確認網站能成功產生。push 到 main：建置並部署到 GitHub Pages。
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # 完整歷史，用來取得筆記的建立與修改日期
+      - uses: quartz-community/action@v1
+        with:
+          quartz-version: 5.6.0 # 固定版本；升級前先讀 Quartz 的 upgrading 說明
+          upload-pages-artifact: ${{ github.event_name != 'pull_request' }}
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
