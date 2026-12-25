@@ -117,8 +117,10 @@ flowchart LR
 
 - **收**：工程、協定、影音 / 文字處理、agent、model、軟體架構。
 - **不收**：小說創作、房價、投資、旅遊等私人內容。
-- **專案知識先不放**，之後以 `cases/` 案例形式加入。
-- **職缺相關內容一律去識別化**；`index.md` 的 AI 工程技能地圖要重寫成不含職缺的版本。
+- **職缺與個人資訊一律不進這個 repo**（含去識別化版本）。求職、職缺、履歷、個人經歷等內容由擁有者另用 private repo 管理。
+- `index.md` 的 AI 工程技能地圖重寫成純技能版本，不含任何職缺或公司資訊。
+- **專案知識先不放**，之後以 `cases/` 加入；案例只寫技術情境與做法，不含公司、客戶、個人資訊。
+- 這是公開 repo：任何 PR 若出現個人或職缺資訊，視為「必改」。
 
 ### 3.5 網站技術
 
@@ -147,7 +149,7 @@ repo 尚未開始重構，以下是現有 67 個檔案的去向：
 | `solutions/keycloak.md` | 身分驗證 | infra（概念連 system_design auth） |
 | `career_development/README.md` | 程式 / 設計 / 開發概念索引 | 拆入 system_design 與 foundations |
 | `career_development/interview_practice/` + `leetcode` submodule | 刷題 | foundations/algorithms；submodule 改外部連結 |
-| `career_development/job_positions.md`、`position_division.md`、`resources/data_job_*` | 職缺、職位分工 | 不上網站（之後去識別化） |
+| `career_development/job_positions.md`、`position_division.md`、`resources/data_job_*`（3 張圖） | 職缺、職位分工 | **移出此 repo**（擁有者備份到 private repo 後刪除） |
 | `resources/*.png` 其他 | 圖片 | 跟著所屬筆記搬 |
 | `README.md` 連結清單 | 外部 repo 書籤 | resources |
 
@@ -165,7 +167,7 @@ repo 尚未開始重構，以下是現有 67 個檔案的去向：
 | 步驟 | 內容 | 狀態 |
 |---|---|---|
 | 0 | 規劃與架構定案 | ✅ 完成（見 issue #1 留言） |
-| 0.5 | Claude / Gemini 的 GitHub 權限打通、本交接文件 | 🔄 進行中 |
+| 0.5 | Claude / Gemini 的 GitHub 權限打通、本交接文件、Gemini 設定檔 | 🔄 進行中（Claude 已可 push；Gemini 設定中） |
 | 1 | Quartz v4 + GitHub Actions 部署 | ⏳ |
 | 2 | 重構 repo（`content/` 結構、舊檔搬移、模板） | ⏳ |
 | 3 | `index.md` 與各主線 roadmap、匯入初稿 | ⏳ |
@@ -174,8 +176,9 @@ repo 尚未開始重構，以下是現有 67 個檔案的去向：
 ## 6. 未決事項
 
 1. Quartz 放在 repo 根目錄（筆記在 `content/`）還是另開子資料夾？Claude 傾向根目錄，維持 Quartz 預設結構、升級較簡單。
-2. `career_development/job_positions.md` 等職缺檔：留在 repo 但排除於網站（Quartz `ignorePatterns`），還是移到 private repo？
-3. Gemini 的初步意見尚未併入本文件（待擁有者提供後整理）。
+2. 職缺檔刪除後仍留在 git 歷史裡。若要徹底移除，需要改寫歷史並 force push（不可逆，由擁有者決定）。
+3. `cases/` 的去識別化標準：具體到什麼程度算「不含個人資訊」，待擁有者確認。
+4. Gemini 的初步意見尚未併入本文件（待擁有者提供後整理）。
 
 ## 7. 請 Gemini 優先 review 的點
 
@@ -184,6 +187,7 @@ repo 尚未開始重構，以下是現有 67 個檔案的去向：
 3. **筆記規則**：frontmatter 欄位與四種模板是否足以支撐 roadmap 和圖譜？
 4. **技術選型**：Quartz v4 是否適合（中文搜尋、Mermaid、GitHub Pages）？
 5. **執行順序**：步驟 1–4 的拆法和 PR 粒度是否合理？
+6. **隱私**：每次 review 都檢查有沒有個人、職缺、公司或客戶資訊進到 repo。
 
 ## 8. 參考
 
