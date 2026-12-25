@@ -3,3 +3,6 @@
 !.gemini/styleguide.md
 !.gemini/config.yaml
 gha-creds-*.json
+
+# 本機建置 Quartz 網站的暫存資料夾
+.quartz-build/
