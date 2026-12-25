@@ -1,0 +1,14 @@
+# Quartz 網站設定：只寫和預設值不同的部分，其餘沿用 Quartz 的 default。
+# 說明：https://quartz.jzhao.xyz/configuration
+extends: default
+configuration:
+  pageTitle: AI Engineer 學習地圖
+  locale: zh-TW
+  baseUrl: cyhkelvin.github.io/Learning
+  analytics: null # 不使用網站分析
+plugins:
+  - source: "@quartz-community/footer"
+    options:
+      links:
+        GitHub: https://github.com/cyhkelvin/Learning
+        Discord Community: null
