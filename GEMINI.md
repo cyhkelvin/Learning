@@ -5,6 +5,8 @@
 ## 專案
 把這個學習筆記 repo 重構成 AI Engineer roadmap + 知識圖譜網站（Quartz v4，部署在 GitHub Pages）。主 issue：#1。
 
+[Quartz v4](https://quartz.jzhao.xyz/) 是開源的靜態網站產生器：把一個資料夾的 Markdown 筆記轉成網站，支援 `[[wikilink]]` 互連，內建知識圖譜視圖、反向連結（backlinks）、全文搜尋與 Mermaid 圖表。本 repo 用它把筆記建成網站，透過 GitHub Actions 部署到 GitHub Pages。
+
 ## 分工
 - **擁有者**：提出需求、最終審核與 merge。
 - **Claude**：規劃、實作、開 PR、整合意見。

@@ -124,7 +124,7 @@ flowchart LR
 
 ### 3.5 網站技術
 
-- **Quartz v4**：Markdown、wikilink、知識圖譜、backlinks、全文搜尋、Mermaid。
+- **Quartz v4**：[Quartz v4](https://quartz.jzhao.xyz/) 是開源的靜態網站產生器：把一個資料夾的 Markdown 筆記轉成網站，支援 `[[wikilink]]` 互連，內建知識圖譜視圖、反向連結（backlinks）、全文搜尋與 Mermaid 圖表。本 repo 用它把筆記建成網站，透過 GitHub Actions 部署到 GitHub Pages。
 - GitHub Actions 部署，Pages source 設為 GitHub Actions（尚未設定）。
 
 ## 4. repo 現況（2026-12-25，`main` @ `cd28c78`）

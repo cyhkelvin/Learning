@@ -2,6 +2,8 @@
 
 這個 repo 主要是 Markdown 筆記與 Quartz 網站設定。請依下列重點 review，並使用繁體中文留言。
 
+> [Quartz v4](https://quartz.jzhao.xyz/) 是開源的靜態網站產生器：把一個資料夾的 Markdown 筆記轉成網站，支援 `[[wikilink]]` 互連，內建知識圖譜視圖、反向連結（backlinks）、全文搜尋與 Mermaid 圖表。本 repo 用它把筆記建成網站，透過 GitHub Actions 部署到 GitHub Pages。
+
 ## 隱私（最高優先）
 - 公開 repo：任何個人資訊、求職或職缺內容、履歷、公司或客戶名稱，一律標為 Critical。
 
