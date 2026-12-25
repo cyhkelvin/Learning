@@ -1,0 +1,5 @@
+# Gemini CLI local/runtime files (keep reviewer config tracked)
+.gemini/*
+!.gemini/styleguide.md
+!.gemini/config.yaml
+gha-creds-*.json
