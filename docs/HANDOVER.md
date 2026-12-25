@@ -31,7 +31,7 @@ flowchart LR
   C3 --> U2[擁有者審核<br/>merge]
 ```
 
-- 一個步驟一個 PR，不直接改 `main`。
+- 一個 epic 子項目一個 PR，後續修正推到同一個 PR，不直接改 `main`。工作規則見 [`CLAUDE.md`](../CLAUDE.md)。
 - Gemini 的意見請具體指出檔案與段落，並分成「必改 / 建議 / 疑問」三級，方便 Claude 整理。
 - 有爭議的決策以擁有者為準；Claude 會把各方意見整理成選項給擁有者決定。
 
@@ -50,6 +50,9 @@ flowchart TB
   INFRA["Infra / DevOps（平台層）<br/>怎麼跑：container、k8s、監控"]
   F --> T
   SD -.-> T
+  LAB["Lab（研究中）"]
+  A -.-> LAB
+  APP -.-> LAB
   T -.-> INFRA
 ```
 
@@ -59,6 +62,8 @@ flowchart TB
 | 概念層 | `system_design/` | 微服務 vs 元件串接、DB 選型、一致性 / 可用性 / 持久性、cache、queue、通訊協定選擇 | 情境 → 選項 → 取捨 |
 | 技術主線 | `data/` → `model/` → `agent/` → `app_design/` | 技術比較、成本、結果驗證 | 用什麼、效果如何 |
 | 平台層 | `infra/` | container、k8s、CI/CD、監控、IaC、media server（之後可分出 mlops） | 怎麼跑起來 |
+| Lab | `lab/` | 研究中、結論未定的內容 | 成熟後把結論移到主線 |
+| 其他 | `cases/`、`resources/` | 案例、外部連結書籤 | 案例連回用到的節點 |
 
 **為什麼這樣分（擁有者明確要求，請勿合併）：**
 - **概念層和技術主線分開**：概念層只講「為什麼選」（例：微服務的好壞、PostgreSQL vs MySQL 的 schema 決策）；技術主線講「用什麼、成本、驗證結果」（例：各家 ASR 的準確率、延遲、價格）。
@@ -99,10 +104,10 @@ flowchart LR
   ```yaml
   ---
   title: ASR 微服務
-  track: model          # foundations / system_design / data / model / agent / app_design / infra / cases
+  track: model          # foundations / system_design / data / model / agent / app_design / infra / lab / cases / resources
   stage: speech         # 該主線內的階段或分支
   type: tech            # concept / tech / scene / case
-  prereq: [audio-basics]  # 決定 roadmap 順序
+  prereq: [model/speech/traditional-asr]  # 從 content/ 起算的路徑； 決定 roadmap 順序
   status: draft         # draft / learning / mastered
   tags: [asr, microservice]
   sources: []
@@ -110,7 +115,7 @@ flowchart LR
   ```
 
 - `prereq` 決定 roadmap 順序（每條主線的 index 用 Mermaid 畫）；`[[wikilink]]` 形成知識圖譜。
-- 四種模板：**concept**（情境 → 選項 → 取捨 → 何時選）、**tech**（比較表、成本、驗證方式）、**scene**（限制條件 → 元件組合 → 設定）、**case**（之後才加，連回用到的節點）。
+- 四種模板：**concept**（情境 → 選項 → 取捨 → 何時選）、**tech**（比較表、成本、驗證方式）、**scene**（限制條件 → 元件組合 → 設定）、**case**（連回用到的節點）。模板檔在 `templates/`。
 - 一份混合多層的舊整理要按層拆開。例：影音串流整理拆成 `system_design/streaming-protocols.md`、`data/media/formats-and-ingest.md`、`infra/media-server.md`、`app_design/camera-web-monitoring.md`。
 
 ### 3.4 範圍
@@ -119,75 +124,63 @@ flowchart LR
 - **不收**：小說創作、房價、投資、旅遊等私人內容。
 - **職缺與個人資訊一律不進這個 repo**（含去識別化版本）。求職、職缺、履歷、個人經歷等內容由擁有者另用 private repo 管理。
 - `index.md` 的 AI 工程技能地圖重寫成純技能版本，不含任何職缺或公司資訊。
-- **專案知識先不放**，之後以 `cases/` 加入；案例只寫技術情境與做法，不含公司、客戶、個人資訊。
+- **專案知識**放在 `cases/`（已完成）或 `lab/`（研究中），只收公開專案；案例只寫技術情境與做法，不含公司、客戶、個人資訊。
 - 這是公開 repo：任何 PR 若出現個人或職缺資訊，視為「必改」。
 
 ### 3.5 網站技術
 
-- **Quartz v4**：[Quartz v4](https://quartz.jzhao.xyz/) 是開源的靜態網站產生器：把一個資料夾的 Markdown 筆記轉成網站，支援 `[[wikilink]]` 互連，內建知識圖譜視圖、反向連結（backlinks）、全文搜尋與 Mermaid 圖表。本 repo 用它把筆記建成網站，透過 GitHub Actions 部署到 GitHub Pages。
-- GitHub Actions 部署，Pages source 設為 GitHub Actions（尚未設定）。
+- **Quartz v5**：[Quartz v5](https://quartz.jzhao.xyz/) 是開源的靜態網站產生器：把一個資料夾的 Markdown 筆記轉成網站，支援 `[[wikilink]]` 互連，內建知識圖譜視圖、反向連結（backlinks）、全文搜尋與 Mermaid 圖表。本 repo 用它把筆記建成網站，透過 GitHub Actions 部署到 GitHub Pages。
+- GitHub Actions 部署，Pages source 設為 GitHub Actions（已設定）。Quartz 本體不放進 repo，建置時才下載 v5.6.0。
 
-## 4. repo 現況（2026-12-25，`main` @ `cd28c78`）
+## 4. repo 現況（2026-12-25）
 
-repo 尚未開始重構，以下是現有 67 個檔案的去向：
+重構後的結構：
 
-| 現有 | 內容 | 去向 |
-|---|---|---|
-| `languages/python`、`cplusplus`、`markdown`、`bash/`（awk、curl、shell、vim） | 語言與工具 | foundations |
-| `languages/sql/` | SQL、PostgreSQL | foundations（連到 system_design 的 DB 選型） |
-| `languages/bash/ffmpeg.md` | FFmpeg | data/media |
-| `statistics/` | 統計 ch1–ch7 | foundations |
-| `machine_learning/speech/`、`solutions/speech.md` | Kaldi、diarization、傳統 ASR | model/speech |
-| `machine_learning/vision/`、`solutions/vision.md` | 偵測、追蹤、optical flow | model/vision |
-| `machine_learning/NLP/` | TF-IDF → SVM → LSTM → BERT | model/text |
-| `machine_learning/models.md`、`papers.md` | 模型與論文連結 | model |
-| `machine_learning/datasets.md`、`speech/datasets.md` | 資料集 | data/取得 |
-| `machine_learning/nvidia/` | TAO、DeepStream | infra/mlops（DeepStream 連 app_design） |
-| `machine_learning/google_colab`、`kaggle_try` | 環境、競賽 | foundations |
-| `workplace/docker`、`linux`、`jetson`、`windows/wsl`、`README` | 容器、系統、邊緣裝置 | infra |
-| `workplace/git`、`vscode`、`conda`、`encode.md` | 開發工具、字元編碼 | foundations |
-| `solutions/keycloak.md` | 身分驗證 | infra（概念連 system_design auth） |
-| `career_development/README.md` | 程式 / 設計 / 開發概念索引 | 拆入 system_design 與 foundations |
-| `career_development/interview_practice/` + `leetcode` submodule | 刷題 | foundations/algorithms；submodule 改外部連結 |
-| `career_development/job_positions.md`、`position_division.md`、`resources/data_job_*`（3 張圖） | 職缺、職位分工 | **移出此 repo**（擁有者備份到 private repo 後刪除） |
-| `resources/*.png` 其他 | 圖片 | 跟著所屬筆記搬 |
-| `README.md` 連結清單 | 外部 repo 書籤 | resources |
+| 路徑 | 內容 |
+|---|---|
+| `content/` | 全部筆記，每層有一篇 `index.md`（學習順序圖、筆記表、還沒寫的主題） |
+| `templates/` | 四種筆記模板 |
+| `docs/`、`CLAUDE.md`、`GEMINI.md`、`.gemini/` | 協作文件 |
+| `career_development/` | 只剩等待備份後刪除的檔案（[#12](https://github.com/cyhkelvin/Learning/issues/12)） |
 
-另有一批**整理在 Claude 端、尚未進 repo** 的初稿（Gemini 看不到原檔，會由 Claude 轉成 Markdown 放進 PR）：
+舊檔案的去向：
 
-- system_design：系統設計概念、軟體架構師準備、架構與 C4（剝除專案內容）、資料庫型態比較、大數據平台比較、用戶識別與防刷、串流協定選擇
-- data：影音格式與收錄、資料授權與內容保護
-- model：地端 LLM 部署比較、本地模型比較、本機影像生成（sd.cpp）
-- agent：AI Agent roadmap、harness 比較（Hermes / pi / Claude Code / smolagents）、權限與沙箱
-- infra：media server（MediaMTX、FFmpeg）
-- app_design：攝影機畫面上網頁
+| 原本 | 現在 |
+|---|---|
+| `languages/` | `content/foundations/`；FFmpeg 移到 `content/data/media/` |
+| `statistics/` | `content/foundations/statistics/` |
+| `machine_learning/` | `content/model/`；資料集移到 `content/data/`，NVIDIA 移到 `content/infra/` |
+| `solutions/` | 併入 `content/model/` 與 `content/infra/keycloak.md` |
+| `workplace/` | `content/infra/` 與 `content/foundations/tools/` |
+| `career_development/interview_practice/`、`leetcode` submodule | `content/foundations/algorithms.md`，submodule 改成外部連結 |
+| `README.md` 的連結清單 | `content/resources/index.md` |
+
+競賽輸入檔、課程簡報 PDF 與範例 notebook 已移除，需要時可從 git 歷史找回。
 
 ## 5. 步驟與進度
 
+進度以 [Epic #6](https://github.com/cyhkelvin/Learning/issues/6) 為準。
+
 | 步驟 | 內容 | 狀態 |
 |---|---|---|
-| 0 | 規劃與架構定案 | ✅ 完成（見 issue #1 留言） |
-| 0.5 | Claude / Gemini 的 GitHub 權限打通、本交接文件、Gemini 設定檔 | 🔄 進行中（Claude 已可 push；Gemini 設定中） |
-| 1 | Quartz v4 + GitHub Actions 部署 | ⏳ |
-| 2 | 重構 repo（`content/` 結構、舊檔搬移、模板） | ⏳ |
-| 3 | `index.md` 與各主線 roadmap、匯入初稿 | ⏳ |
-| 4 | 補齊 prereq 與 wikilink、上線 | ⏳ |
+| 1 | Quartz 與 GitHub Actions 部署 | 完成 |
+| 2 | 重構 repo：`content/` 結構、舊檔搬移、Lab、模板（#9、#16） | 完成 |
+| 3 | 首頁、各層 roadmap、匯入初稿（#10） | 完成 |
+| 4 | 補齊 prereq 與 wikilink、上線檢查（#11） | 上線後再確認一次 |
+| 5 | 刪除已備份的檔案（#12） | 等擁有者備份 |
 
 ## 6. 未決事項
 
-1. Quartz 放在 repo 根目錄（筆記在 `content/`）還是另開子資料夾？Claude 傾向根目錄，維持 Quartz 預設結構、升級較簡單。
-2. 職缺檔刪除後仍留在 git 歷史裡。若要徹底移除，需要改寫歷史並 force push（不可逆，由擁有者決定）。
-3. `cases/` 的去識別化標準：具體到什麼程度算「不含個人資訊」，待擁有者確認。
-4. Gemini 的初步意見尚未併入本文件（待擁有者提供後整理）。
+1. 第 5 步的檔案刪除後仍留在 git 歷史裡。若要徹底移除，需要改寫歷史並 force push（不可逆，由擁有者決定）。
+2. 筆記的 `status` 由誰、依什麼標準更新。
 
 ## 7. 請 Gemini 優先 review 的點
 
 1. **架構**：三層 + 先修的切法有沒有缺口或重疊？某主題該放哪層不清楚的，請舉例。
 2. **節點清單**：對 AI Engineer 來說，各主線有沒有漏掉的重要節點？
 3. **筆記規則**：frontmatter 欄位與四種模板是否足以支撐 roadmap 和圖譜？
-4. **技術選型**：Quartz v4 是否適合（中文搜尋、Mermaid、GitHub Pages）？
-5. **執行順序**：步驟 1–4 的拆法和 PR 粒度是否合理？
-6. **隱私**：每次 review 都檢查有沒有個人、職缺、公司或客戶資訊進到 repo。
+4. **技術選型**：Quartz v5 是否適合（中文搜尋、Mermaid、GitHub Pages）？
+5. **隱私**：每次 review 都檢查有沒有個人、職缺、公司或客戶資訊進到 repo。
 
 ## 8. 參考
 
