@@ -13,6 +13,7 @@ AI Engineer 的學習 roadmap 與知識圖譜。
 | [`content/lab/`](content/lab/index.md) | 研究中、結論未定 |
 | [`content/cases/`](content/cases/index.md) | 實際案例 |
 | [`content/resources/`](content/resources/index.md) | 外部連結書籤 |
+| [`buffer/`](buffer/README.md) | 每月技術月報，讀過並決定後才納入網站 |
 
 新增筆記時，複製 [`templates/`](templates) 裡的模板；寫法與協作規則見 [CLAUDE.md](CLAUDE.md)。
 
