@@ -10,6 +10,9 @@ sources:
   - https://mermaid.js.org/
   - https://excalidraw.com/
   - https://jsoncanvas.org/
+  - https://github.com/anthropics/skills/tree/main/skills/frontend-design
+  - https://github.com/pbakaus/impeccable
+  - https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines
 ---
 
 想讓 AI 把一段抽象內容變成好懂的圖，網路上有很多 skill 可以裝。直接裝來試很容易被漂亮的範例誤導，所以先定義「要什麼」，再比較。
@@ -39,6 +42,18 @@ flowchart LR
 
 最重要的教訓是**盲測**：產圖的那一方不能看到評分標準與目標圖。每組只試了一次，結果還不能當定論。
 
+## 改善網站外觀的 skill
+
+2026-12-26 調整這個網站的版面時，讀過三個候選 skill 的內容。做法是把規則當檢查清單對照截圖，沒有安裝，也沒有執行它們的程式；沒有做盲測，所以只能說明「哪些規則用得上」，不能比較誰做得比較好。
+
+| skill | 授權 | 適合這個網站嗎 | 用上的規則 |
+|---|---|---|---|
+| impeccable | Apache-2.0 | 較適合：有專門給閱讀型網站的規則 | 標題上方的空白要比下方大、字重要分得出層級、文字對比至少 4.5:1 |
+| frontend-design | Apache-2.0 | 部分適合：重點是做出有特色的新頁面 | 裝飾要克制；分隔線要用來表達結構 |
+| web-design-guidelines | MIT | 部分適合：多數規則針對表單與互動 | 長內容要有處理方式，例如寬表格左右滑動 |
+
+結論：目前不需要安裝。網站的外觀由 Quartz 產生，要改的只有一個樣式檔，對照清單就夠了。中文行距、標題斷行這類問題，三個 skill 都沒有具體的規則（impeccable 只提醒要用中日韓文字測試），要自己看截圖判斷。
+
 ## 三種圖的格式
 
 | 格式 | 優點 | 缺點 | 適合 |
@@ -61,6 +76,6 @@ flowchart LR
 
 - [ ] 每組至少試三次，看結果穩不穩定
 - [ ] 換一份不同類型的內容，確認結論仍然成立
-- [ ] 找整理知識架構與改善網站外觀的 skill，見 [issue #18](https://github.com/cyhkelvin/Learning/issues/18)
+- [ ] 找整理知識架構與維運用的 skill，見 [issue #18](https://github.com/cyhkelvin/Learning/issues/18)
 
 架構圖的畫法原則見 [[system_design/c4-model|C4 模型]]。
