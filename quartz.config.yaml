@@ -7,6 +7,27 @@ configuration:
   baseUrl: cyhkelvin.github.io/Learning
   analytics: null # 不使用網站分析
 plugins:
+  # 左側選單：第一層依學習順序排列，其餘依標題。分組標題在 quartz/styles/custom.scss。
+  # 新增第一層資料夾時，兩個檔案都要改；沒列到的資料夾會排在最後。
+  # sortFn 寫成字串是 explorer 目前可接受、但文件沒有列出的用法，升級 Quartz 版本時要重新確認。
+  - source: "@quartz-community/explorer"
+    options:
+      sortFn: |
+        (a, b) => {
+          const order = [
+            "foundations", "system_design",
+            "data", "model", "agent", "app_design",
+            "infra",
+            "cases", "lab", "resources",
+          ]
+          const rank = (n) => {
+            const i = n.slugSegments.length === 1 ? order.indexOf(n.slugSegment) : -1
+            return i === -1 ? order.length : i
+          }
+          if (rank(a) !== rank(b)) return rank(a) - rank(b)
+          if (a.isFolder !== b.isFolder) return a.isFolder ? -1 : 1
+          return a.displayName.localeCompare(b.displayName, undefined, { numeric: true, sensitivity: "base" })
+        }
   - source: "@quartz-community/footer"
     options:
       links:

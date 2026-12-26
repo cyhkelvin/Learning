@@ -27,6 +27,8 @@
 | `content/resources/` | 外部連結書籤 |
 | `templates/` | 四種筆記模板，不會出現在網站上 |
 
+左側選單的順序在 `quartz.config.yaml`，分組標題在 `quartz/styles/custom.scss`；新增第一層資料夾時兩邊都要改。
+
 概念層、主線、平台層不要合併。一份內容混了好幾層時，拆成多篇再互相連結。
 
 ## 寫筆記
