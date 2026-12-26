@@ -1,0 +1,20 @@
+@use "./variables.scss" as *;
+
+// 左側選單的分組標題，加在每組第一個資料夾上方。順序在 quartz.config.yaml 的 sortFn。
+$explorer-groups: (
+  "foundations": "程式設計",
+  "data": "技術主線",
+  "infra": "平台與維運",
+  "cases": "實作與資源",
+);
+
+@each $folder, $label in $explorer-groups {
+  .explorer-ul > li:has(> .folder-container[data-folderpath="#{$folder}/index"])::before {
+    content: "#{$label}";
+    display: block;
+    margin: 0.9rem 0 0.2rem;
+    color: var(--gray);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+}

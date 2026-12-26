@@ -165,12 +165,11 @@ flowchart LR
 | 2 | 重構 repo：`content/` 結構、舊檔搬移、Lab、模板（#9、#16） | 完成 |
 | 3 | 首頁、各層 roadmap、匯入初稿（#10） | 完成 |
 | 4 | 補齊 prereq 與 wikilink、上線檢查（#11） | 完成 |
-| 5 | 刪除已備份的檔案（[#12](https://github.com/cyhkelvin/Learning/issues/12)） | 完成；是否改寫 git 歷史待決定 |
+| 5 | 刪除已備份的檔案（[#12](https://github.com/cyhkelvin/Learning/issues/12)） | 完成；擁有者決定不改寫 git 歷史 |
 
 ## 6. 未決事項
 
-1. 第 5 步的檔案刪除後仍留在 git 歷史裡。若要徹底移除，需要改寫歷史並 force push（不可逆，由擁有者決定）。
-2. 筆記的 `status` 由誰、依什麼標準更新。
+1. 筆記的 `status` 由誰、依什麼標準更新。
 
 ## 7. 請 Gemini 優先 review 的點
 
