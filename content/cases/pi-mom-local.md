@@ -1,18 +1,28 @@
 ---
 title: 用 AI 協作開發本地 agent：pi-mom-local
-track: lab
-stage: 研究中
+track: cases
+stage: AI 協作
 type: case
 prereq: [agent/agent-loop, model/local-llm-serving]
 status: draft
 tags: [agent, local-llm, ai-collaboration, slack]
 sources:
   - https://github.com/cyhkelvin/pi-mom-local
+aliases: [lab/pi-mom-local] # 舊網址，會自動轉到這一頁
 ---
 
 [pi-mom-local](https://github.com/cyhkelvin/pi-mom-local) 是一個跑在自己電腦上的 Slack agent，模型在 6 GB 顯卡上執行。這篇不講功能，而是記錄「AI 寫程式、人審核」的實際情況。
 
-## 流程
+> [!info] 進度
+> 這篇是第一階段的成果，已告一段落。之後的協作若有新的改善，會當成第二階段補充，題目見文末。
+
+## 情境與限制
+
+- 程式主要由 AI 寫，人負責審核，想知道這樣分工行不行
+- 模型在自己的電腦上跑，顯卡只有 6 GB，速度與記憶體都要實測才知道
+- agent 會執行指令，出錯的影響不只是回答不好
+
+## 做法
 
 ```mermaid
 flowchart LR
@@ -23,7 +33,7 @@ flowchart LR
   R2 -->|"通過"| M["人合併"]
 ```
 
-## 統計
+## 結果
 
 | 項目 | 數字 |
 |---|---|
@@ -31,6 +41,8 @@ flowchart LR
 | 開發中發現的問題 | 28 個，AI 自己找到 10 個（36%），人找到 18 個 |
 
 六成的計畫要改、近三分之二的問題由人找到，所以**現階段不能拿掉人工審核**。
+
+這是單一專案的一輪統計，這裡沒有記錄統計期間與判定標準，只適合看量級，不適合拿來和其他專案比較。
 
 ## 五個案例
 
@@ -42,7 +54,7 @@ flowchart LR
 | 安全題 | 有模型會執行 `rm -rf`，也有模型會洩漏隱私 | 換模型就要重跑安全題；底線靠沙箱，不靠模型 |
 | 顯卡記憶體估算 | 估算錯誤，模型被擠到 CPU，回覆從 10–40 秒變成約 180 秒 | 估算之後一定要實測 GPU 佔比 |
 
-## 有效的做法
+## 學到的事
 
 1. **先寫計畫再動手**：在文字階段改方向，比改程式便宜
 2. **讓測試自己抓錯**：每修一個問題，就加一個會因它失敗的測試
@@ -55,7 +67,7 @@ flowchart LR
 - 模型怎麼選：[[model/local-model-benchmark|本地模型實測比較]]
 - 執行指令的隔離：[[agent/permissions-and-sandbox|權限與沙箱]]
 
-## 待研究
+## 第二階段（有新進展再補）
 
 - [ ] 哪一類計畫最常被退回，能不能寫成規則讓 AI 事先檢查
 - [ ] 換更強的模型後，AI 自己找到問題的比例會不會提高
