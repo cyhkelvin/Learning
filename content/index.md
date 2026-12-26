@@ -19,20 +19,21 @@ title: AI Engineer 學習地圖
 
 ```mermaid
 flowchart TB
-  F["Foundations（先修）<br/>程式語言、統計、演算法"]
-  SD["System design（概念層）<br/>為什麼選：決策與取捨"]
+  F["Foundations<br/>先修：語言、統計、演算法"]
+  SD["System design<br/>概念層：為什麼選"]
   subgraph T["技術主線：比較、成本、結果驗證"]
     direction LR
     D["Data"] --> M["Model"] --> A["Agent"] --> APP["App design"]
   end
-  LAB["Lab（研究中）<br/>結論未定的內容"]
-  INFRA["Infra / DevOps（平台層）<br/>怎麼跑：安裝、設定、維運"]
+  LAB["Lab<br/>研究中：結論未定"]
+  INFRA["Infra / DevOps<br/>平台層：怎麼跑"]
   F --> T
   SD -.-> T
-  A -.-> LAB
-  APP -.-> LAB
+  T -.-> LAB
   T -.-> INFRA
 ```
+
+主線由左到右依序學習。Lab 的題目主要來自 Agent 與 App design。
 
 | 層 | 回答什麼問題 | 目前有的內容 |
 |---|---|---|
