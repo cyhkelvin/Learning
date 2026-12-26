@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="t d">
+  <title id="t">Context 滿了，先清哪裡？</title>
+  <desc id="d">Context 由固定內容、對話、舊的工具結果與目前的工作組成；舊的工具結果通常占最多。四種處理方式：清除、摘要、寫到外面、交給子 agent。</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8a97a8"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#2f6fde"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#c9620a"/></marker>
+  </defs>
+  <style>text{font-family:"Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:18px;fill:#1f2a37}</style>
+  <rect width="960" height="500" rx="16" fill="#ffffff"/>
+  <text x="32" y="46" text-anchor="start" style="font-size:26px" font-weight="700">Context 滿了，先清哪裡？</text>
+  <rect x="32" y="76" width="144" height="64" rx="8" fill="#e8f0fe" stroke="#2f6fde" stroke-width="2"/>
+  <text x="104.0" y="114.5" text-anchor="middle" font-weight="700">規則與工具</text>
+  <rect x="182" y="76" width="164" height="64" rx="8" fill="#e8f0fe" stroke="#2f6fde" stroke-width="2"/>
+  <text x="264.0" y="114.5" text-anchor="middle" font-weight="700">對話</text>
+  <rect x="352" y="76" width="390" height="64" rx="8" fill="#fdeedd" stroke="#c9620a" stroke-width="2"/>
+  <text x="547.0" y="114.5" text-anchor="middle" font-weight="700">舊的工具結果</text>
+  <rect x="748" y="76" width="174" height="64" rx="8" fill="#e0f4f1" stroke="#0f7f74" stroke-width="2"/>
+  <text x="835.0" y="114.5" text-anchor="middle" font-weight="700">正在做的事</text>
+  <text x="550" y="170" style="fill:#c9620a" text-anchor="middle" font-weight="500">通常最占空間，而且多半用不到了</text>
+  <rect x="32" y="200" width="212" height="232" rx="12" fill="#ffffff" stroke="#8a97a8" stroke-width="1.5"/>
+  <circle cx="60" cy="230" r="15" fill="#2f6fde"/>
+  <text x="60" y="236" text-anchor="middle" style="font-size:17px;fill:#ffffff" font-weight="700">1</text>
+  <text x="84" y="237" text-anchor="start" style="font-size:20px" font-weight="700">清除</text>
+  <text x="138" y="410" text-anchor="middle" style="font-size:17px;fill:#5b6776">只留「讀過什麼」</text>
+  <rect x="260" y="200" width="212" height="232" rx="12" fill="#ffffff" stroke="#8a97a8" stroke-width="1.5"/>
+  <circle cx="288" cy="230" r="15" fill="#2f6fde"/>
+  <text x="288" y="236" text-anchor="middle" style="font-size:17px;fill:#ffffff" font-weight="700">2</text>
+  <text x="312" y="237" text-anchor="start" style="font-size:20px" font-weight="700">摘要</text>
+  <text x="366" y="410" text-anchor="middle" style="font-size:17px;fill:#5b6776">用重點開新的對話</text>
+  <rect x="488" y="200" width="212" height="232" rx="12" fill="#ffffff" stroke="#8a97a8" stroke-width="1.5"/>
+  <circle cx="516" cy="230" r="15" fill="#2f6fde"/>
+  <text x="516" y="236" text-anchor="middle" style="font-size:17px;fill:#ffffff" font-weight="700">3</text>
+  <text x="540" y="237" text-anchor="start" style="font-size:20px" font-weight="700">寫到外面</text>
+  <text x="594" y="410" text-anchor="middle" style="font-size:17px;fill:#5b6776">需要時再讀回來</text>
+  <rect x="716" y="200" width="212" height="232" rx="12" fill="#ffffff" stroke="#8a97a8" stroke-width="1.5"/>
+  <circle cx="744" cy="230" r="15" fill="#2f6fde"/>
+  <text x="744" y="236" text-anchor="middle" style="font-size:17px;fill:#ffffff" font-weight="700">4</text>
+  <text x="768" y="237" text-anchor="start" style="font-size:20px" font-weight="700">交給子 agent</text>
+  <text x="822" y="410" text-anchor="middle" style="font-size:17px;fill:#5b6776">只帶結論回來</text>
+  <rect x="52" y="262" width="172" height="40" rx="8" fill="#fdeedd" stroke="#c9620a" stroke-width="2"/>
+  <text x="138.0" y="288.1" text-anchor="middle" style="font-size:17px" font-weight="500">工具結果</text>
+  <path d="M138 306V334" fill="none" stroke="#8a97a8" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="98" y="340" width="80" height="36" rx="8" fill="#fdeedd" stroke="#c9620a" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="138.0" y="364.1" text-anchor="middle" style="font-size:17px" font-weight="500">讀過 A</text>
+  <rect x="280" y="262" width="172" height="40" rx="8" fill="#e8f0fe" stroke="#2f6fde" stroke-width="2"/>
+  <text x="366.0" y="288.1" text-anchor="middle" style="font-size:17px" font-weight="500">很長的對話</text>
+  <path d="M366 306V334" fill="none" stroke="#8a97a8" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="326" y="340" width="80" height="36" rx="8" fill="#e8f0fe" stroke="#2f6fde" stroke-width="2"/>
+  <text x="366.0" y="364.1" text-anchor="middle" style="font-size:17px" font-weight="500">重點</text>
+  <rect x="502" y="298" width="76" height="44" rx="8" fill="#e8f0fe" stroke="#2f6fde" stroke-width="2"/>
+  <text x="540.0" y="326.1" text-anchor="middle" style="font-size:17px" font-weight="500">對話</text>
+  <path d="M580 310H612" fill="none" stroke="#8a97a8" stroke-width="2.5" marker-end="url(#a)"/>
+  <path d="M612 332H582" fill="none" stroke="#8a97a8" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="616" y="298" width="72" height="44" rx="8" fill="#e0f4f1" stroke="#0f7f74" stroke-width="2"/>
+  <text x="652.0" y="326.1" text-anchor="middle" style="font-size:17px" font-weight="500">筆記</text>
+  <rect x="730" y="298" width="76" height="44" rx="8" fill="#e8f0fe" stroke="#2f6fde" stroke-width="2"/>
+  <text x="768.0" y="326.1" text-anchor="middle" style="font-size:17px" font-weight="500">主要</text>
+  <path d="M808 310H840" fill="none" stroke="#8a97a8" stroke-width="2.5" marker-end="url(#a)"/>
+  <path d="M840 332H810" fill="none" stroke="#8a97a8" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="844" y="280" width="72" height="80" rx="8" fill="#fdeedd" stroke="#c9620a" stroke-width="2"/>
+  <text x="880.0" y="314.6" text-anchor="middle" style="font-size:17px" font-weight="500">讀很多</text>
+  <text x="880.0" y="337.6" text-anchor="middle" style="font-size:17px;fill:#5b6776">另一桌</text>
+  <text x="480" y="470" style="fill:#0f7f74" text-anchor="middle" font-weight="500">先做 1，還不夠再做 2；3 和 4 適合長時間或大量閱讀的工作</text>
+</svg>

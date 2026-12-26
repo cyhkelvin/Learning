@@ -125,7 +125,7 @@ sources:
 | 要長時間當背景服務嗎？ | 是 | Ollama |
 | 願意記 CLI 參數嗎？ | 否 | Ollama 或 LM Studio |
 
-多人同時使用時改用 [vLLM](https://docs.vllm.ai/) 這類伺服器框架，把多個請求合成一批推論。
+多人同時使用時改用 vLLM 這類伺服器框架，把多個請求合成一批推論，見 [[model/inference-servers|推論伺服器比較]]。
 
 ## 起手指令
 

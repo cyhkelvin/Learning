@@ -56,4 +56,4 @@ flowchart LR
 - CI/CD
 - 監控：Prometheus 與 Grafana
 - 基礎設施即程式碼（IaC）
-- 模型伺服器 vLLM
+- 模型伺服器 vLLM 的架設與維運（比較見 [[model/inference-servers|推論伺服器比較]]）
