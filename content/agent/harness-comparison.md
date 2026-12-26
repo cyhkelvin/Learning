@@ -209,4 +209,4 @@ ShellBench 是第一份把 harness 當變數、大規模實測的 benchmark。Op
 | 安全 | prompt injection | 網頁、郵件、檔案裡的文字能不能操控 agent？ | 讀取不受信任內容和對外行動分開；限制對外網路；高風險動作要人確認 | 工具、安全 |
 | 安全 | 資料隱私與部署 | 資料能不能離開公司或境內？ | 本地模型、自架、log 去識別化 | 模型、執行環境 |
 
-安全項目的細節見 [[agent/permissions-and-sandbox|權限與沙箱]]；用 pi 做出的實例見 [[lab/pi-mom-local|用 AI 協作開發本地 agent]]。
+安全項目的細節見 [[agent/permissions-and-sandbox|權限與沙箱]]；用 pi 做出的實例見 [[cases/pi-mom-local|用 AI 協作開發本地 agent]]。
