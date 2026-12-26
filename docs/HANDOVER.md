@@ -141,7 +141,6 @@ flowchart LR
 | `content/` | 全部筆記，每層有一篇 `index.md`（學習順序圖、筆記表、還沒寫的主題） |
 | `templates/` | 四種筆記模板 |
 | `docs/`、`CLAUDE.md`、`GEMINI.md`、`.gemini/` | 協作文件 |
-| `career_development/` | 只剩等待備份後刪除的檔案（[#12](https://github.com/cyhkelvin/Learning/issues/12)） |
 
 舊檔案的去向：
 
@@ -167,7 +166,7 @@ flowchart LR
 | 2 | 重構 repo：`content/` 結構、舊檔搬移、Lab、模板（#9、#16） | 完成 |
 | 3 | 首頁、各層 roadmap、匯入初稿（#10） | 完成 |
 | 4 | 補齊 prereq 與 wikilink、上線檢查（#11） | 上線後再確認一次 |
-| 5 | 刪除已備份的檔案（#12） | 等擁有者備份 |
+| 5 | 刪除已備份的檔案（[#12](https://github.com/cyhkelvin/Learning/issues/12)） | 完成；是否改寫 git 歷史待決定 |
 
 ## 6. 未決事項
 
