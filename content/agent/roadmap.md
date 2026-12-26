@@ -58,7 +58,7 @@ flowchart LR
 - [ ] 寫一個 Skill 檔並讓 agent 正確使用
 - [ ] 用一個框架重做，寫下兩種做法的差異
 
-迴圈的設計細節見 [[agent/agent-loop|Agent loop 的設計]]，框架怎麼選見 [[agent/harness-comparison|Agent 框架比較]]。
+迴圈的設計細節見 [[agent/agent-loop|Agent loop 的設計]]，工具與協定見 [[agent/tool-calling|Tool calling]] 與 [[agent/mcp|MCP]]，框架怎麼選見 [[agent/harness-comparison|Agent 框架比較]]。
 
 ## ② 控制
 
@@ -112,6 +112,8 @@ flowchart LR
 - [ ] 花費或步數超過閾值會自動暫停並告警
 - [ ] 寫好一份事故 runbook 並演練過一次
 
+要記錄哪些欄位見 [[agent/observability|追蹤與成本]]，題目怎麼建見 [[model/llm-eval|LLM 評估]]。
+
 ## ④ 自我更新
 
 目標是讓 agent 從經驗中變好，但每一個「更新」都要經過 eval 與審核才生效。這三個月的實例都不動模型權重，只改外掛層。
@@ -136,7 +138,7 @@ flowchart LR
 - [ ] 每次更新都有 eval 紀錄，且可一鍵回滾
 - [ ] 有測試確認 agent 無法透過記憶或技能檔放寬自己的權限
 
-skill 的挑選與測試方法見 [[lab/skill-selection|Skill 選用]]。
+記憶怎麼設計見 [[agent/memory-and-context|記憶與 context 管理]]，skill 的挑選與測試方法見 [[lab/skill-selection|Skill 選用]]。
 
 ## 附錄：2026 年 8 月下旬到 11 月的 agent 事件
 

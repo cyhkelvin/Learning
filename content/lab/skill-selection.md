@@ -74,6 +74,7 @@ flowchart LR
 
 ## 待研究
 
+- [ ] 自己寫的[[lab/concept-diagram-skill|概念圖 skill]]也用同一套方法盲測
 - [ ] 每組至少試三次，看結果穩不穩定
 - [ ] 換一份不同類型的內容，確認結論仍然成立
 - [ ] 找整理知識架構與維運用的 skill，見 [issue #18](https://github.com/cyhkelvin/Learning/issues/18)

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="t d">
+  <title id="t">MCP 把 3 × 4 個串接，變成 3 ＋ 4 個</title>
+  <desc id="d">左邊沒有 MCP，3 個應用各自串接 4 個工具，共 12 條線；右邊有 MCP，兩邊各自接到共通協定，共 7 條線。</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8a97a8"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#2f6fde"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#c9620a"/></marker>
+  </defs>
+  <style>text{font-family:"Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:18px;fill:#1f2a37}</style>
+  <rect width="960" height="440" rx="16" fill="#ffffff"/>
+  <text x="32" y="46" text-anchor="start" style="font-size:26px" font-weight="700">MCP 把 3 × 4 個串接，變成 3 ＋ 4 個</text>
+  <rect x="32" y="72" width="436" height="340" rx="14" fill="#ffffff" stroke="#c9620a" stroke-width="1.5"/>
+  <text x="52" y="104" text-anchor="start" style="font-size:20px" font-weight="700">各接各的</text>
+  <path d="M178 164L338 143" fill="none" stroke="#c9620a" stroke-width="1.8"/>
+  <path d="M178 164L338 204" fill="none" stroke="#c9620a" stroke-width="1.8"/>
+  <path d="M178 164L338 265" fill="none" stroke="#c9620a" stroke-width="1.8"/>
+  <path d="M178 164L338 326" fill="none" stroke="#c9620a" stroke-width="1.8"/>
+  <path d="M178 232L338 143" fill="none" stroke="#c9620a" stroke-width="1.8"/>
+  <path d="M178 232L338 204" fill="none" stroke="#c9620a" stroke-width="1.8"/>
+  <path d="M178 232L338 265" fill="none" stroke="#c9620a" stroke-width="1.8"/>
+  <path d="M178 232L338 326" fill="none" stroke="#c9620a" stroke-width="1.8"/>
+  <path d="M178 300L338 143" fill="none" stroke="#c9620a" stroke-width="1.8"/>
+  <path d="M178 300L338 204" fill="none" stroke="#c9620a" stroke-width="1.8"/>
+  <path d="M178 300L338 265" fill="none" stroke="#c9620a" stroke-width="1.8"/>
+  <path d="M178 300L338 326" fill="none" stroke="#c9620a" stroke-width="1.8"/>
+  <rect x="52" y="141" width="126" height="46" rx="8" fill="#e8f0fe" stroke="#2f6fde" stroke-width="2"/>
+  <text x="115.0" y="170.1" text-anchor="middle" style="font-size:17px" font-weight="500">聊天工具</text>
+  <rect x="52" y="209" width="126" height="46" rx="8" fill="#e8f0fe" stroke="#2f6fde" stroke-width="2"/>
+  <text x="115.0" y="238.1" text-anchor="middle" style="font-size:17px" font-weight="500">編輯器</text>
+  <rect x="52" y="277" width="126" height="46" rx="8" fill="#e8f0fe" stroke="#2f6fde" stroke-width="2"/>
+  <text x="115.0" y="306.1" text-anchor="middle" style="font-size:17px" font-weight="500">自己的 agent</text>
+  <rect x="338" y="120" width="110" height="46" rx="8" fill="#f1f4f8" stroke="#8a97a8" stroke-width="2"/>
+  <text x="393.0" y="149.1" text-anchor="middle" style="font-size:17px" font-weight="500">資料庫</text>
+  <rect x="338" y="181" width="110" height="46" rx="8" fill="#f1f4f8" stroke="#8a97a8" stroke-width="2"/>
+  <text x="393.0" y="210.1" text-anchor="middle" style="font-size:17px" font-weight="500">GitHub</text>
+  <rect x="338" y="242" width="110" height="46" rx="8" fill="#f1f4f8" stroke="#8a97a8" stroke-width="2"/>
+  <text x="393.0" y="271.1" text-anchor="middle" style="font-size:17px" font-weight="500">瀏覽器</text>
+  <rect x="338" y="303" width="110" height="46" rx="8" fill="#f1f4f8" stroke="#8a97a8" stroke-width="2"/>
+  <text x="393.0" y="332.1" text-anchor="middle" style="font-size:17px" font-weight="500">檔案</text>
+  <text x="250" y="390" text-anchor="middle" style="font-size:19px;fill:#c9620a" font-weight="700">12 個串接，多一個工具就多 3 個</text>
+  <rect x="492" y="72" width="436" height="340" rx="14" fill="#ffffff" stroke="#0f7f74" stroke-width="1.5"/>
+  <text x="512" y="104" text-anchor="start" style="font-size:20px" font-weight="700">大家都講 MCP</text>
+  <path d="M638 164L674 164" fill="none" stroke="#0f7f74" stroke-width="2.5"/>
+  <path d="M638 232L674 232" fill="none" stroke="#0f7f74" stroke-width="2.5"/>
+  <path d="M638 300L674 300" fill="none" stroke="#0f7f74" stroke-width="2.5"/>
+  <path d="M754 143L798 143" fill="none" stroke="#0f7f74" stroke-width="2.5"/>
+  <path d="M754 204L798 204" fill="none" stroke="#0f7f74" stroke-width="2.5"/>
+  <path d="M754 265L798 265" fill="none" stroke="#0f7f74" stroke-width="2.5"/>
+  <path d="M754 326L798 326" fill="none" stroke="#0f7f74" stroke-width="2.5"/>
+  <rect x="674" y="124" width="80" height="222" rx="8" fill="#e0f4f1" stroke="#0f7f74" stroke-width="2"/>
+  <text x="714.0" y="228.1" text-anchor="middle" style="font-size:22px" font-weight="700">MCP</text>
+  <text x="714.0" y="257.8" text-anchor="middle" style="font-size:17px;fill:#5b6776">共通協定</text>
+  <rect x="512" y="141" width="126" height="46" rx="8" fill="#e8f0fe" stroke="#2f6fde" stroke-width="2"/>
+  <text x="575.0" y="170.1" text-anchor="middle" style="font-size:17px" font-weight="500">聊天工具</text>
+  <rect x="512" y="209" width="126" height="46" rx="8" fill="#e8f0fe" stroke="#2f6fde" stroke-width="2"/>
+  <text x="575.0" y="238.1" text-anchor="middle" style="font-size:17px" font-weight="500">編輯器</text>
+  <rect x="512" y="277" width="126" height="46" rx="8" fill="#e8f0fe" stroke="#2f6fde" stroke-width="2"/>
+  <text x="575.0" y="306.1" text-anchor="middle" style="font-size:17px" font-weight="500">自己的 agent</text>
+  <rect x="798" y="120" width="110" height="46" rx="8" fill="#f1f4f8" stroke="#8a97a8" stroke-width="2"/>
+  <text x="853.0" y="149.1" text-anchor="middle" style="font-size:17px" font-weight="500">資料庫</text>
+  <rect x="798" y="181" width="110" height="46" rx="8" fill="#f1f4f8" stroke="#8a97a8" stroke-width="2"/>
+  <text x="853.0" y="210.1" text-anchor="middle" style="font-size:17px" font-weight="500">GitHub</text>
+  <rect x="798" y="242" width="110" height="46" rx="8" fill="#f1f4f8" stroke="#8a97a8" stroke-width="2"/>
+  <text x="853.0" y="271.1" text-anchor="middle" style="font-size:17px" font-weight="500">瀏覽器</text>
+  <rect x="798" y="303" width="110" height="46" rx="8" fill="#f1f4f8" stroke="#8a97a8" stroke-width="2"/>
+  <text x="853.0" y="332.1" text-anchor="middle" style="font-size:17px" font-weight="500">檔案</text>
+  <text x="710" y="390" text-anchor="middle" style="font-size:19px;fill:#0f7f74" font-weight="700">7 個串接，多一個工具只多 1 個</text>
+</svg>

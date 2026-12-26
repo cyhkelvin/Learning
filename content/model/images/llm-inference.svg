@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img" aria-labelledby="t d">
+  <title id="t">LLM 推論：先一次讀完，再一個字一個字寫</title>
+  <desc id="d">Prefill 一次處理全部輸入並把 K、V 寫進 KV cache，得到第一個輸出；Decode 每次讀取 KV cache，產生一個 token，再把它的 K、V 接到後面。</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8a97a8"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#2f6fde"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#c9620a"/></marker>
+  </defs>
+  <style>text{font-family:"Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:18px;fill:#1f2a37}</style>
+  <rect width="960" height="480" rx="16" fill="#ffffff"/>
+  <text x="32" y="46" text-anchor="start" style="font-size:26px" font-weight="700">LLM 推論：先一次讀完，再一個字一個字寫</text>
+  <rect x="32" y="72" width="436" height="232" rx="14" fill="#f8fbff" stroke="#2f6fde" stroke-width="1.5"/>
+  <rect x="492" y="72" width="436" height="232" rx="14" fill="#fffaf4" stroke="#c9620a" stroke-width="1.5"/>
+  <text x="52" y="104" text-anchor="start" style="font-size:20px;fill:#2f6fde" font-weight="700">Prefill　讀輸入</text>
+  <text x="52" y="130" text-anchor="start" style="font-size:17px;fill:#5b6776">決定第一個字要等多久（TTFT）</text>
+  <text x="512" y="104" text-anchor="start" style="font-size:20px;fill:#c9620a" font-weight="700">Decode　寫輸出</text>
+  <text x="512" y="130" text-anchor="start" style="font-size:17px;fill:#5b6776">決定後面每個字多快（TPOT）</text>
+  <rect x="52" y="168" width="60" height="40" rx="8" fill="#e8f0fe" stroke="#2f6fde" stroke-width="2"/>
+  <text x="82.0" y="194.1" text-anchor="middle" style="font-size:17px" font-weight="500">今天</text>
+  <rect x="118" y="168" width="60" height="40" rx="8" fill="#e8f0fe" stroke="#2f6fde" stroke-width="2"/>
+  <text x="148.0" y="194.1" text-anchor="middle" style="font-size:17px" font-weight="500">天氣</text>
+  <rect x="52" y="216" width="60" height="40" rx="8" fill="#e8f0fe" stroke="#2f6fde" stroke-width="2"/>
+  <text x="82.0" y="242.1" text-anchor="middle" style="font-size:17px" font-weight="500">真</text>
+  <rect x="118" y="216" width="60" height="40" rx="8" fill="#e8f0fe" stroke="#2f6fde" stroke-width="2"/>
+  <text x="148.0" y="242.1" text-anchor="middle" style="font-size:17px" font-weight="500">好</text>
+  <circle cx="66" cy="160" r="15" fill="#2f6fde"/>
+  <text x="66" y="166" text-anchor="middle" style="font-size:17px;fill:#ffffff" font-weight="700">1</text>
+  <path d="M186 210H226" fill="none" stroke="#2f6fde" stroke-width="2.5" marker-end="url(#ab)"/>
+  <rect x="230" y="170" width="96" height="84" rx="8" fill="#f1f4f8" stroke="#8a97a8" stroke-width="2"/>
+  <text x="278.0" y="206.3" text-anchor="middle" font-weight="700">模型</text>
+  <text x="278.0" y="230.6" text-anchor="middle" style="font-size:17px;fill:#5b6776">一起算</text>
+  <path d="M326 210H366" fill="none" stroke="#2f6fde" stroke-width="2.5" marker-end="url(#ab)"/>
+  <rect x="370" y="190" width="78" height="42" rx="8" fill="#fdeedd" stroke="#c9620a" stroke-width="2"/>
+  <text x="409.0" y="217.5" text-anchor="middle" font-weight="700">適合</text>
+  <circle cx="376" cy="184" r="15" fill="#2f6fde"/>
+  <text x="376" y="190" text-anchor="middle" style="font-size:17px;fill:#ffffff" font-weight="700">3</text>
+  <text x="409" y="258" text-anchor="middle" style="font-size:17px;fill:#5b6776">第一個字</text>
+  <rect x="512" y="190" width="78" height="42" rx="8" fill="#fdeedd" stroke="#c9620a" stroke-width="2"/>
+  <text x="551.0" y="217.5" text-anchor="middle" font-weight="700">適合</text>
+  <path d="M590 210H650" fill="none" stroke="#c9620a" stroke-width="2.5" marker-end="url(#ao)"/>
+  <rect x="654" y="170" width="110" height="84" rx="8" fill="#f1f4f8" stroke="#8a97a8" stroke-width="2"/>
+  <text x="709.0" y="206.3" text-anchor="middle" font-weight="700">模型</text>
+  <text x="709.0" y="230.6" text-anchor="middle" style="font-size:17px;fill:#5b6776">一次一個</text>
+  <path d="M764 210H814" fill="none" stroke="#c9620a" stroke-width="2.5" marker-end="url(#ao)"/>
+  <rect x="818" y="190" width="78" height="42" rx="8" fill="#fdeedd" stroke="#c9620a" stroke-width="2"/>
+  <text x="857.0" y="217.5" text-anchor="middle" font-weight="700">出門</text>
+  <circle cx="896" cy="184" r="15" fill="#c9620a"/>
+  <text x="896" y="190" text-anchor="middle" style="font-size:17px;fill:#ffffff" font-weight="700">5</text>
+  <path d="M857 190V150H551V186" fill="none" stroke="#c9620a" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ao)"/>
+  <text x="857" y="258" text-anchor="middle" style="font-size:17px;fill:#5b6776">接回去再算</text>
+  <text x="52" y="372" text-anchor="start" style="font-size:20px;fill:#0f7f74" font-weight="700">KV cache</text>
+  <text x="52" y="398" text-anchor="start" style="font-size:17px;fill:#5b6776">算過的 K、V</text>
+  <rect x="200" y="346" width="86" height="58" rx="8" fill="#e8f0fe" stroke="#2f6fde" stroke-width="2"/>
+  <text x="243.0" y="369.6" text-anchor="middle" style="font-size:17px" font-weight="500">今天</text>
+  <text x="243.0" y="392.6" text-anchor="middle" style="font-size:17px;fill:#5b6776">K、V</text>
+  <rect x="294" y="346" width="86" height="58" rx="8" fill="#e8f0fe" stroke="#2f6fde" stroke-width="2"/>
+  <text x="337.0" y="369.6" text-anchor="middle" style="font-size:17px" font-weight="500">天氣</text>
+  <text x="337.0" y="392.6" text-anchor="middle" style="font-size:17px;fill:#5b6776">K、V</text>
+  <rect x="388" y="346" width="86" height="58" rx="8" fill="#e8f0fe" stroke="#2f6fde" stroke-width="2"/>
+  <text x="431.0" y="369.6" text-anchor="middle" style="font-size:17px" font-weight="500">真</text>
+  <text x="431.0" y="392.6" text-anchor="middle" style="font-size:17px;fill:#5b6776">K、V</text>
+  <rect x="482" y="346" width="86" height="58" rx="8" fill="#e8f0fe" stroke="#2f6fde" stroke-width="2"/>
+  <text x="525.0" y="369.6" text-anchor="middle" style="font-size:17px" font-weight="500">好</text>
+  <text x="525.0" y="392.6" text-anchor="middle" style="font-size:17px;fill:#5b6776">K、V</text>
+  <rect x="576" y="346" width="86" height="58" rx="8" fill="#fdeedd" stroke="#c9620a" stroke-width="2"/>
+  <text x="619.0" y="369.6" text-anchor="middle" style="font-size:17px" font-weight="500">適合</text>
+  <text x="619.0" y="392.6" text-anchor="middle" style="font-size:17px;fill:#5b6776">K、V</text>
+  <rect x="670" y="346" width="86" height="58" rx="8" fill="#fdeedd" stroke="#c9620a" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="713.0" y="369.6" text-anchor="middle" style="font-size:17px" font-weight="500">出門</text>
+  <text x="713.0" y="392.6" text-anchor="middle" style="font-size:17px;fill:#5b6776">K、V</text>
+  <rect x="764" y="346" width="86" height="58" rx="8" fill="#fdeedd" stroke="#c9620a" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="807.0" y="381.1" text-anchor="middle" style="font-size:17px" font-weight="500">…</text>
+  <path d="M278 254V340" fill="none" stroke="#2f6fde" stroke-width="2.5" marker-end="url(#ab)"/>
+  <circle cx="278" cy="322" r="15" fill="#2f6fde"/>
+  <text x="278" y="328" text-anchor="middle" style="font-size:17px;fill:#ffffff" font-weight="700">2</text>
+  <path d="M690 340V260" fill="none" stroke="#c9620a" stroke-width="2.5" marker-end="url(#ao)"/>
+  <circle cx="690" cy="322" r="15" fill="#c9620a"/>
+  <text x="690" y="328" text-anchor="middle" style="font-size:17px;fill:#ffffff" font-weight="700">4</text>
+  <text x="480" y="444" style="fill:#0f7f74" text-anchor="middle" font-weight="500">算過的不用重算，但對話越長、同時使用的人越多，這一排就占越多記憶體</text>
+</svg>
