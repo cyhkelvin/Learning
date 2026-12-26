@@ -96,6 +96,19 @@ article {
   }
 }
 
+// ---- 資料夾與標籤頁的筆記清單 ----
+
+// 標籤放在標題正下方，不另佔一欄；日期留在左邊
+li.section-li > .section {
+  grid-template-columns: fit-content(8em) 1fr;
+
+  > .tags {
+    grid-column: 2;
+    justify-content: flex-start;
+    margin-top: 0.35rem;
+  }
+}
+
 // ---- 表格 ----
 
 article .table-container {
