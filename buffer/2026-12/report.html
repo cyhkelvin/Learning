@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 年 12 月技術月報</title>
+<meta name="claude:search" content="2026 年 12 月的檢查月報：列出發現、需要決定的項目、查找範圍與結果。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Serif+TC:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#eceaf4);--soft:light-dark(#5b5a63,#a9a8b8);--line:light-dark(#d9d9e0,#33354a);--link:light-dark(#1d2bd8,#a3abff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Inter,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+header,main{padding:clamp(28px,4vw,56px) max(5vw,16px,(100% - 1040px)/2)}
+header{background:#1d2bd8;color:#fff}
+h1,h2{font-family:"Noto Serif TC","Songti TC",serif;font-weight:600;line-height:1.25;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,46px);margin-block:8px 28px}h2{font-size:26px;margin:48px 0 12px}
+header p{margin-block:0}
+dl{display:flex;flex-wrap:wrap;gap:16px 48px;margin-block:0}dl div{display:flex;flex-direction:column-reverse}
+dd{margin:0;font-size:44px;line-height:1.1;font-weight:600}dt{font-size:15px}
+p,ul{max-width:44em}a{color:var(--link)}code{overflow-wrap:anywhere;font-size:.92em}
+table{width:100%;border-collapse:collapse;margin-block:16px}
+th,td{text-align:start;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--line)}
+th{color:var(--soft);font-weight:600;font-size:14px}td:first-child{font-weight:600;min-width:4em}
+@media(max-width:640px){thead{display:none}tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}td{display:block;border:0;padding:2px 0}td::before{content:attr(data-l);display:block;color:var(--soft);font-size:13px;font-weight:400}}
+</style></head><body>
+<header><p>2026 年 12 月技術月報</p><h1>A2A 值得獨立成篇，4 處既有筆記可以更新</h1><dl><div><dt>建議寫成筆記</dt><dd>1</dd></div><div><dt>建議更新筆記</dt><dd>4</dd></div><div><dt>繼續觀察</dt><dd>4</dd></div></dl></header>
+<main><p>檢查日期 2026-12-26。這是第一次檢查，作為之後比對的基準，所以沒有「和上個月相比」。</p>
+<h2>需要你決定</h2>
+<p>在 issue 或對話回覆編號和處理方式就好：<strong>納入</strong>、<strong>繼續觀察</strong>，或<strong>只留備份</strong>。沒有回覆的留在 buffer。</p>
+<table>
+<thead>
+<tr>
+<th>編號</th>
+<th>發現</th>
+<th>建議</th>
+<th>會改到哪裡</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="
+
+編號">A1</td>
+<td data-l="發現">A2A 在 2026-03 發布 1.0 穩定版，2026-08 加入 Agentic AI Foundation</td>
+<td data-l="建議">納入：另寫一篇，說明不同廠商的 agent 怎麼互相委派工作</td>
+<td data-l="會改到哪裡">新增 <code>agent/a2a</code>，接在 MCP 之後</td>
+</tr>
+<tr>
+<td data-l="
+
+編號">A2</td>
+<td data-l="發現">vLLM 已到 0.36.0（2026-12-25）</td>
+<td data-l="建議">納入：更新版本，並確認比較結論是否仍成立</td>
+<td data-l="會改到哪裡"><code>model/inference-servers</code>（PR 25 的新筆記，寫的是 0.33.0）</td>
+</tr>
+<tr>
+<td data-l="
+
+編號">A3</td>
+<td data-l="發現">Technology Radar 把 agent 沙箱列為 Adopt</td>
+<td data-l="建議">納入：補一個來源與採用程度</td>
+<td data-l="會改到哪裡"><code>agent/permissions-and-sandbox</code></td>
+</tr>
+<tr>
+<td data-l="
+
+編號">A4</td>
+<td data-l="發現">依風險分級的人工審核列為 Trial；流於形式的人工審核列為 Caution</td>
+<td data-l="建議">納入：補進「控制」階段</td>
+<td data-l="會改到哪裡"><code>agent/roadmap</code></td>
+</tr>
+<tr>
+<td data-l="
+
+編號">A5</td>
+<td data-l="發現">小型語言模型列為 Trial</td>
+<td data-l="建議">納入：補一個來源</td>
+<td data-l="會改到哪裡"><code>model/local-model-benchmark</code></td>
+</tr>
+</tbody>
+</table>
+<p>Adopt、Trial、Assess、Caution 是 Technology Radar 的四個分級，依序是建議採用、可以試用、值得了解、要小心。</p>
+<h2>為什麼建議寫 A2A</h2>
+<table>
+<thead>
+<tr>
+<th>條件</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="
+
+條件">是新問題</td>
+<td data-l="結果">現有筆記只有 MCP 篇的一列比較，沒有講怎麼委派工作</td>
+</tr>
+<tr>
+<td data-l="
+
+條件">有證據</td>
+<td data-l="結果">Agentic AI Foundation 的公告，加上 Google 的說明</td>
+</tr>
+<tr>
+<td data-l="
+
+條件">站得住</td>
+<td data-l="結果">已有 1.0 穩定版</td>
+</tr>
+<tr>
+<td data-l="
+
+條件">接得上</td>
+<td data-l="結果">先修是 MCP，之後接多 agent</td>
+</tr>
+</tbody>
+</table>
+<h2>已經在處理</h2>
+<p>MCP、記憶與 context 管理、vLLM 與 SGLang 這次也符合條件，已經寫在 <a href="https://github.com/cyhkelvin/Learning/pull/25">PR 25</a>，不用另外決定。</p>
+<h2>繼續觀察</h2>
+<ul>
+<li><strong>OpenTelemetry GenAI 規範</strong>：搬到獨立的 repo，還沒確認穩定程度</li>
+<li><strong>漸進揭露 context、用 subagent 管理 context</strong>：目前只有一個二級來源</li>
+<li><strong>自我改進的 harness</strong>：做法還在變</li>
+<li><strong>用程式呼叫工具</strong>：還在早期</li>
+</ul>
+<p>再判定的時間寫在 <code>buffer/watchlist.md</code>。</p>
+<h2>這次查了哪些地方</h2>
+<table>
+<thead>
+<tr>
+<th>來源</th>
+<th>查到哪裡</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="
+
+來源"><a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog">MCP changelog</a></td>
+<td data-l="查到哪裡">2026-07-28 版</td>
+<td data-l="結果">讀到</td>
+</tr>
+<tr>
+<td data-l="
+
+來源"><a href="https://aaif.io/blog/a2a-joins-aaif">A2A 加入 AAIF 的公告</a>、<a href="https://opensource.googleblog.com/2026/04/a-year-of-open-collaboration-celebrating-the-anniversary-of-a2a.html">Google 的一週年文章</a></td>
+<td data-l="查到哪裡">2026-08、2026-04</td>
+<td data-l="結果">讀到</td>
+</tr>
+<tr>
+<td data-l="
+
+來源"><a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-agent-spans/">OpenTelemetry GenAI</a></td>
+<td data-l="查到哪裡">舊頁面</td>
+<td data-l="結果">只讀到搬移公告，新位置讀不到</td>
+</tr>
+<tr>
+<td data-l="
+
+來源"><a href="https://www.thoughtworks.com/en-us/radar/techniques">Technology Radar 第 35 期</a></td>
+<td data-l="查到哪裡">2026-11，技術類 45 項</td>
+<td data-l="結果">讀到；平台、工具、語言三類沒有查</td>
+</tr>
+<tr>
+<td data-l="
+
+來源">PyPI</td>
+<td data-l="查到哪裡">vLLM、SGLang、smolagents、LangGraph、MCP、A2A 的套件版本</td>
+<td data-l="結果">讀到</td>
+</tr>
+<tr>
+<td data-l="
+
+來源">roadmap.sh</td>
+<td data-l="查到哪裡">AI Engineer 的 PDF 版</td>
+<td data-l="結果">讀到；AI Agents 頁讀不到主題</td>
+</tr>
+</tbody>
+</table>
+<p>沒有查：其他筆記 <code>sources</code> 欄列出的專案，以及超過 6 個月的技術比較（目前最舊的整理於 2026-11）。</p></main></body></html>

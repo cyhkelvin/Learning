@@ -16,7 +16,6 @@ flowchart LR
   A["Agent"] -.-> L1["Skill 選用"]
   A -.-> L2["用 AI 協作開發本地 agent"]
   A -.-> L3["這個網站的重構過程"]
-  A -.-> L6["技術觀察清單"]
   APP["App design"] -.-> L4["收據報價 RAG 構想"]
   APP -.-> L5["AI 產品討論"]
 ```
@@ -28,6 +27,5 @@ flowchart LR
 | [[lab/learning-refactor\|這個網站的重構過程]] | 多個 AI 怎麼分工？PR 怎麼拆？ | 持續補充 |
 | [[lab/receipt-rag\|收據報價 RAG 構想]] | 大量明細資料怎麼做成 RAG？ | 尚未實作 |
 | [[lab/ai-products\|AI 產品討論]] | 用過的 AI 產品比較 | 空白頁 |
-| [[lab/tech-watch\|技術觀察清單]] | 哪些新技術值得寫成筆記、加進架構圖？ | 每次檢查後更新 |
 
 相關主線：[[agent/index|Agent]]、[[app_design/index|App design]]。
