@@ -51,8 +51,7 @@ flowchart TB
   F --> T
   SD -.-> T
   LAB["Lab（研究中）"]
-  A -.-> LAB
-  APP -.-> LAB
+  T -.-> LAB
   T -.-> INFRA
 ```
 
@@ -165,7 +164,7 @@ flowchart LR
 | 1 | Quartz 與 GitHub Actions 部署 | 完成 |
 | 2 | 重構 repo：`content/` 結構、舊檔搬移、Lab、模板（#9、#16） | 完成 |
 | 3 | 首頁、各層 roadmap、匯入初稿（#10） | 完成 |
-| 4 | 補齊 prereq 與 wikilink、上線檢查（#11） | 上線後再確認一次 |
+| 4 | 補齊 prereq 與 wikilink、上線檢查（#11） | 完成 |
 | 5 | 刪除已備份的檔案（[#12](https://github.com/cyhkelvin/Learning/issues/12)） | 完成；是否改寫 git 歷史待決定 |
 
 ## 6. 未決事項
