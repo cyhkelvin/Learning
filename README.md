@@ -1,5 +1,20 @@
 # Learning
-learning notes
+
+AI Engineer 的學習 roadmap 與知識圖譜。
+
+## 內容
+
+| 資料夾 | 內容 |
+|---|---|
+| [`content/foundations/`](content/foundations/index.md) | 先修：程式語言、統計、演算法、開發工具 |
+| [`content/system_design/`](content/system_design/index.md) | 概念層：為什麼選，決策與取捨 |
+| [`content/data/`](content/data/index.md) → [`model/`](content/model/index.md) → [`agent/`](content/agent/index.md) → [`app_design/`](content/app_design/index.md) | 主線：技術比較、成本、結果驗證 |
+| [`content/infra/`](content/infra/index.md) | 平台層：怎麼跑起來 |
+| [`content/lab/`](content/lab/index.md) | 研究中、結論未定 |
+| [`content/cases/`](content/cases/index.md) | 實際案例 |
+| [`content/resources/`](content/resources/index.md) | 外部連結書籤 |
+
+新增筆記時，複製 [`templates/`](templates) 裡的模板；寫法與協作規則見 [CLAUDE.md](CLAUDE.md)。
 
 ## 網站與部署
 
@@ -10,6 +25,7 @@ learning notes
 | 檔案 | 用途 |
 |---|---|
 | `content/` | 筆記（Markdown），每篇是網站的一頁 |
+| `templates/` | 筆記模板，不會出現在網站上 |
 | `quartz.config.yaml` | 網站設定（標題、語系、網址） |
 | `.github/workflows/deploy.yml` | GitHub 上的自動建置與發佈流程（只有這個檔案綁定 GitHub） |
 
@@ -41,32 +57,3 @@ npx quartz build           # 產生網站檔案到 .quartz-build/public/
 | 自己的伺服器（Nginx／Caddy／Apache） | 上傳 `public/`；Quartz 的連結不含 `.html`，伺服器要設定自動補上，設定範例見 [Quartz Hosting 說明](https://quartz.jzhao.xyz/hosting#self-hosting) |
 
 自己架伺服器時，網域、HTTPS 憑證、系統更新與備份都需要自行處理。
-
-## githubs
-### system or framework
- - https://github.com/srcmesh-workshop/kubernetes-adoption-hands-on
- - https://github.com/microsoft/nni
- - https://github.com/NVIDIA-AI-IOT/deepstream_reference_apps
- - https://github.com/jchanvfx/NodeGraphQt
- - https://github.com/google/mediapipe
-### ML or NN
- - https://github.com/openai/CLIP
- - https://github.com/heartexlabs/labelImg
- - https://github.com/Ryoyo-NV/People-Flow-Analysis-System
- - https://github.com/luxonis/depthai-python
- - https://github.com/spotify/annoy
-### speech
- - https://github.com/kaldi-asr/kaldi
- - https://github.com/wenet-e2e/WenetSpeech  (https://github.com/wenet-e2e/wenet)
- - https://github.com/alphacep/vosk-api  (https://github.com/alphacep/vosk)
- - https://github.com/NVIDIA/NeMo
- - https://github.com/kakaobrain/g2pm
- - https://github.com/CorentinJ/Real-Time-Voice-Cloning
- - https://github.com/espnet/espnet
- - https://github.com/monikaUPF/modularProsodyTagger
- - https://github.com/YannickJadoul/Parselmouth
- - https://github.com/rishikksh20/SoundStorm-pytorch (https://google-research.github.io/seanet/soundstorm/examples/)
-### small tools
- - https://github.com/gongzhang/procbridge
- - https://github.com/conwnet/github1s
- - https://github.com/google/sentencepiece
