@@ -18,3 +18,147 @@ $explorer-groups: (
     font-weight: 600;
   }
 }
+
+// ---- 版面 ----
+
+// 網站標題：只在空白處換行，不拆開「學習地圖」；桌面的字級剛好放得進一行。
+.page-title {
+  font-size: 1.5rem;
+  line-height: 1.3;
+
+  a {
+    word-break: keep-all;
+    overflow-wrap: normal;
+  }
+
+  @media all and ($mobile) {
+    margin-right: 0.75rem;
+    font-size: 1.05rem;
+  }
+}
+
+// 縮小頁面頂端的空白
+.page > #quartz-body {
+  @media all and not ($mobile) {
+    .sidebar.left {
+      padding-top: 3rem;
+    }
+    .page-header {
+      margin-top: 3rem;
+    }
+  }
+  @media all and ($desktop) {
+    .sidebar.right {
+      padding-top: 3rem;
+    }
+  }
+}
+
+// 左側選單、目錄與反向連結：資料夾粗體、筆記一般字重，看得出層級；目前這篇加粗
+.explorer-ul .nav-file > a,
+ul.toc-content.overflow > li > a,
+.backlinks a {
+  font-weight: $normalWeight;
+}
+.explorer-ul .nav-file > a.active {
+  font-weight: $semiBoldWeight;
+}
+
+// ---- 內文 ----
+
+article {
+  // 中文字比英文密，行距要寬一點
+  p,
+  li {
+    line-height: 1.8;
+  }
+
+  h2 {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--lightgray);
+  }
+  h3 {
+    margin-top: 2.25rem;
+  }
+
+  // 內文連結用底線，不用底色
+  a.internal:not([role="anchor"], .tag-link, :has(> img)) {
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    text-decoration: underline 1px color-mix(in srgb, var(--secondary) 35%, transparent);
+    text-underline-offset: 0.25em;
+
+    &:hover {
+      text-decoration-color: currentcolor;
+    }
+  }
+}
+
+// ---- 表格 ----
+
+article .table-container {
+  margin: 1.25rem 0;
+
+  > table {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+
+    > * {
+      line-height: 1.6;
+    }
+    th,
+    td {
+      padding: 0.6rem 0.75rem;
+      vertical-align: top;
+    }
+    th {
+      white-space: nowrap;
+    }
+    // 表格裡連結很密，不加粗
+    a {
+      font-weight: $normalWeight;
+    }
+  }
+
+  // 窄螢幕：四欄以上的表格保持可讀的欄寬、左右滑動，第一欄固定不動
+  @media all and ($mobile) {
+    > table:has(th:nth-child(4)) {
+      width: max-content;
+      min-width: 100%;
+
+      th,
+      td {
+        max-width: 13rem;
+      }
+      th:first-child,
+      td:first-child {
+        position: sticky;
+        left: 0;
+        max-width: 7rem;
+        white-space: normal;
+        background: var(--light);
+        border-right: 1px solid var(--lightgray);
+      }
+    }
+  }
+}
+
+// ---- 圖與提示框 ----
+
+// 圖用內文字型（預設的等寬字型讓中英文混排鬆散），並置中
+article .mermaid svg {
+  display: block;
+  margin-inline: auto;
+
+  text {
+    font-family: var(--bodyFont);
+  }
+}
+
+// 自測題標題：預設的黃色在淺色背景上太淡
+:root:not([saved-theme="dark"]) .callout[data-callout="question"] {
+  --color: #8a5a00;
+}

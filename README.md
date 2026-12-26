@@ -27,7 +27,7 @@ AI Engineer 的學習 roadmap 與知識圖譜。
 | `content/` | 筆記（Markdown），每篇是網站的一頁 |
 | `templates/` | 筆記模板，不會出現在網站上 |
 | `quartz.config.yaml` | 網站設定（標題、語系、網址、左側選單順序） |
-| `quartz/styles/custom.scss` | 自訂樣式（左側選單的分組標題） |
+| `quartz/styles/custom.scss` | 自訂樣式（左側選單的分組標題、版面、表格、圖） |
 | `.github/workflows/deploy.yml` | GitHub 上的自動建置與發佈流程（只有這個檔案綁定 GitHub） |
 
 ### 目前做法：GitHub Pages

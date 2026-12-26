@@ -33,3 +33,12 @@ plugins:
       links:
         GitHub: https://github.com/cyhkelvin/Learning
         Discord Community: null
+  - source: "@quartz-community/breadcrumbs"
+    options:
+      rootName: 首頁
+  # 標籤改用一排小標籤顯示，不用標題是英文的「Properties」方框
+  - source: "@quartz-community/note-properties"
+    options:
+      hidePropertiesView: true
+  - source: "@quartz-community/tag-list"
+    enabled: true

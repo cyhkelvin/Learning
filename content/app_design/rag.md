@@ -61,15 +61,13 @@ flowchart TB
     L["LLM"]
     A(["回答"])
   end
+  OFF -->|"索引供「檢索」使用"| ON
   D --> CH --> EM --> V
   D -.-> MM -.-> V
   D -.-> BM
   D -.-> KG -.-> G
   Q --> RT --> HY --> RE
   RT -.->|不用查| L
-  V --> RE
-  BM -.-> RE
-  G -.-> RE
   RE --> FU --> RR --> P --> L --> A
   RR -.->|不夠，再查| RE
   classDef opt stroke-dasharray:5 4
