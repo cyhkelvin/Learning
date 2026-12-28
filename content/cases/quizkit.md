@@ -1,5 +1,5 @@
 ---
-title: quizkit：把題庫變成離線刷題網頁
+title: "quizkit: 把題庫變成離線刷題網頁"
 track: cases
 stage: 工具
 type: case
@@ -55,5 +55,5 @@ flowchart LR
 
 - [[foundations/software-engineering|軟體工程基礎]]：模組切分與測試
 - [[foundations/tools/git|Git 與 GitHub]]：用 `.gitignore` 排除私有內容
-- [[system_design/architecture-process|架構設計的思考步驟]]：從限制條件推出選擇
+- [[system_design/architecture-process|架構設計]]：從限制條件推出選擇
 - [[data/storage-layers|資料分類與儲存]]：檔案與資料庫的取捨

@@ -1,5 +1,5 @@
 ---
-title: 多 agent：什麼時候值得拆
+title: "多 agent: 什麼時候值得拆"
 track: agent
 stage: 架構
 type: concept
@@ -19,7 +19,7 @@ sources:
 - 有好幾個互不相關的方向可以同時查
 - 寫的人和檢查的人需要分開，避免自己認可自己
 
-## 選項：常見的組合方式
+## 選項: 常見的組合方式
 
 ```mermaid
 flowchart LR

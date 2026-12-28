@@ -1,5 +1,5 @@
 ---
-title: PyTracking LTR 訓練框架
+title: "PyTracking LTR: 物件追蹤的訓練框架"
 track: model
 stage: 視覺
 type: tech
@@ -11,7 +11,7 @@ sources: []
 
 用 PyTracking 的 LTR（learning tracking representations）訓練 [[model/vision/object-tracking|物件追蹤]] 模型，以 HCAT 移植為例。
 
-## Training your own networks
+## 訓練自己的網路
 To train a custom network using the toolkit, the following components need to be specified in the train settings.
 For reference, see [atom.py](https://github.com/visionml/pytracking/blob/master/ltr/train_settings/bbreg/atom.py).  
 - Datasets: The datasets to be used for training. A number of standard tracking datasets are already available in ```dataset``` module.
@@ -22,7 +22,7 @@ For reference, see [atom.py](https://github.com/visionml/pytracking/blob/master/
 - Actor: The trainer passes the training batch to the actor who is responsible for passing the data through the network correctly, and calculating the training loss.  
 - Optimizer: Optimizer to be used, e.g. Adam.  
 - Trainer: The main class which runs the epochs and saves checkpoints. 
-### execution
+### 執行
  `python run_training.py <train_module> <train_name>`
   - call run() function in module: ltr.train_setting.&lt;train_module&gt;.&lt;train_name&gt;
   - store training procedure in directory checkpoints/ltr/&lt;train_module&gt;/&lt;train_name&gt;
@@ -36,7 +36,7 @@ For reference, see [atom.py](https://github.com/visionml/pytracking/blob/master/
   - initial **LTRTrainer**
   - start trainer.train()
 
-## HCAT as an example tracker
+## 範例: HCAT 追蹤器
   * [HCAT github](https://github.com/chenxin-dlut/HCAT/tree/main)
   * [LaSOT HuggingFace download page](https://huggingface.co/datasets/l-lt/LaSOT/tree/main)
   I migrate HCAT to pytracking LTR training framework as an example with LaSOT dataset training

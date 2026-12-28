@@ -11,18 +11,18 @@ sources: []
 
 ## Vim
 
-### shortcut
+### 快捷鍵
  - V (select) -> zf (first define area to be zipped) -> zo (open zipped lines) -> zc (close zipped lines)
  - ctrl + v (mutli-adjacent-line select) -> shift i (insert) -> esc (close insert mode and insert words in all selected lines)
  - v (select) -> y (copy) -> d (cut) -> p (paste)
 
-### command
+### 指令
  - :set mouse=a 命令、輸入、導航都啟用滑鼠的使用
 
-### package
+### 套件
  - manually install package [ref](https://danishpraka.sh/2018/06/09/vim-plugin-install.html)
 
-### vimrc setting
+### vimrc 設定
 ```
 write infomation in vimrc (set runtime path and source plugin file)
 :set rtp+=~/.vim/plugins/vimport

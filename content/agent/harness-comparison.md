@@ -1,5 +1,5 @@
 ---
-title: Agent 框架比較：Hermes、pi、Claude Code、smolagents
+title: "Agent 框架比較: Hermes、pi、Claude Code、smolagents"
 track: agent
 stage: 框架
 type: tech
@@ -16,7 +16,7 @@ sources:
   - https://arxiv.org/pdf/2611.32946
 ---
 
-harness 是包住模型的外層程式：控制能用哪些工具、怎麼管理 context、何時停止。前三個是開箱即用的 agent 產品；smolagents 是用來寫自己的 agent 的 Python 函式庫。迴圈本身怎麼設計見 [[agent/agent-loop|Agent loop 的設計]]。
+harness 是包住模型的外層程式：控制能用哪些工具、怎麼管理 context、何時停止。前三個是開箱即用的 agent 產品；smolagents 是用來寫自己的 agent 的 Python 函式庫。迴圈本身怎麼設計見 [[agent/agent-loop|Agent loop]]。
 
 > [!info] 時間與評分
 > 整理於 2026-11。標記「推論」處不是官方說法；分層表的「無、基本、完整、強」是定性評估，實測數據見下方 ShellBench。
@@ -115,7 +115,7 @@ agent 的「狀態」不只有對話紀錄，還包括記憶、skill、設定和
 
 自動化越高，越需要版本紀錄；smolagents 和 pi 一樣狀態單純、最好重現。Hermes 的強項（自己改記憶和 skill）正是它最難重現、最需要回溯機制的地方。
 
-## 成本：模型分工
+## 成本: 模型分工
 
 不是每一步都需要最強的模型。model routing 指的是依任務性質，把不同步驟交給不同模型，以平衡品質、成本、延遲和資料隱私。
 
@@ -179,7 +179,7 @@ routing 規則要用評估集驗證：換成便宜模型後，品質下降多少
 
 ## 驗證方式
 
-### 公開實測：ShellBench（2026-11）
+### 公開實測: ShellBench（2026-11）
 
 ShellBench 是第一份把 harness 當變數、大規模實測的 benchmark。OpenClaw Foundation 聯合 Parsewave、Hugging Face、Red Hat、UC Berkeley 於 2026-11-24 發布：100 個日常任務（題目取材自 1,000 萬筆以上匿名 agent 紀錄，包含文件整理、費用核對、Email 回覆、資料分析、安全風險辨識），12 個模型 × 5 個 harness（pi、Claude Code、Hermes、OpenClaw、Codex）× 3 種推理強度，共 53,100 次評分。smolagents 不在測試範圍。
 
@@ -198,7 +198,7 @@ ShellBench 是第一份把 harness 當變數、大規模實測的 benchmark。Op
 
 ### 上線前檢查
 
-評估、工具一致性與人的角色見 [[agent/agent-loop|Agent loop 的設計]]，其餘要確認的項目如下。
+評估、工具一致性與人的角色見 [[agent/agent-loop|Agent loop]]，其餘要確認的項目如下。
 
 | 類別 | 考量 | 要回答的問題 | 常見做法 | 對應層 |
 | --- | --- | --- | --- | --- |
@@ -209,4 +209,4 @@ ShellBench 是第一份把 harness 當變數、大規模實測的 benchmark。Op
 | 安全 | prompt injection | 網頁、郵件、檔案裡的文字能不能操控 agent？ | 讀取不受信任內容和對外行動分開；限制對外網路；高風險動作要人確認 | 工具、安全 |
 | 安全 | 資料隱私與部署 | 資料能不能離開公司或境內？ | 本地模型、自架、log 去識別化 | 模型、執行環境 |
 
-安全項目的細節見 [[agent/permissions-and-sandbox|權限與沙箱]]；用 pi 做出的實例見 [[cases/pi-mom-local|用 AI 協作開發本地 agent]]。
+安全項目的細節見 [[agent/permissions-and-sandbox|權限與沙箱]]；用 pi 做出的實例見 [[cases/pi-mom-local|pi-mom-local]]。

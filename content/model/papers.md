@@ -11,11 +11,11 @@ sources: []
 
 還沒整理成獨立筆記的模型與論文。視覺相關見 [[model/vision/object-tracking|物件追蹤]]，文字相關見 [[model/text/text-classification|文本分類]]。
 
-## tiny bert
+## TinyBERT
 [華為哪吒](https://kknews.cc/zh-tw/tech/xgxrqor.html)
 [tinybert](https://github.com/huawei-noah/Pretrained-Language-Model/tree/master/TinyBERT)
 
-## 大型 專家 model 的處理
+## 大型專家模型的處理
 [兆級參數 google pre-train NLP model](https://technews.tw/2021/01/18/google-trained-a-trillion-parameter-ai-language-model/)
 
 ## NeRF
@@ -23,7 +23,7 @@ sources: []
 - 3D Photo Inpainting：[paper](https://shihmengli.github.io/3D-Photo-Inpainting/) 
 - NeRF：[github](https://github.com/bmild/nerf)
 
-## 多模態文檔 pretrain 模型 LayoutLM2.0
+## 多模態文件預訓練模型 LayoutLM 2.0
 https://mp.weixin.qq.com/s/PxEUU6VhB0iuCi2F_Xy-Kw
 
 ## How to represent part-whole hierarchies in a neural network

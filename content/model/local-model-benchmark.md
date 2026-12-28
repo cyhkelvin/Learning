@@ -1,5 +1,5 @@
 ---
-title: 本地模型實測比較（6 GB 顯卡）
+title: "本地模型實測: 6 GB 顯卡上的比較"
 track: model
 stage: 評估
 type: tech
@@ -13,7 +13,7 @@ sources:
   - https://www.promptquorum.com/prompt-bites/best-local-llm-6gb-vram
 ---
 
-要在 6 GB 顯卡上跑一個會呼叫工具的聊天 bot，該選哪個小模型？這篇是在實際 bot 的條件下量出來的結果，部署工具的比較見 [[model/local-llm-serving|地端 LLM 部署]]。
+要在 6 GB 顯卡上跑一個會呼叫工具的聊天 bot，該選哪個小模型？這篇是在實際 bot 的條件下量出來的結果，部署工具的比較見 [[model/local-llm-serving|本地 LLM 部署]]。
 
 > [!info] 測試條件（2026-11-17 至 11-19）
 > RTX 2060 Max-Q 6 GB、WSL2；Ollama 0.40.16、KV cache `q8_0`、`num_ctx` 32768。使用 bot 實際的 system prompt（8,352 字元）加 6 個工具定義，不帶舊對話。每題只測一到兩次，樣本少，只適合看量級。
@@ -93,7 +93,7 @@ lfm3 讀取與產生都快約 2.5 倍，但思考得比較長：回「Hi?」時�
 
 結論：以 qwen3.5:4b 為預設，速度與中文都最好；lfm3 的工具呼叫最準，但中文內容要核對。
 
-## 驗證方式：換模型時照同一組步驟重測
+## 驗證方式: 換模型時照同一組步驟重測
 
 1. 確認推論跑在 GPU：`ollama ps` 的 GPU 佔比要是 100%
 2. 每個模型跑同一組題目：打招呼、問日期時間、要求搜尋
@@ -101,4 +101,4 @@ lfm3 讀取與產生都快約 2.5 倍，但思考得比較長：回「Hi?」時�
 4. 檢查格式規則是否遵守、中文是否通順
 5. 確認環境本身沒問題。這次就發現沙箱容器沒設時區，三個模型回答時間都會差 8 小時，和模型無關
 
-這份測試來自一個用本地模型的 Slack agent，開發過程見 [[cases/pi-mom-local|用 AI 協作開發本地 agent]]。
+這份測試來自一個用本地模型的 Slack agent，開發過程見 [[cases/pi-mom-local|pi-mom-local]]。

@@ -1,5 +1,5 @@
 ---
-title: 架構設計的思考步驟
+title: "架構設計: 六個思考步驟"
 track: system_design
 stage: 方法
 type: concept
@@ -29,20 +29,20 @@ sources:
 
 每加一個元件，都要說出它解決什麼問題、帶來什麼代價。
 
-## 選項：由便宜到貴
+## 選項: 由便宜到貴
 
 1. **先優化**：索引、快取、批次
 2. **再水平擴展**：無狀態服務加機器、讀副本
 3. **最後才換架構**：拆服務、分片
 
-沿著請求路徑找瓶頸，做法見 [[system_design/request-path|一個請求經過哪些元件]]。
+沿著請求路徑找瓶頸，做法見 [[system_design/request-path|請求路徑]]。
 
 | 遇到這個需求 | 放這個元件 | 筆記 |
 |---|---|---|
 | 大量靜態檔、圖片影片 | 物件儲存＋CDN | [[data/storage-layers\|資料分類與儲存]] |
 | 讀遠多於寫 | 快取＋讀副本 | [[system_design/caching\|快取策略]] |
 | 寫入尖峰、耗時處理 | 佇列＋Worker | [[system_design/message-queue\|訊息佇列]] |
-| 即時推送 | WebSocket 或 MQTT，連線狀態放 Redis | [[system_design/streaming-protocols\|串流協定選擇]] |
+| 即時推送 | WebSocket 或 MQTT，連線狀態放 Redis | [[system_design/streaming-protocols\|串流協定比較]] |
 | 全文或模糊搜尋 | 搜尋引擎，從主庫同步 | [[system_design/databases\|資料庫型態比較]] |
 | 單機資料庫撐不住 | 分區 → 讀寫分離 → 分片 | [[system_design/partitioning\|分區與分片]] |
 
@@ -121,7 +121,7 @@ flowchart LR
 | 忽略資料模型 | 寫出主要表格與 key |
 | 沒提失敗情境 | 說明某元件掛掉時會怎樣、資料會不會遺失 |
 
-## 範例：多攝影機 AI 事件平台
+## 範例: 多攝影機 AI 事件平台
 
 | 步驟 | 內容 |
 |---|---|
@@ -148,4 +148,4 @@ flowchart LR
   API -->|"下發命令"| IOT
 ```
 
-攝影機畫面要給人看時，另見 [[app_design/camera-web-monitoring|攝影機畫面上網頁]]。畫架構圖的方法見 [[system_design/c4-model|C4 模型]]。
+攝影機畫面要給人看時，另見 [[app_design/camera-web-monitoring|攝影機監看]]。畫架構圖的方法見 [[system_design/c4-model|C4 模型]]。

@@ -9,12 +9,12 @@ title: AI Engineer 學習地圖
 | 你想做的事 | 從這裡看 |
 |---|---|
 | 從頭學起 | [[foundations/index\|Foundations]] → [[data/index\|Data]] → [[model/index\|Model]] → [[agent/index\|Agent]] → [[app_design/index\|App design]] |
-| 在自己的電腦跑語言模型 | [[model/local-llm-serving\|地端 LLM 部署]]、[[model/local-model-benchmark\|本地模型實測比較]] |
-| 做一個能查資料的問答系統 | [[data/retrieval-index\|檢索索引]] → [[app_design/rag\|RAG 架構入門]] |
-| 把 LLM 接進自己的程式 | [[model/llm-api\|呼叫 LLM API]] → [[model/llm-eval\|LLM 評估]] |
-| 做 agent，或挑一個框架 | [[agent/tool-calling\|Tool calling]] → [[agent/agent-loop\|Agent loop 的設計]] → [[agent/harness-comparison\|Agent 框架比較]] |
-| 把攝影機畫面放上網頁 | [[app_design/camera-web-monitoring\|攝影機畫面上網頁]] |
-| 準備系統設計 | [[system_design/architecture-process\|架構設計的思考步驟]] → [[system_design/databases\|資料庫型態比較]] |
+| 在自己的電腦跑語言模型 | [[model/local-llm-serving\|本地 LLM 部署]]、[[model/local-model-benchmark\|本地模型實測]] |
+| 做一個能查資料的問答系統 | [[data/retrieval-index\|檢索索引]] → [[app_design/rag\|RAG]] |
+| 把 LLM 接進自己的程式 | [[model/llm-api\|LLM API]] → [[model/llm-eval\|LLM 評估]] |
+| 做 agent，或挑一個框架 | [[agent/tool-calling\|Tool calling]] → [[agent/agent-loop\|Agent loop]] → [[agent/harness-comparison\|Agent 框架比較]] |
+| 把攝影機畫面放上網頁 | [[app_design/camera-web-monitoring\|攝影機監看]] |
+| 準備系統設計 | [[system_design/architecture-process\|架構設計]] → [[system_design/databases\|資料庫型態比較]] |
 
 ## 架構
 
@@ -43,12 +43,12 @@ flowchart TB
 | [[data/index\|Data]] | 資料怎麼來、怎麼存？ | 資料集、影音格式、Spark 與湖倉、檢索索引 |
 | [[model/index\|Model]] | 用哪個模型？效果如何？ | LLM 原理與 API、微調、部署與評估、語音、視覺、文字、影像生成 |
 | [[agent/index\|Agent]] | 怎麼讓模型動手做事？ | 工具呼叫、迴圈設計、MCP、框架比較、記憶、多 agent、權限與追蹤 |
-| [[app_design/index\|App design]] | 怎麼依場景組合元件？ | RAG、攝影機畫面上網頁 |
+| [[app_design/index\|App design]] | 怎麼依場景組合元件？ | RAG、攝影機監看 |
 | [[infra/index\|Infra]] | 怎麼跑起來？ | Linux、Docker、NVIDIA、媒體伺服器、Keycloak |
 | [[lab/index\|Lab]] | 還在研究什麼？ | skill 選用、概念圖 skill、AI 協作開發、RAG 構想 |
-| [[cases/index\|Cases]] | 實際怎麼用？ | quizkit |
+| [[cases/index\|Cases]] | 實際怎麼用？ | quizkit、pi-mom-local |
 
-外部工具與學習資源放在 [[resources/index|資源連結]]。
+外部工具與學習資源放在 [[resources/index|Resources]]。
 
 ## 技能地圖
 

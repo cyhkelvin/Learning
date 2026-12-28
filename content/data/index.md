@@ -1,5 +1,5 @@
 ---
-title: Data
+title: "Data: 資料"
 track: data
 stage: 總覽
 type: concept
@@ -22,7 +22,7 @@ flowchart LR
   end
   subgraph s1["影音"]
     n1["影音格式與收錄"]
-    n2["FFmpeg 常用指令"]
+    n2["FFmpeg"]
   end
   subgraph s2["轉換"]
     n3["Spark 與湖倉"]
@@ -41,10 +41,10 @@ flowchart LR
 |---|---|---|---|---|
 | 取得 | [[data/datasets\|公開資料集]] | 技術 | — | 學習中 |
 | 影音 | [[data/media/formats-and-ingest\|影音格式與收錄]] | 技術 | — | 草稿 |
-| 影音 | [[data/media/ffmpeg\|FFmpeg 常用指令]] | 技術 | [[data/media/formats-and-ingest\|影音格式與收錄]] | 學習中 |
+| 影音 | [[data/media/ffmpeg\|FFmpeg: 常用指令]] | 技術 | [[data/media/formats-and-ingest\|影音格式與收錄]] | 學習中 |
 | 轉換 | [[data/spark-and-lakehouse\|Spark 與湖倉]] | 技術 | [[system_design/big-data-platforms\|大數據平台比較]]、[[foundations/python/concepts\|Python 核心概念]] | 草稿 |
 | 儲存與提供 | [[data/storage-layers\|資料分類與儲存]] | 概念 | [[system_design/databases\|資料庫型態比較]] | 草稿 |
-| 儲存與提供 | [[data/retrieval-index\|檢索索引：切塊、向量與關鍵字]] | 技術 | [[data/storage-layers\|資料分類與儲存]] | 草稿 |
+| 儲存與提供 | [[data/retrieval-index\|檢索索引: 切塊、向量與關鍵字]] | 技術 | [[data/storage-layers\|資料分類與儲存]] | 草稿 |
 
 ## 還沒寫的主題
 

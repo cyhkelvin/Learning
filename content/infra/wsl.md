@@ -1,5 +1,5 @@
 ---
-title: WSL
+title: "WSL: 在 Windows 裡執行 Linux"
 track: infra
 stage: 系統
 type: tech
@@ -11,17 +11,17 @@ sources: []
 
 在 Windows 裡執行 [[infra/linux|Linux]] 環境，不必另開虛擬機。
 
-## path 
+## 路徑
   - [reference](https://www.cnblogs.com/lepeCoder/p/wsl_dir.html)
   - `C:\Users\<UserName>\AppData\Local\Packages\CanonicalGroupLimited.Ubuntu18.04onWindows_79rhkp1fndgsc\LocalState\rootfs`
   - `\\wsl$` can manipulate directory
 
 
-## notes
+## 備註
 
-安裝 Anaconda 的步驟見 [[foundations/tools/conda|Conda 環境管理]]。
+安裝 Anaconda 的步驟見 [[foundations/tools/conda|Conda]]。
 
-### release removed space in subsystem
+### 釋放子系統刪除檔案後的空間
 - [reference](https://zhuanlan.zhihu.com/p/358528257)
 - find vhd file of wsl, usually storage in `%PROFILE%\AppData\Local\Packages\CanonicalGroupLimited.UbuntuonWindows_79rhkp1fndgsc\LocalState\`
 - open powershell and command

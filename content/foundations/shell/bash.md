@@ -1,5 +1,5 @@
 ---
-title: Bash 與常用指令
+title: "Bash: 常用指令與腳本"
 track: foundations
 stage: Shell
 type: tech
@@ -9,21 +9,21 @@ tags: [bash, linux]
 sources: []
 ---
 
-寫腳本與操作伺服器常用的指令。終端機配色見 [[foundations/shell/zsh-colors|zsh 終端機配色]]，影音處理指令見 [[data/media/ffmpeg|FFmpeg 常用指令]]。
+寫腳本與操作伺服器常用的指令。終端機配色見 [[foundations/shell/zsh-colors|zsh]]，影音處理指令見 [[data/media/ffmpeg|FFmpeg]]。
 
-## file header
+## 檔案開頭
 1. `# -*- coding: utf-8 -*-`
 2. `#!/bin/bash` 
 3. `#!/usr/bin/python`
 
-## ssh to server
+## 用 SSH 連到伺服器
  - remotecommand -rcfile (for setting environment with given .bashrc)
 
-## open gnome terminal
+## 開啟 GNOME 終端機
  - gnome-terminal \-\- \<command\> (\-\-working-directory=\<path\>)
     **開新 terminal 並執行指令**
 
-## commands
+## 常用指令
  - `unset variable`
  - `comm file1 file2 > file3` (-1 except f1, -2 except f2, -3 except both)
  - `unix2dos<${unix_file}|iconv -f UTF-8 -t UTF-16 >${dos_file}`
@@ -34,20 +34,20 @@ sources: []
  - [ps command](https://www.uj5u.com/caozuo/254249.html)
  - [ubuntu system cmds](https://jasminmin.com/2019-05-03-ubuntu-commands/)
  - [pipes and filters](https://swcarpentry.github.io/shell-novice/04-pipefilter)
-### tar 
+### tar
 1. tar zcvf \<file_name\>.tar.gz -C \<execute_path\> \<dir_name\> 
    (tar:打包, gz:壓縮, 將\<execute_path\>/\<dir_name\> 壓縮在 file 裡，以後解壓縮直接是 \<dir_name\> 不會變成是絕對路徑)
 2. extract or unzip specific file [ref](https://hamisme.blogspot.com/2013/08/tar.html)
 3. tar -tf \<tar file\> 用來檢視僅打包的 .tar 檔案內容 [ref](https://terryl.in/zh/linux-tar-command/)
 4. 分割 tar 檔案`split -b 100MB demo.tar "demo_part_"`
 5. 結合並解開 tar `cat demo_part_* | tar -zxvf -` [ref](https://www.jinnsblog.com/2018/03/linux-tar-and-split-cat-example.html)
-### chmod and find
+### chmod 與 find
  since it needs to be r+w for user to browse folders but read files only
  - `find <path> -type d -exec chmod 555 {} +`
  [reference of exec](https://unix.stackexchange.com/questions/12902/how-to-run-find-exec)
  - `find <path> -type f -exec chmod 444 {} +`
 
-## scripting skills
+## 腳本技巧
   - [append array](https://linuxhint.com/bash_append_array/)
     - array  arrVar=("AC" "TV" "Mobile" "Fridge" "Oven" "Blender")
     - append  arrVar+=("Dish Washer") or arrVar=(${arrVar[@]} "Jack Fruit") arrVar=(${arrVar1[@]} ${arrVar2[@]})

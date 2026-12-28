@@ -1,5 +1,5 @@
 ---
-title: Skill 選用：抽象概念要用哪種方式呈現
+title: "Skill 選用: 抽象概念要用哪種方式呈現"
 track: lab
 stage: 研究中
 type: concept

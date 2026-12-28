@@ -1,5 +1,5 @@
 ---
-title: LLM 推論原理：prefill、decode 與 KV cache
+title: "LLM 推論原理: prefill、decode 與 KV cache"
 track: model
 stage: 原理
 type: concept
@@ -56,7 +56,7 @@ sources:
 
 模型權重只要放一份，KV cache 卻是**每個對話各一份**。同時使用的人數，多半是被它限制住的。
 
-## 選項：常見的加速方法
+## 選項: 常見的加速方法
 
 | 方法 | 做法 | 改善什麼 |
 |---|---|---|
@@ -80,4 +80,4 @@ sources:
 - **輸出太慢**：換小一點的模型、量化，或換記憶體頻寬更高的硬體
 - **人一多就排隊**：改用有 continuous batching 的伺服器，並限制 context 長度
 
-固定內容放前面為什麼能省錢，見 [[model/llm-api|呼叫 LLM API]]。實際量到的 prefill 時間見 [[model/local-model-benchmark|本地模型實測比較]]。
+固定內容放前面為什麼能省錢，見 [[model/llm-api|LLM API]]。實際量到的 prefill 時間見 [[model/local-model-benchmark|本地模型實測]]。

@@ -1,5 +1,5 @@
 ---
-title: 案例名稱
+title: "案例名稱: 一句說明"
 track: cases
 stage: 工具
 type: case

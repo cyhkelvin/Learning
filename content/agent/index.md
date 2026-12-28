@@ -1,5 +1,5 @@
 ---
-title: Agent
+title: "Agent: AI 代理"
 track: agent
 stage: 總覽
 type: concept
@@ -19,7 +19,7 @@ sources: []
 flowchart LR
   subgraph s0["基礎"]
     n4["Tool calling"]
-    n0["Agent loop 的設計"]
+    n0["Agent loop"]
   end
   subgraph s1["框架"]
     n1["Agent 框架比較"]
@@ -37,7 +37,7 @@ flowchart LR
     n9["追蹤與成本"]
   end
   subgraph s3["學習路線"]
-    n3["Agent 學習 Roadmap"]
+    n3["Agent 學習路線"]
   end
   n4 --> n6
   n0 --> n1
@@ -53,16 +53,16 @@ flowchart LR
 
 | 階段 | 筆記 | 類型 | 先修 | 狀態 |
 |---|---|---|---|---|
-| 基礎 | [[agent/tool-calling\|Tool calling：讓模型呼叫你的程式]] | 概念 | [[model/llm-api\|呼叫 LLM API]] | 草稿 |
-| 基礎 | [[agent/agent-loop\|Agent loop 的設計]] | 概念 | [[model/local-llm-serving\|地端 LLM 部署]] | 草稿 |
-| 框架 | [[agent/harness-comparison\|Agent 框架比較：Hermes、pi、Claude Code、smolagents]] | 技術 | [[agent/agent-loop\|Agent loop 的設計]] | 草稿 |
-| 框架 | [[agent/workflow-frameworks\|工作流框架：LangGraph、Agent SDK、Dify、n8n]] | 技術 | [[agent/agent-loop\|Agent loop 的設計]] | 草稿 |
-| 協定 | [[agent/mcp\|MCP：工具的共通接頭]] | 概念 | [[agent/tool-calling\|Tool calling]] | 草稿 |
-| 架構 | [[agent/memory-and-context\|記憶與 context 管理]] | 概念 | [[agent/agent-loop\|Agent loop 的設計]]、[[model/llm-api\|呼叫 LLM API]] | 草稿 |
-| 架構 | [[agent/multi-agent\|多 agent：什麼時候值得拆]] | 概念 | [[agent/agent-loop\|Agent loop 的設計]]、[[agent/memory-and-context\|記憶與 context 管理]] | 草稿 |
-| 治理 | [[agent/permissions-and-sandbox\|權限與沙箱：安裝 agent 外掛前的安全評估]] | 概念 | [[agent/agent-loop\|Agent loop 的設計]]、[[infra/docker\|Docker 映像與指令]] | 草稿 |
-| 治理 | [[agent/observability\|追蹤與成本：看見 agent 做了什麼]] | 概念 | [[agent/agent-loop\|Agent loop 的設計]]、[[model/llm-eval\|LLM 評估]] | 草稿 |
-| 學習路線 | [[agent/roadmap\|Agent 學習 Roadmap：建立、控制、維運、自我更新]] | 概念 | [[agent/agent-loop\|Agent loop 的設計]] | 草稿 |
+| 基礎 | [[agent/tool-calling\|Tool calling: 讓模型呼叫你的程式]] | 概念 | [[model/llm-api\|LLM API]] | 草稿 |
+| 基礎 | [[agent/agent-loop\|Agent loop: 七個決策點]] | 概念 | [[model/local-llm-serving\|本地 LLM 部署]] | 草稿 |
+| 框架 | [[agent/harness-comparison\|Agent 框架比較: Hermes、pi、Claude Code、smolagents]] | 技術 | [[agent/agent-loop\|Agent loop]] | 草稿 |
+| 框架 | [[agent/workflow-frameworks\|工作流框架: LangGraph、Agent SDK、Dify、n8n]] | 技術 | [[agent/agent-loop\|Agent loop]] | 草稿 |
+| 協定 | [[agent/mcp\|MCP: 工具的共通接頭]] | 概念 | [[agent/tool-calling\|Tool calling]] | 草稿 |
+| 架構 | [[agent/memory-and-context\|記憶與 context 管理]] | 概念 | [[agent/agent-loop\|Agent loop]]、[[model/llm-api\|LLM API]] | 草稿 |
+| 架構 | [[agent/multi-agent\|多 agent: 什麼時候值得拆]] | 概念 | [[agent/agent-loop\|Agent loop]]、[[agent/memory-and-context\|記憶與 context 管理]] | 草稿 |
+| 治理 | [[agent/permissions-and-sandbox\|權限與沙箱: 安裝 agent 外掛前的安全評估]] | 概念 | [[agent/agent-loop\|Agent loop]]、[[infra/docker\|Docker]] | 草稿 |
+| 治理 | [[agent/observability\|追蹤與成本: 看見 agent 做了什麼]] | 概念 | [[agent/agent-loop\|Agent loop]]、[[model/llm-eval\|LLM 評估]] | 草稿 |
+| 學習路線 | [[agent/roadmap\|Agent 學習路線: 建立、控制、維運、自我更新]] | 概念 | [[agent/agent-loop\|Agent loop]] | 草稿 |
 
 ## 還沒寫的主題
 

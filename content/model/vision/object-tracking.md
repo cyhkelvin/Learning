@@ -11,12 +11,12 @@ sources: []
 
 分成先偵測再關聯（track-by-detect）與端到端兩條路線，後半整理常用資料集與評估指標。訓練自己的追蹤模型見 [[model/vision/pytracking-ltr|PyTracking LTR]]，不靠深度學習的作法見 [[model/vision/optical-flow|光流]]。
 
-## algorithm and models
+## 演算法與模型
   - pytracking [github](https://github.com/visionml/pytracking)
   - mmlab model zoo [github](https://github.com/open-mmlab/mmtracking/blob/master/docs/zh_cn/model_zoo.md)
   - CVPR 2022 [論文推薦](https://cloud.tencent.com/developer/article/2020116)
 
-### track-by-detect vs end-to-end
+### 比較: track-by-detect 與 end-to-end
   - track-by-detect (multi-object) 基礎算法 [reference](https://zhuanlan.zhihu.com/p/628015159)
     - algorithms
       - Euclidean distance tracking
@@ -51,7 +51,7 @@ sources: []
       - attention-based mechanism with encoder/recoder architecture
       - pretrained with facebook [mae architecture](https://github.com/facebookresearch/mae)
       - [paper](https://openaccess.thecvf.com/content/CVPR2023/papers/Wei_Autoregressive_Visual_Tracking_CVPR_2023_paper.pdf)
-### multi-object tracking vs visual object tracking
+### 比較: 多物件追蹤與視覺物件追蹤
   - multi object tracking [reference](https://peaceful0907.medium.com/%E5%88%9D%E6%8E%A2%E7%89%A9%E4%BB%B6%E8%BF%BD%E8%B9%A4-multiple-object-tracking-mot-4f1b42e959f9)
   - visual object tracking (參考 ARTrack 論文)
     - 主要架構是做 template和 search image(object)的配對
@@ -61,17 +61,17 @@ sources: []
     - 最後透過簡單結構進行template與target的比對
   - single object tracking [paper](https://arxiv.org/ftp/arxiv/papers/2201/2201.13066.pdf)
     
-### Transformer in visual tracking:
+### 視覺追蹤中的 Transformer
   - TransT: 用attention機制去做feature fusion與長距離相似特徵關聯
   - MixFormer: 用attention去融合target, template資訊
   - OSTrack: 做一個候選target估算，去判斷不需要進行追蹤的範圍
   - ARTracker: 以attention機制為基礎，透過encoder去取得target的時序/空間特徵token，再由decoder結合template取得結果
 
 
-## datasets
+## 資料集
   - paper with code [resources](https://paperswithcode.com/datasets?task=object-tracking)
 
-### LaSOT (Large-scale Single Object Tracking)
+### LaSOT（Large-scale Single Object Tracking）
   - data download: [resource](https://huggingface.co/datasets/l-lt/LaSOT/tree/main)
   - paper: [CVPR-2019](https://openaccess.thecvf.com/content_CVPR_2019/papers/Fan_LaSOT_A_High-Quality_Benchmark_for_Large-Scale_Single_Object_Tracking_CVPR_2019_paper.pdf)
   - 分析: [reference](https://blog.csdn.net/MJ17709005513/article/details/120961344)
@@ -97,7 +97,7 @@ sources: []
       - 長寬比變化  ARC(aspect ratio change) The ratio of bounding box aspect ratio is outside the rage [0.5, 2]
       - 低分辨率    LR The target box is smaller than 1000 pixels in at least one frame
         ![LaSOT 影片屬性分布](images/LaSOT_video_attribute_distribution.png)
-### OTB (Object Tracking Benchmark)
+### OTB（Object Tracking Benchmark）
   - 與 VOT 進行比較 [reference](https://blog.csdn.net/Tang_Zhe/article/details/121827534)
   - 11種變化: 光照變化、尺度變化、遮擋、形變、運動模糊、快速運動、平面內旋轉、平面外旋轉、出視野、背景干擾、低像素
   - 矩形框初始化時+隨機干擾
@@ -106,14 +106,14 @@ sources: []
     - precision plot, 預測與答案的中心位置誤差(Average Pixel Error)
     - success plot, 邊框重疊率的AUC, AOR(Average overlap rate)
     - temporal/spatial robustness evaluation
-### VOT (Visual Object Tracking)
+### VOT（Visual Object Tracking）
   - 沒有灰度，更精細，分辨率較高，從第一幀開始
   - 強調檢測、追蹤不分離
   - 評價指標
     - accuracy(AOR)/robustness(定義追蹤失敗)
     - EFO(equivalent filter operations) 衡量追蹤速度
     - EAO(expected average overlap) 影片時序長度為橫軸，準確率為縱軸
-### AVisT : A Benchmark for Visual Object Tracking in Adverse Visibility
+### AVisT（Visual Object Tracking in Adverse Visibility）
   - [paper](https://bmvc2022.mpi-inf.mpg.de/0817.pdf)
   - [google drive](https://drive.google.com/drive/folders/1rlwTP91a3GYobOoIE9sprFxISE5v8d90)
   - 各種特殊場景/物件:

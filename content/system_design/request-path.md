@@ -1,5 +1,5 @@
 ---
-title: 一個請求經過哪些元件
+title: "請求路徑: 一個請求經過哪些元件"
 track: system_design
 stage: 流量與擴展
 type: concept
@@ -44,7 +44,7 @@ flowchart LR
 | Message Queue＋Worker | 把耗時工作改成非同步、削峰 | 請求要等工作做完才回應，尖峰時直接塞爆 |
 | 物件儲存 | 存圖片、影片、原始檔等大檔案 | 大檔塞進資料庫，備份與查詢都變慢 |
 
-## 情境：流量暴增
+## 情境: 流量暴增
 
 先分清楚三個動作：
 
@@ -62,14 +62,14 @@ flowchart LR
 | 4. 快取 | 存熱門資料 | [[system_design/caching\|cache-aside＋TTL 隨機值]] |
 | 5. 非同步 | 耗時工作排隊 | [[system_design/message-queue\|佇列]] 削峰填谷，前端用 job id 查進度 |
 | 6. 資料 | 最終存放，最難擴展 | 索引 → 讀副本 → 搜尋引擎分擔 → [[system_design/partitioning\|分片]] |
-| 7. 推論（AI 特有） | GPU，最貴 | 批次推論、量化、簡單任務分流到小模型，見 [[model/local-llm-serving\|地端 LLM 部署]] |
+| 7. 推論（AI 特有） | GPU，最貴 | 批次推論、量化、簡單任務分流到小模型，見 [[model/local-llm-serving\|本地 LLM 部署]] |
 | 8. 外部服務 | 第三方 API | 限流、指數退避重試、熔斷、逾時降級 |
 
 因人而異或帶登入資訊的回應，不能放進公開快取。
 
 **短時間搶購**這類情境可以這樣組：邊緣限流 → Redis 原子扣庫存 → 佇列非同步建單 → 以冪等 key 防重複。
 
-## 選項：負載平衡與 session
+## 選項: 負載平衡與 session
 
 | 面向 | L4（NLB） | L7（ALB） |
 | --- | --- | --- |

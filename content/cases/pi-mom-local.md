@@ -1,5 +1,5 @@
 ---
-title: 用 AI 協作開發本地 agent：pi-mom-local
+title: "pi-mom-local: 以 AI 協作開發本地訊息驅動 pi agent"
 track: cases
 stage: AI 協作
 type: case
@@ -62,9 +62,9 @@ flowchart LR
 
 ## 連回用到的節點
 
-- 迴圈與工具的設計：[[agent/agent-loop|Agent loop 的設計]]
+- 迴圈與工具的設計：[[agent/agent-loop|Agent loop]]
 - 使用的框架：[[agent/harness-comparison|Agent 框架比較]] 裡的 pi
-- 模型怎麼選：[[model/local-model-benchmark|本地模型實測比較]]
+- 模型怎麼選：[[model/local-model-benchmark|本地模型實測]]
 - 執行指令的隔離：[[agent/permissions-and-sandbox|權限與沙箱]]
 
 ## 第二階段（有新進展再補）

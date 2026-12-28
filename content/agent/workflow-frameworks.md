@@ -1,5 +1,5 @@
 ---
-title: 工作流框架：LangGraph、Agent SDK、Dify、n8n
+title: "工作流框架: LangGraph、Agent SDK、Dify、n8n"
 track: agent
 stage: 框架
 type: tech

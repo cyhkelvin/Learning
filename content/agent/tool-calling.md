@@ -1,5 +1,5 @@
 ---
-title: Tool calling：讓模型呼叫你的程式
+title: "Tool calling: 讓模型呼叫你的程式"
 track: agent
 stage: 基礎
 type: concept
@@ -40,7 +40,7 @@ sequenceDiagram
 - 需要精確計算，不能讓模型心算
 - 需要採取行動：建立行事曆、發送通知
 
-## 選項：工具怎麼設計
+## 選項: 工具怎麼設計
 
 | 設計點 | 建議 | 原因 |
 |---|---|---|
@@ -53,7 +53,7 @@ sequenceDiagram
 
 使用者 ID 就是「不要讓模型填」的典型：由程式從登入狀態帶入，模型才不會查到別人的資料。
 
-## 取捨：要不要強制
+## 取捨: 要不要強制
 
 | 做法 | 得到什麼 | 付出什麼 |
 |---|---|---|
@@ -78,4 +78,4 @@ Strict 只保證**格式**，不保證內容合理。金額、日期範圍、權
 - **同一組工具要給多個 AI 應用使用**：包成 [[agent/mcp|MCP]] server
 - **工具能刪除、付款或對外發送**：先看 [[agent/permissions-and-sandbox|權限與沙箱]]的分級
 
-本地模型的工具呼叫能力差很多，實測見 [[model/local-model-benchmark|本地模型實測比較]]。
+本地模型的工具呼叫能力差很多，實測見 [[model/local-model-benchmark|本地模型實測]]。

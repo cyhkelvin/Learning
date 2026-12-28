@@ -15,7 +15,7 @@ sources:
 ## 概念
   1. 敘述統計/推論統計
   2. 母體(population)的特徵-參數; 樣本(sample)的特徵-統計量
-## 抽樣: 以偏概全 or 一葉知秋
+## 抽樣: 以偏概全或一葉知秋
   1. 樣本: 母體的一部分
   2. 分類:
    - 簡單隨機
@@ -44,7 +44,7 @@ sources:
    - 四分位差(quartile deviation;QD) (Q3-Q1)/2
    - 標準差(Standard Deviation)
   2. 箱型圖(min-Q1-median-Q3-max)
-## 標準差 sigma(小寫)
+## 標準差 σ（小寫 sigma）
   1. 母體sigma: sqrt(sigma(i= 1 to n, (Xi-mu)^2)/n)
   2. 樣本 s:    sqrt(sigma(i= 1 to n, (Xi-x-bar)^2)/(n-1))
   3. 變異係數(coefficient of variance; C.V) sigma/mu 表示變動程度
