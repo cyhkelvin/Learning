@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG 架構對照</title>
+<link rel="stylesheet" href="page.css">
+<style>
+.archs { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: .5rem; }
+.archs button { padding: .55rem .7rem; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); line-height: 1.4; }
+.archs b { display: block; font-size: .95rem; }
+.archs span { color: var(--soft); font-size: .85rem; }
+.archs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.archs button[aria-pressed="true"] span { color: inherit; }
+#name { margin: 1.25rem 0 .75rem; }
+.lane { margin-bottom: .75rem; padding: .75rem .9rem 1rem; border: 1px solid var(--line); border-radius: 10px; }
+.lane.agent { border: 2px solid var(--accent); }
+.lane h2 { font-size: .92rem; font-weight: 600; color: var(--soft); }
+.lane.agent h2 { color: var(--accent); }
+.flow { display: flex; flex-wrap: wrap; gap: .6rem 0; align-items: center; }
+.flow + .flow { margin-top: .6rem; }
+.flow > * + *::before { content: "→"; padding: 0 .4rem; color: var(--soft); }
+.flow > * { display: flex; align-items: center; }
+.node { padding: .35rem .7rem; border: 1px solid var(--soft); border-radius: 7px; background: var(--panel); font-size: .95rem; line-height: 1.5; }
+button.node { border-style: dashed; border-color: var(--line); background: none; color: var(--soft); }
+button.node[aria-pressed="true"] { border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.on { margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.on li { padding: .6rem 0; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<header>
+  <h1>RAG 架構對照</h1>
+  <p class="soft">資料來自筆記 <a href="../../app_design/rag">RAG 架構入門</a></p>
+</header>
+<main>
+  <div class="archs" id="archs" role="group" aria-label="選擇架構"></div>
+  <p id="name" aria-live="polite"></p>
+  <section class="lane"><h2>離線：建索引</h2><div id="offline"></div></section>
+  <section class="lane" id="online-lane"><h2></h2><div id="online"></div></section>
+  <ul class="on" id="on"></ul>
+</main>
+<script type="module">
+import { readNote, run, esc } from "./page.js"
+
+// 流程的位置寫在這裡；架構名稱、打開哪些元件、元件說明都從筆記的表格讀。
+// 以 ? 開頭的是選配元件，名稱等於「架構」表的欄名。
+const OFFLINE = [
+  ["資料來源", "切塊", "Embedding", "向量庫"],
+  ["?多模態", "向量庫"],
+  ["?關鍵字"],
+  ["?圖譜"],
+]
+const ONLINE = [["問題", "?路由", "?改寫", "檢索", "?融合", "?重排檢查", "Prompt", "LLM", "回答"], ["?Agent"]]
+
+run(async () => {
+  const note = await readNote("app_design/rag")
+  const [arch] = note.tables("架構")
+  const [comp] = note.tables("元件")
+  const options = arch.heads.slice(1, -1)
+  const squash = (s) => s.replace(/[\s/]/g, "")
+  const info = Object.fromEntries(
+    options.map((o) => {
+      const row = comp.rows.find((r) => squash(r["元件"].textContent).includes(squash(o)))
+      if (!row) throw new Error(`「元件」表裡找不到「${o}」`)
+      return [o, row]
+    }),
+  )
+  const archs = arch.rows.map((r) => ({
+    name: r["架構"].textContent.trim(),
+    solves: r["主要解決"].textContent.trim(),
+    on: options.filter((o) => r[o].textContent.trim()),
+  }))
+  const key = (list) => [...list].sort().join()
+  const label = (o) => info[o]["元件"].textContent.trim()
+  const $ = (id) => document.getElementById(id)
+
+  $("archs").innerHTML = archs
+    .map((a, i) => `<button data-arch="${i}"><b>${esc(a.name)}</b><span>${esc(a.solves)}</span></button>`)
+    .join("")
+  const flows = (rows) =>
+    rows
+      .map((row) => {
+        const nodes = row.map((n) =>
+          n[0] === "?"
+            ? `<div><button class="node" data-opt="${esc(n.slice(1))}">${esc(label(n.slice(1)))}</button></div>`
+            : `<div><span class="node">${esc(n)}</span></div>`,
+        )
+        return `<div class="flow">${nodes.join("")}</div>`
+      })
+      .join("")
+  $("offline").innerHTML = flows(OFFLINE)
+  $("online").innerHTML = flows(ONLINE)
+
+  const active = new Set(archs[0].on)
+  function draw() {
+    const match = archs.find((a) => key(a.on) === key(active))
+    for (const b of document.querySelectorAll("[data-arch]"))
+      b.setAttribute("aria-pressed", archs[b.dataset.arch] === match)
+    for (const b of document.querySelectorAll("[data-opt]"))
+      b.setAttribute("aria-pressed", active.has(b.dataset.opt))
+    $("name").innerHTML = match
+      ? `<b>${esc(match.name)}</b>：${esc(match.solves)}`
+      : `<b>自訂組合</b>：不在八種常見架構裡`
+    const agent = active.has("Agent")
+    $("online-lane").classList.toggle("agent", agent)
+    $("online-lane").querySelector("h2").textContent = agent
+      ? "線上：由 agent 決定要不要查、查哪裡、查幾次"
+      : "線上：每次提問走一遍"
+    $("on").innerHTML = active.size
+      ? options
+          .filter((o) => active.has(o))
+          .map((o) => {
+            const r = info[o]
+            return `<li><b>${esc(label(o))}</b>：${r["解決什麼問題"].innerHTML}<br><span class="soft">什麼時候加：${r["什麼時候加"].innerHTML}｜關鍵字：${r["關鍵字"].innerHTML}</span></li>`
+          })
+          .join("")
+      : `<li class="soft">只有必要元件。點虛線框可以自己加上選配元件。</li>`
+  }
+  document.querySelector("main").addEventListener("click", (e) => {
+    const b = e.target.closest("button")
+    if (!b) return
+    if (b.dataset.arch) {
+      active.clear()
+      archs[b.dataset.arch].on.forEach((o) => active.add(o))
+    } else if (!active.delete(b.dataset.opt)) active.add(b.dataset.opt)
+    draw()
+  })
+  draw()
+})
+</script>
+</body>
+</html>

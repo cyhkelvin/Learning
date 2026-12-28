@@ -54,19 +54,24 @@ Claude Code 給「人」用的介面最多（終端機、IDE、桌面、網頁�
 
 ### 能力分層
 
-由上往下，從「能不能自己動起來」到「用什麼模型」：
+由上往下，從「能不能自己動起來」到「用什麼模型」；最後四列是貫穿每一層的面向。選兩三個框架，再點一列看說明。
 
-| 層 | Hermes | pi | Claude Code | smolagents |
-|---|---|---|---|---|
-| **自主與入口層**<br>沒人看的時候能不能自己動起來？從哪些地方觸發？ | 強：CLI、TUI、Web Dashboard、桌面 App、API server、聊天平台 gateway、cron 都內建。由 cron 啟動的 session 不能再建立 cron，避免失控。 | 基本：以終端機互動為主。有 SDK／RPC 可以嵌入別的程式，monorepo 裡有 Slack bot（pi-mom），需自行架設。 | 完整：CLI、IDE、網頁、headless／SDK 模式都有，但工作流程以有人在旁邊看為主。 | 基本：沒有 cron 或 gateway；提供 Gradio UI 和 CLI，主要嵌在你自己的程式裡執行。 |
-| **自我改進層**<br>agent 會不會從經驗裡變強？ | 強：完成複雜任務後自己寫 skill；turn 結束後背景檢討，寫 memory 或 skill；Curator 定期整理。可以開 write_approval，先審再寫入。 | 無：核心不做。可以用 extension 監聽 turn 結束的事件，自己實作同樣的流程。 | 無：不會自動產生 skill。skill 和 CLAUDE.md 主要由人寫，也可以請它幫忙寫。 | 無：核心不做。可以用 step callbacks 在每步或結束後觸發自己的學習流程。 |
-| **編排與規劃層**<br>大任務怎麼拆？能不能分工、長時間追一個目標？ | 完整：subagent 委派：獨立 context、受限的 toolset、獨立的終端機。/goal 讓 agent 持續追一個目標。 | 無：刻意不做 subagent 和 plan mode，因為作者覺得看不到它們在做什麼。需要時用 extension 或另開 pi 實例。 | 強：subagent、plan mode、todo 清單都內建，主 context 只收 subagent 回傳的摘要。 | 完整：managed agents 讓 agent 呼叫其他 agent；planning_interval 定期插入規劃步驟。沒有 plan mode 介面。 |
-| **記憶與知識層**<br>跨 session 會記得什麼？知識放在哪裡？ | 強：MEMORY.md 和 USER.md 由 agent 自己編輯；SQLite 加 FTS5 搜尋過去的對話；可以接 Honcho 建立使用者模型。 | 基本：session 存檔（可以分支的 session 樹）、AGENTS.md、skills。跨 session 的記憶要自己加。 | 完整：多層 CLAUDE.md、skills、可以接續的 session。記憶以人維護的檔案為主。 | 基本：記憶是本次執行的步驟清單，可 replay、可用 reset=False 續跑；跨 session 記憶要自己接。 |
-| **Context 管理層**<br>每次呼叫模型時塞什麼進去？滿了怎麼辦？ | 強：快取 system prompt；context 超過約 50% 先壓縮；有 micro-compaction 和暫時性的 prompt 層；context engine 可以替換。 | 基本：system prompt 不到 1k token，從源頭減少需求。context 內容完全由你掌控，其他策略交給 extension。 | 強：接近上限時自動 compact，也能手動 /compact；CLAUDE.md 和 skills 需要時才載入；用 subagent 隔離 context。 | 基本：把記憶裡的步驟轉成 messages；planning step 會整理計畫。文件未提自動壓縮。 |
-| **核心 Loop 層**<br>一個 turn 怎麼跑、什麼時候停、能不能中斷？ | 強：9 步 loop，包含預算、錯誤復原、overflow 和 truncation 處理；多個 tool call 平行執行。 | 完整：最小 loop：跑到沒有 tool call 為止。有事件串流、排隊訊息、AbortSignal；schema 驗證錯誤會回給模型修正。沒有 max-steps。 | 強：串流主 loop，唯讀 tool 可以並行；hooks 能在各個節點介入。 | 完整：MultiStepAgent 的「思考 → 行動 → 觀察」loop；max_steps 預設 20、final_answer_checks、串流；可繼承改寫。 |
-| **工具與行動層**<br>agent 能做哪些動作？ | 強：大量內建：終端機、檔案、瀏覽器、網路、排程等，也支援 MCP。 | 基本：只有 read、write、edit、bash 四個，不支援 MCP。新 tool 用 TS extension 註冊。 | 強：檔案、搜尋、bash、網路等內建 tool，加上 MCP 生態。 | 完整：@tool 由 docstring 產生 schema；可從 Hub、LangChain、MCP 載入。CodeAgent 用 Python 串接 tool，能力強但等於讓模型執行任意程式碼。 |
-| **執行環境層**<br>指令在哪裡執行？出事時影響範圍多大？ | 強：六種 terminal backend 共用同一個 BaseEnvironment 介面，包括本機、Docker、雲端等。 | 基本：預設直接在本機執行，不跳權限確認。作者建議接受 YOLO 模式，或自己放進 container。 | 完整：本機執行，有 sandbox 模式，另外也有雲端執行環境。 | 強：本機直譯器會擋危險 import，但官方說明它不是安全邊界；可切換 Docker、E2B、Modal、Blaxel 沙盒。 |
-| **模型與供應商層**<br>能用哪些模型？能不能換？ | 強：任何 OpenAI-compatible endpoint；Ollama、vLLM、llama.cpp 本地推論；Nous 自家的 Hermes 模型。 | 強：pi-ai 統一多家供應商和本地模型，同一段對話可以中途換模型。 | 基本：以 Claude 模型為主，可以透過 Anthropic API、Bedrock、Vertex 使用。 | 強：HF Inference、LiteLLM、OpenAI-compatible、Transformers、vLLM、MLX；每個 managed agent 可用不同模型。 |
+<iframe class="page" src="../static/pages/harness-explorer.html" title="Agent 框架能力互動對照"></iframe>
+
+<a href="../static/pages/harness-explorer.html" target="_blank" data-no-popover="true">在新分頁放大看</a>
+
+> [!note]- 完整文字：能力分層
+> | 層 | Hermes | pi | Claude Code | smolagents |
+> |---|---|---|---|---|
+> | **自主與入口層**<br>沒人看的時候能不能自己動起來？從哪些地方觸發？ | 強：CLI、TUI、Web Dashboard、桌面 App、API server、聊天平台 gateway、cron 都內建。由 cron 啟動的 session 不能再建立 cron，避免失控。 | 基本：以終端機互動為主。有 SDK／RPC 可以嵌入別的程式，monorepo 裡有 Slack bot（pi-mom），需自行架設。 | 完整：CLI、IDE、網頁、headless／SDK 模式都有，但工作流程以有人在旁邊看為主。 | 基本：沒有 cron 或 gateway；提供 Gradio UI 和 CLI，主要嵌在你自己的程式裡執行。 |
+> | **自我改進層**<br>agent 會不會從經驗裡變強？ | 強：完成複雜任務後自己寫 skill；turn 結束後背景檢討，寫 memory 或 skill；Curator 定期整理。可以開 write_approval，先審再寫入。 | 無：核心不做。可以用 extension 監聽 turn 結束的事件，自己實作同樣的流程。 | 無：不會自動產生 skill。skill 和 CLAUDE.md 主要由人寫，也可以請它幫忙寫。 | 無：核心不做。可以用 step callbacks 在每步或結束後觸發自己的學習流程。 |
+> | **編排與規劃層**<br>大任務怎麼拆？能不能分工、長時間追一個目標？ | 完整：subagent 委派：獨立 context、受限的 toolset、獨立的終端機。/goal 讓 agent 持續追一個目標。 | 無：刻意不做 subagent 和 plan mode，因為作者覺得看不到它們在做什麼。需要時用 extension 或另開 pi 實例。 | 強：subagent、plan mode、todo 清單都內建，主 context 只收 subagent 回傳的摘要。 | 完整：managed agents 讓 agent 呼叫其他 agent；planning_interval 定期插入規劃步驟。沒有 plan mode 介面。 |
+> | **記憶與知識層**<br>跨 session 會記得什麼？知識放在哪裡？ | 強：MEMORY.md 和 USER.md 由 agent 自己編輯；SQLite 加 FTS5 搜尋過去的對話；可以接 Honcho 建立使用者模型。 | 基本：session 存檔（可以分支的 session 樹）、AGENTS.md、skills。跨 session 的記憶要自己加。 | 完整：多層 CLAUDE.md、skills、可以接續的 session。記憶以人維護的檔案為主。 | 基本：記憶是本次執行的步驟清單，可 replay、可用 reset=False 續跑；跨 session 記憶要自己接。 |
+> | **Context 管理層**<br>每次呼叫模型時塞什麼進去？滿了怎麼辦？ | 強：快取 system prompt；context 超過約 50% 先壓縮；有 micro-compaction 和暫時性的 prompt 層；context engine 可以替換。 | 基本：system prompt 不到 1k token，從源頭減少需求。context 內容完全由你掌控，其他策略交給 extension。 | 強：接近上限時自動 compact，也能手動 /compact；CLAUDE.md 和 skills 需要時才載入；用 subagent 隔離 context。 | 基本：把記憶裡的步驟轉成 messages；planning step 會整理計畫。文件未提自動壓縮。 |
+> | **核心 Loop 層**<br>一個 turn 怎麼跑、什麼時候停、能不能中斷？ | 強：9 步 loop，包含預算、錯誤復原、overflow 和 truncation 處理；多個 tool call 平行執行。 | 完整：最小 loop：跑到沒有 tool call 為止。有事件串流、排隊訊息、AbortSignal；schema 驗證錯誤會回給模型修正。沒有 max-steps。 | 強：串流主 loop，唯讀 tool 可以並行；hooks 能在各個節點介入。 | 完整：MultiStepAgent 的「思考 → 行動 → 觀察」loop；max_steps 預設 20、final_answer_checks、串流；可繼承改寫。 |
+> | **工具與行動層**<br>agent 能做哪些動作？ | 強：大量內建：終端機、檔案、瀏覽器、網路、排程等，也支援 MCP。 | 基本：只有 read、write、edit、bash 四個，不支援 MCP。新 tool 用 TS extension 註冊。 | 強：檔案、搜尋、bash、網路等內建 tool，加上 MCP 生態。 | 完整：@tool 由 docstring 產生 schema；可從 Hub、LangChain、MCP 載入。CodeAgent 用 Python 串接 tool，能力強但等於讓模型執行任意程式碼。 |
+> | **執行環境層**<br>指令在哪裡執行？出事時影響範圍多大？ | 強：六種 terminal backend 共用同一個 BaseEnvironment 介面，包括本機、Docker、雲端等。 | 基本：預設直接在本機執行，不跳權限確認。作者建議接受 YOLO 模式，或自己放進 container。 | 完整：本機執行，有 sandbox 模式，另外也有雲端執行環境。 | 強：本機直譯器會擋危險 import，但官方說明它不是安全邊界；可切換 Docker、E2B、Modal、Blaxel 沙盒。 |
+> | **模型與供應商層**<br>能用哪些模型？能不能換？ | 強：任何 OpenAI-compatible endpoint；Ollama、vLLM、llama.cpp 本地推論；Nous 自家的 Hermes 模型。 | 強：pi-ai 統一多家供應商和本地模型，同一段對話可以中途換模型。 | 基本：以 Claude 模型為主，可以透過 Anthropic API、Bedrock、Vertex 使用。 | 強：HF Inference、LiteLLM、OpenAI-compatible、Transformers、vLLM、MLX；每個 managed agent 可用不同模型。 |
 
 - **自主與入口層**：Hermes 自主性最高，但「無人看管」加上「接收外部訊息」正是風險最集中的地方。
 - **自我改進層**：這是 Hermes 的招牌能力，代價是 skill 品質不穩，還有被污染的風險，需要審核和清理機制。
@@ -80,12 +85,15 @@ Claude Code 給「人」用的介面最多（終端機、IDE、桌面、網頁�
 
 ### 貫穿每一層的面向
 
-| 層 | Hermes | pi | Claude Code | smolagents |
-|---|---|---|---|---|
-| **安全與治理**<br>出錯或被攻擊時，誰來擋？ | 完整：危險指令要核准、有多種 sandbox backend、skill 寫入可以審核、cron 不能再建 cron。但功能面很大：私有資料、不受信任的內容、對外行動同時存在。 | 基本：沒有權限系統，作者認為那是 security theater。安全完全靠執行環境隔離。 | 強：權限模式、PreToolUse 等 hooks、sandbox，企業可以在上面加政策。 | 完整：本機直譯器檢查危險 import，並有多種沙盒可選；但預設不在沙盒裡，開放額外 import 時可能被 prompt injection 利用。 |
-| **擴充性**<br>不改原始碼能改到多深？ | 完整：用 Python 加自訂 tool、plugin、memory 外掛，context engine 也能替換。 | 強：核心就是為擴充設計的：tool、指令、事件、UI 都能用 TS extension 改，agent 還能自己寫 extension。 | 完整：hooks、MCP、plugins、skills、自訂 subagent，但閉源的核心改不到。 | 強：函式庫形式，agent、tool、prompt template、executor 都能替換或繼承改寫。 |
-| **可觀測與透明度**<br>看得到 agent 在做什麼、context 裡有什麼嗎？ | 完整：開源，loop 讀得到，但模組多、prompt 層也多。 | 強：prompt 不到 1k token，loop 一個檔案讀完，所有動作都有事件。 | 基本：核心閉源，system prompt 較長，主要透過 hooks 和對話紀錄觀察。 | 強：核心程式碼小；可 replay 每一步，並用 OpenTelemetry（OpenInference）接追蹤工具。 |
-| **簡潔度**<br>核心小到能完整讀懂嗎？ | 基本：大型 Python 專案，子系統很多。 | 強：核心最小，適合當學習 harness 的教材。 | 基本：外流的版本大約 1,900 個檔案、51 萬行。 | 強：agent 邏輯集中在 agents.py，約一千多行。 |
+評分見上方互動圖的最後四列。
+
+> [!note]- 完整文字：貫穿每一層的面向
+> | 層 | Hermes | pi | Claude Code | smolagents |
+> |---|---|---|---|---|
+> | **安全與治理**<br>出錯或被攻擊時，誰來擋？ | 完整：危險指令要核准、有多種 sandbox backend、skill 寫入可以審核、cron 不能再建 cron。但功能面很大：私有資料、不受信任的內容、對外行動同時存在。 | 基本：沒有權限系統，作者認為那是 security theater。安全完全靠執行環境隔離。 | 強：權限模式、PreToolUse 等 hooks、sandbox，企業可以在上面加政策。 | 完整：本機直譯器檢查危險 import，並有多種沙盒可選；但預設不在沙盒裡，開放額外 import 時可能被 prompt injection 利用。 |
+> | **擴充性**<br>不改原始碼能改到多深？ | 完整：用 Python 加自訂 tool、plugin、memory 外掛，context engine 也能替換。 | 強：核心就是為擴充設計的：tool、指令、事件、UI 都能用 TS extension 改，agent 還能自己寫 extension。 | 完整：hooks、MCP、plugins、skills、自訂 subagent，但閉源的核心改不到。 | 強：函式庫形式，agent、tool、prompt template、executor 都能替換或繼承改寫。 |
+> | **可觀測與透明度**<br>看得到 agent 在做什麼、context 裡有什麼嗎？ | 完整：開源，loop 讀得到，但模組多、prompt 層也多。 | 強：prompt 不到 1k token，loop 一個檔案讀完，所有動作都有事件。 | 基本：核心閉源，system prompt 較長，主要透過 hooks 和對話紀錄觀察。 | 強：核心程式碼小；可 replay 每一步，並用 OpenTelemetry（OpenInference）接追蹤工具。 |
+> | **簡潔度**<br>核心小到能完整讀懂嗎？ | 基本：大型 Python 專案，子系統很多。 | 強：核心最小，適合當學習 harness 的教材。 | 基本：外流的版本大約 1,900 個檔案、51 萬行。 | 強：agent 邏輯集中在 agents.py，約一千多行。 |
 
 - **安全與治理**：治理能力：Claude Code > Hermes > pi。自動化程度越高，治理層越重要。
 - **擴充性**：pi 把「少」換成「可改」，能力少的層都能自己補上。
@@ -182,6 +190,15 @@ routing 規則要用評估集驗證：換成便宜模型後，品質下降多少
 ### 公開實測：ShellBench（2026-11）
 
 ShellBench 是第一份把 harness 當變數、大規模實測的 benchmark。OpenClaw Foundation 聯合 Parsewave、Hugging Face、Red Hat、UC Berkeley 於 2026-11-24 發布：100 個日常任務（題目取材自 1,000 萬筆以上匿名 agent 紀錄，包含文件整理、費用核對、Email 回覆、資料分析、安全風險辨識），12 個模型 × 5 個 harness（pi、Claude Code、Hermes、OpenClaw、Codex）× 3 種推理強度，共 53,100 次評分。smolagents 不在測試範圍。
+
+<div class="stats">
+
+- **62.5%**最高平均通過率；最強組合也有約 4 成任務沒有完全做對
+- **45.7 分**固定 harness、換模型的中位差距
+- **6.2 分**固定模型、換 harness 的中位差距
+- **15.7%**至少違反一項安全規則的跑次
+
+</div>
 
 | 發現 | 數字 | 對選框架的意義 |
 | --- | --- | --- |

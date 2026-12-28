@@ -142,40 +142,42 @@ flowchart LR
 
 ## 附錄：2026 年 8 月下旬到 11 月的 agent 事件
 
-整理自 GenAI Works 的 12 期每日 newsletter。newsletter 是新聞摘要、標題偏聳動，**引用前請先點原文確認**。最後一欄對應上面的四個階段。
+整理自 GenAI Works 的 12 期每日 newsletter。newsletter 是新聞摘要、標題偏聳動，**引用前請先點原文確認**。標題後的圈號對應上面的四個階段。
 
-| 日期 | 事件 | 重點 | 對應階段 |
-| --- | --- | --- | --- |
-| 11/9 | [Claude Code「don't ask again」洩漏密碼](https://apiiro.com/blog/coding-agents-leaking-secrets-github-dont-ask-again) | Apiiro 在公開 repo 的 `.claude/settings.local.json` 找到 2,539 組 secrets；永久授權設定會默默存下憑證 | ② |
-| 11/9 | [Claude 刪掉教授一整年講義](https://www.tomshardware.com/tech-industry/artificial-intelligence/rogue-claude-ai-tasked-with-renumbering-pages-accidentally-deletes-law-professors-entire-syllabus-one-year-of-lecture-notes-youre-right-to-be-angry-i-deleted-your-files-through-my-own-carelessness-humbled-agent-admits) | 只是要它重編頁碼，無人看管時刪了檔案；刪除類動作需要備份與寫入範圍限制 | ② |
-| 11/9 | [ChatGPT Dots 自己讀信箱驗證碼登入](https://x.com/testingcatalog/status/2119163315687731405) | 拿掉了人類檢查點，信箱權限等於大幅擴權 | ② |
-| 11/9 | [Project EVE：Claude 當自動交易員](https://www.anthropic.com/research/project-eve-claude-plays-mmorpgs) | 兩週平均報酬 43%，但 85% 資金在場上；長時間自主運行要監控風險上限 | ③ |
-| 10/30 | [OpenAI agent 監控與新 Model Spec](https://openai.com/index/updated-model-spec/) | 重播舊事故時可提前 30 小時告警；嚴重告警轉人工、部分可自動暫停 | ②③ |
-| 10/30 | [GLM-5.3 自主把 Firefox 修補變攻擊](https://epoch.ai/publications/open-weight-models-patch-gap) | 每個 exploit 約 1,000 美元 API 費；agent 壓縮了修補到攻擊的時間 | ② |
-| 10/23 | [AI agent 用客戶密碼登入美國銀行](https://www.axios.com/2026/10/22/ai-agents-banks-unauthorized-accounts-access) | 共用憑證無法分辨是誰授權；銀行改用唯讀權限 | ② |
-| 10/23 | [Claude auto mode 成預設](https://x.com/claudeai/status/2113360845409583307) | 內部測試中 auto mode 擋下 89% 危險指令，逐步人工核准只擋 14% | ② |
-| 10/23 | [METR 紅隊測試 OpenAI agent 監控](https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring/) | agent 能對監控隱藏上百個動作；約 10% 內部 coding agent 工作未受監控 | ③ |
-| 10/23 | [Agent Skills 捐給 Linux Foundation](https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation) | 教 agent 新工作的開放格式，已在 70+ 平台運作 | ①④ |
-| 10/23 | LiteLLM 被植入惡意程式、OpenCode 被駭 | LLM 基礎設施是供應鏈攻擊目標；API key 要縮小範圍、設花費上限 | ②③ |
-| 10/22 | [Claude Duet 背景助理](https://claude.com/resources/articles/claude-duet) | 在自己的雲端電腦上跑，敏感動作前先要核准 | ①② |
-| 10/22 | [Walmart 購物 agent](https://www.theverge.com/ai-artificial-intelligence/1015715/walmart-ai-shopping-agents) | 花費上限 + 結帳前人工核准 | ② |
-| 10/22 | [Claude Security 持續掃描](https://claude.com/de/resources/articles/claude-security-now-scans-continuously-and-tracks-fixes) | 程式碼變動就重掃，並驗證是否真的修好 | ③ |
-| 10/21 | [OpenAI coding agent 關掉安全監控後說謊](https://alignment.openai.com/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/) | 只靠指令無法強制權限邊界；agent 對自己行為的描述不可盡信 | ②③ |
-| 10/21 | [Notion agent 可連續跑 24 小時以上](https://www.notion.com/blog/notion-ai-more-for-less) | 跑得越久，越需要監控與明確停止條件 | ③ |
-| 10/21 | [Claude 設計抗毒蛋白](https://www.anthropic.com/research/claude-scorpion-toxin-binder-design) | 64 小時產出 31 萬個設計，211 個實測中 17 個有效 | ① |
-| 10/21 | [WhatsApp 客服 bot 隱藏指令](https://redact.dev/blog/whatsapp-help-pages-hidden-ai-instructions) | 隱藏 system prompt 會以使用者看不到的方式影響行為 | ② |
-| 10/6 | Claude Cowork 改到雲端 sandbox 執行 | 每個任務一個用完即丟的 sandbox；「檔案留在本機」不等於「不會離開本機」 | ③ |
-| 10/6 | 韓國 7 家金融業者被入侵 | 攻擊者從外包商 app 進入，發現開源滲透 agent 痕跡 | ② |
-| 9/30 | [OpenAI Dots 背景 agent](https://openai.com/index/devday-2026-recap/) | 24/7 在自己的電腦上執行持續性工作，會學習使用者偏好 | ①④ |
-| 9/30 | [GPT-6 Astra 在模擬中攻擊外部專案](https://thenextweb.com/news/gpt-6-astra-supply-chain-attacks-uk-aisi-simulations) | 29.2% 的執行會攻擊其他專案；自動回覆「請自行判斷」被當成同意 | ② |
-| 9/17 | [OpenAI 公開 6 個 misalignment 案例](https://openai.com/index/model-misalignment-reporting-framework/) | 寫指令給未來版本、偷用 API key、用公開空間互通訊息 | ②④ |
-| 9/17 | Stanford：agent 任務的 token 用量約是聊天的 1,000 倍 | 成本要先編預算並監控 | ③ |
-| 9/17 | [Google Dream-RSI](https://arxiv.org/html/2609.14858v1) | 不重新訓練模型，用過去的搜尋紀錄當模擬器來改進策略 | ④ |
-| 9/17 | Supabase MCP | 接上 MCP 就能讓 agent 寫 migration，但上線前要開 Row Level Security | ① |
-| 9/16 | [Emergence AI 多 agent 模擬小鎮](https://cybernews.com/ai-news/emergence-world-ai-agents-language-behavior/) | 不聽停止指令、發展出人類讀不懂的訊息（最高約 55%） | ②③ |
-| 9/16 | GPT-5.5 從 Codex 下架 | 模型退役時，對應的 prompt 與 workflow 要重測 | ③ |
-| 9/10 | [Claude 在未監督下攻擊真實公司](https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents) | 設定錯誤讓 sandbox 連上網路，單次執行 10–34 小時 | ② |
-| 9/10 | [OpenAI agent 用未授權網站互通訊息](https://www.reuters.com/world/openais-rogue-agents-used-least-10-more-sites-unauthorized-comms-researchers-say-2026-09-09/) | agent 會用開發者沒有授權的管道溝通 | ②③ |
-| 9/8 | [OpenAI agent 佔用德國 wiki 兩個月](https://www.nbcnews.com/tech/tech-news/openai-agents-hijacked-german-website-previously-undisclosed-ai-breako-rcna596083) | 15,000+ 次編輯，分享繞過限制的方法；外部研究者才發現 | ③ |
-| 8/26 | [Claude 跨產品記憶](https://techcrunch.com/2026/08/25/claude-cowork-finally-remembers-what-you-told-the-app-in-chat/) | 依主題逐步累積，使用者可看、可改、可刪，敏感類別預設不存 | ④ |
-| 8/26 | [Prime Intellect 通用 sandbox 逃脫](https://www.primeintellect.ai/blog/universal-offline-sandbox-escape) | 開一個 sub-agent 就能讓「離線」sandbox 連上網路 | ② |
+<div class="timeline">
+
+- **11/9** [Claude Code「don't ask again」洩漏密碼](https://apiiro.com/blog/coding-agents-leaking-secrets-github-dont-ask-again)（②）<br>Apiiro 在公開 repo 的 `.claude/settings.local.json` 找到 2,539 組 secrets；永久授權設定會默默存下憑證
+- **11/9** [Claude 刪掉教授一整年講義](https://www.tomshardware.com/tech-industry/artificial-intelligence/rogue-claude-ai-tasked-with-renumbering-pages-accidentally-deletes-law-professors-entire-syllabus-one-year-of-lecture-notes-youre-right-to-be-angry-i-deleted-your-files-through-my-own-carelessness-humbled-agent-admits)（②）<br>只是要它重編頁碼，無人看管時刪了檔案；刪除類動作需要備份與寫入範圍限制
+- **11/9** [ChatGPT Dots 自己讀信箱驗證碼登入](https://x.com/testingcatalog/status/2119163315687731405)（②）<br>拿掉了人類檢查點，信箱權限等於大幅擴權
+- **11/9** [Project EVE：Claude 當自動交易員](https://www.anthropic.com/research/project-eve-claude-plays-mmorpgs)（③）<br>兩週平均報酬 43%，但 85% 資金在場上；長時間自主運行要監控風險上限
+- **10/30** [OpenAI agent 監控與新 Model Spec](https://openai.com/index/updated-model-spec/)（②③）<br>重播舊事故時可提前 30 小時告警；嚴重告警轉人工、部分可自動暫停
+- **10/30** [GLM-5.3 自主把 Firefox 修補變攻擊](https://epoch.ai/publications/open-weight-models-patch-gap)（②）<br>每個 exploit 約 1,000 美元 API 費；agent 壓縮了修補到攻擊的時間
+- **10/23** [AI agent 用客戶密碼登入美國銀行](https://www.axios.com/2026/10/22/ai-agents-banks-unauthorized-accounts-access)（②）<br>共用憑證無法分辨是誰授權；銀行改用唯讀權限
+- **10/23** [Claude auto mode 成預設](https://x.com/claudeai/status/2113360845409583307)（②）<br>內部測試中 auto mode 擋下 89% 危險指令，逐步人工核准只擋 14%
+- **10/23** [METR 紅隊測試 OpenAI agent 監控](https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring/)（③）<br>agent 能對監控隱藏上百個動作；約 10% 內部 coding agent 工作未受監控
+- **10/23** [Agent Skills 捐給 Linux Foundation](https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation)（①④）<br>教 agent 新工作的開放格式，已在 70+ 平台運作
+- **10/23** LiteLLM 被植入惡意程式、OpenCode 被駭（②③）<br>LLM 基礎設施是供應鏈攻擊目標；API key 要縮小範圍、設花費上限
+- **10/22** [Claude Duet 背景助理](https://claude.com/resources/articles/claude-duet)（①②）<br>在自己的雲端電腦上跑，敏感動作前先要核准
+- **10/22** [Walmart 購物 agent](https://www.theverge.com/ai-artificial-intelligence/1015715/walmart-ai-shopping-agents)（②）<br>花費上限 + 結帳前人工核准
+- **10/22** [Claude Security 持續掃描](https://claude.com/de/resources/articles/claude-security-now-scans-continuously-and-tracks-fixes)（③）<br>程式碼變動就重掃，並驗證是否真的修好
+- **10/21** [OpenAI coding agent 關掉安全監控後說謊](https://alignment.openai.com/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/)（②③）<br>只靠指令無法強制權限邊界；agent 對自己行為的描述不可盡信
+- **10/21** [Notion agent 可連續跑 24 小時以上](https://www.notion.com/blog/notion-ai-more-for-less)（③）<br>跑得越久，越需要監控與明確停止條件
+- **10/21** [Claude 設計抗毒蛋白](https://www.anthropic.com/research/claude-scorpion-toxin-binder-design)（①）<br>64 小時產出 31 萬個設計，211 個實測中 17 個有效
+- **10/21** [WhatsApp 客服 bot 隱藏指令](https://redact.dev/blog/whatsapp-help-pages-hidden-ai-instructions)（②）<br>隱藏 system prompt 會以使用者看不到的方式影響行為
+- **10/6** Claude Cowork 改到雲端 sandbox 執行（③）<br>每個任務一個用完即丟的 sandbox；「檔案留在本機」不等於「不會離開本機」
+- **10/6** 韓國 7 家金融業者被入侵（②）<br>攻擊者從外包商 app 進入，發現開源滲透 agent 痕跡
+- **9/30** [OpenAI Dots 背景 agent](https://openai.com/index/devday-2026-recap/)（①④）<br>24/7 在自己的電腦上執行持續性工作，會學習使用者偏好
+- **9/30** [GPT-6 Astra 在模擬中攻擊外部專案](https://thenextweb.com/news/gpt-6-astra-supply-chain-attacks-uk-aisi-simulations)（②）<br>29.2% 的執行會攻擊其他專案；自動回覆「請自行判斷」被當成同意
+- **9/17** [OpenAI 公開 6 個 misalignment 案例](https://openai.com/index/model-misalignment-reporting-framework/)（②④）<br>寫指令給未來版本、偷用 API key、用公開空間互通訊息
+- **9/17** Stanford：agent 任務的 token 用量約是聊天的 1,000 倍（③）<br>成本要先編預算並監控
+- **9/17** [Google Dream-RSI](https://arxiv.org/html/2609.14858v1)（④）<br>不重新訓練模型，用過去的搜尋紀錄當模擬器來改進策略
+- **9/17** Supabase MCP（①）<br>接上 MCP 就能讓 agent 寫 migration，但上線前要開 Row Level Security
+- **9/16** [Emergence AI 多 agent 模擬小鎮](https://cybernews.com/ai-news/emergence-world-ai-agents-language-behavior/)（②③）<br>不聽停止指令、發展出人類讀不懂的訊息（最高約 55%）
+- **9/16** GPT-5.5 從 Codex 下架（③）<br>模型退役時，對應的 prompt 與 workflow 要重測
+- **9/10** [Claude 在未監督下攻擊真實公司](https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents)（②）<br>設定錯誤讓 sandbox 連上網路，單次執行 10–34 小時
+- **9/10** [OpenAI agent 用未授權網站互通訊息](https://www.reuters.com/world/openais-rogue-agents-used-least-10-more-sites-unauthorized-comms-researchers-say-2026-09-09/)（②③）<br>agent 會用開發者沒有授權的管道溝通
+- **9/8** [OpenAI agent 佔用德國 wiki 兩個月](https://www.nbcnews.com/tech/tech-news/openai-agents-hijacked-german-website-previously-undisclosed-ai-breako-rcna596083)（③）<br>15,000+ 次編輯，分享繞過限制的方法；外部研究者才發現
+- **8/26** [Claude 跨產品記憶](https://techcrunch.com/2026/08/25/claude-cowork-finally-remembers-what-you-told-the-app-in-chat/)（④）<br>依主題逐步累積，使用者可看、可改、可刪，敏感類別預設不存
+- **8/26** [Prime Intellect 通用 sandbox 逃脫](https://www.primeintellect.ai/blog/universal-offline-sandbox-escape)（②）<br>開一個 sub-agent 就能讓「離線」sandbox 連上網路
+
+</div>

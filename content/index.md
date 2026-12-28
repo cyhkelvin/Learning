@@ -6,15 +6,17 @@ title: AI Engineer 學習地圖
 
 ## 從哪裡開始
 
-| 你想做的事 | 從這裡看 |
-|---|---|
-| 從頭學起 | [[foundations/index\|Foundations]] → [[data/index\|Data]] → [[model/index\|Model]] → [[agent/index\|Agent]] → [[app_design/index\|App design]] |
-| 在自己的電腦跑語言模型 | [[model/local-llm-serving\|地端 LLM 部署]]、[[model/local-model-benchmark\|本地模型實測比較]] |
-| 做一個能查資料的問答系統 | [[data/retrieval-index\|檢索索引]] → [[app_design/rag\|RAG 架構入門]] |
-| 把 LLM 接進自己的程式 | [[model/llm-api\|呼叫 LLM API]] → [[model/llm-eval\|LLM 評估]] |
-| 做 agent，或挑一個框架 | [[agent/tool-calling\|Tool calling]] → [[agent/agent-loop\|Agent loop 的設計]] → [[agent/harness-comparison\|Agent 框架比較]] |
-| 把攝影機畫面放上網頁 | [[app_design/camera-web-monitoring\|攝影機畫面上網頁]] |
-| 準備系統設計 | [[system_design/architecture-process\|架構設計的思考步驟]] → [[system_design/databases\|資料庫型態比較]] |
+<div class="cards">
+
+- **從頭學起**<br>[[foundations/index|Foundations]] → [[data/index|Data]] → [[model/index|Model]] → [[agent/index|Agent]] → [[app_design/index|App design]]
+- **在自己的電腦跑語言模型**<br>[[model/local-llm-serving|地端 LLM 部署]]、[[model/local-model-benchmark|本地模型實測比較]]
+- **做一個能查資料的問答系統**<br>[[data/retrieval-index|檢索索引]] → [[app_design/rag|RAG 架構入門]]
+- **把 LLM 接進自己的程式**<br>[[model/llm-api|呼叫 LLM API]] → [[model/llm-eval|LLM 評估]]
+- **做 agent，或挑一個框架**<br>[[agent/tool-calling|Tool calling]] → [[agent/agent-loop|Agent loop 的設計]] → [[agent/harness-comparison|Agent 框架比較]]
+- **把攝影機畫面放上網頁**<br>[[app_design/camera-web-monitoring|攝影機畫面上網頁]]
+- **準備系統設計**<br>[[system_design/architecture-process|架構設計的思考步驟]] → [[system_design/databases|資料庫型態比較]]
+
+</div>
 
 ## 架構
 
@@ -56,50 +58,98 @@ flowchart TB
 
 ### 基礎
 
-| 分組 | 必備 | 擇一或常見替代 | 選修 |
-|---|---|---|---|
-| 語言與工具 | [[foundations/python/concepts\|Python]]、[[foundations/sql\|SQL]]、[[foundations/shell/bash\|Linux / Bash]]、[[foundations/tools/git\|Git]]、[[infra/docker\|Docker]] | — | [TypeScript](https://www.typescriptlang.org/docs/) |
-| 軟體工程 | [[foundations/algorithms\|資料結構與演算法]]、[[system_design/index\|系統設計]]、[[foundations/software-engineering\|API 設計]] | [FastAPI](https://fastapi.tiangolo.com/) | [資安基礎](https://owasp.org/www-project-top-ten/) |
+<div class="cards">
+
+- **語言與工具**
+  - **必備** [[foundations/python/concepts|Python]]、[[foundations/sql|SQL]]、[[foundations/shell/bash|Linux / Bash]]、[[foundations/tools/git|Git]]、[[infra/docker|Docker]]
+  - **選修** [TypeScript](https://www.typescriptlang.org/docs/)
+- **軟體工程**
+  - **必備** [[foundations/algorithms|資料結構與演算法]]、[[system_design/index|系統設計]]、[[foundations/software-engineering|API 設計]]
+  - **擇一** [FastAPI](https://fastapi.tiangolo.com/)
+  - **選修** [資安基礎](https://owasp.org/www-project-top-ten/)
+
+</div>
 
 ### LLM 應用
 
-| 分組 | 必備 | 擇一或常見替代 | 選修 |
-|---|---|---|---|
-| 呼叫模型 | [[model/llm-api\|Prompt / Context]]、[[model/llm-api\|LLM API]]、[[agent/tool-calling\|Tool calling]] | — | — |
-| 檢索 RAG | [[app_design/rag\|RAG pipeline]]、[[data/retrieval-index\|Chunking]]、[[data/retrieval-index\|Embedding]]、[[data/retrieval-index\|Hybrid search / BM25]]、[[app_design/rag\|Rerank]] | [[data/retrieval-index\|向量資料庫]] | — |
-| 品質 | [[model/llm-eval\|LLM Eval]]、[[agent/permissions-and-sandbox\|Prompt injection 防護]] | — | — |
-| 框架與工作流 | — | [[agent/workflow-frameworks\|LangGraph / LangChain]]、[[agent/workflow-frameworks\|Agent SDK]] | [[agent/workflow-frameworks\|Dify]]、[[agent/workflow-frameworks\|n8n]] |
+<div class="cards">
+
+- **呼叫模型**
+  - **必備** [[model/llm-api|Prompt / Context]]、[[model/llm-api|LLM API]]、[[agent/tool-calling|Tool calling]]
+- **檢索 RAG**
+  - **必備** [[app_design/rag|RAG pipeline]]、[[data/retrieval-index|Chunking]]、[[data/retrieval-index|Embedding]]、[[data/retrieval-index|Hybrid search / BM25]]、[[app_design/rag|Rerank]]
+  - **擇一** [[data/retrieval-index|向量資料庫]]
+- **品質**
+  - **必備** [[model/llm-eval|LLM Eval]]、[[agent/permissions-and-sandbox|Prompt injection 防護]]
+- **框架與工作流**
+  - **擇一** [[agent/workflow-frameworks|LangGraph / LangChain]]、[[agent/workflow-frameworks|Agent SDK]]
+  - **選修** [[agent/workflow-frameworks|Dify]]、[[agent/workflow-frameworks|n8n]]
+
+</div>
 
 ### Agent
 
-| 分組 | 必備 | 擇一或常見替代 | 選修 |
-|---|---|---|---|
-| 使用 | [[agent/harness-comparison\|Claude Code / Codex]]、[[lab/skill-selection\|Agent Skills]]、[[agent/mcp\|MCP]] | — | — |
-| 架構 | [[agent/agent-loop\|Agent loop / Harness]]、[[agent/memory-and-context\|記憶與 context 管理]] | [[agent/multi-agent\|Subagent / 多 agent]] | [[agent/roadmap\|自我更新]] |
-| 治理 | [[agent/permissions-and-sandbox\|Sandbox / 權限]]、[[agent/observability\|Trace / Observability]] | — | — |
+<div class="cards">
+
+- **使用**
+  - **必備** [[agent/harness-comparison|Claude Code / Codex]]、[[lab/skill-selection|Agent Skills]]、[[agent/mcp|MCP]]
+- **架構**
+  - **必備** [[agent/agent-loop|Agent loop / Harness]]、[[agent/memory-and-context|記憶與 context 管理]]
+  - **擇一** [[agent/multi-agent|Subagent / 多 agent]]
+  - **選修** [[agent/roadmap|自我更新]]
+- **治理**
+  - **必備** [[agent/permissions-and-sandbox|Sandbox / 權限]]、[[agent/observability|Trace / Observability]]
+
+</div>
 
 ### 推論與模型
 
-| 分組 | 必備 | 擇一或常見替代 | 選修 |
-|---|---|---|---|
-| 推論服務 | [[model/local-llm-serving\|Ollama]]、[[model/inference-servers\|vLLM]] | [[model/local-llm-serving\|llama.cpp]]、[[model/inference-servers\|SGLang]] | — |
-| 效能 | [[model/llm-inference\|KV cache]]、[[model/quantization\|量化]] | [[infra/nvidia\|邊緣推論（Jetson 等）]] | [[model/quantization\|MLX]] |
-| 訓練與調整 | [模型訓練（聲學／CV）](https://github.com/espnet/espnet) | [[model/fine-tuning\|LLM SFT / LoRA]] | — |
+<div class="cards">
+
+- **推論服務**
+  - **必備** [[model/local-llm-serving|Ollama]]、[[model/inference-servers|vLLM]]
+  - **擇一** [[model/local-llm-serving|llama.cpp]]、[[model/inference-servers|SGLang]]
+- **效能**
+  - **必備** [[model/llm-inference|KV cache]]、[[model/quantization|量化]]
+  - **擇一** [[infra/nvidia|邊緣推論（Jetson 等）]]
+  - **選修** [[model/quantization|MLX]]
+- **訓練與調整**
+  - **必備** [模型訓練（聲學／CV）](https://github.com/espnet/espnet)
+  - **擇一** [[model/fine-tuning|LLM SFT / LoRA]]
+
+</div>
 
 ### 多模態
 
-| 分組 | 必備 | 擇一或常見替代 | 選修 |
-|---|---|---|---|
-| 語音 | [[model/speech/traditional-asr\|ASR / STT]] | [TTS / 聲音複製](https://github.com/CorentinJ/Real-Time-Voice-Cloning) | [KWS / 喚醒詞](https://github.com/alphacep/vosk-api) |
-| 視覺與文件 | [OCR / 文件理解](https://github.com/PaddlePaddle/PaddleOCR)、[[model/vision/object-detection\|物件偵測／追蹤]] | [VLM / CLIP](https://github.com/openai/CLIP) | [[infra/nvidia\|DeepStream / GStreamer]]、[Computer Use](https://docs.claude.com/en/docs/agents-and-tools/tool-use/computer-use-tool) |
+<div class="cards">
+
+- **語音**
+  - **必備** [[model/speech/traditional-asr|ASR / STT]]
+  - **擇一** [TTS / 聲音複製](https://github.com/CorentinJ/Real-Time-Voice-Cloning)
+  - **選修** [KWS / 喚醒詞](https://github.com/alphacep/vosk-api)
+- **視覺與文件**
+  - **必備** [OCR / 文件理解](https://github.com/PaddlePaddle/PaddleOCR)、[[model/vision/object-detection|物件偵測／追蹤]]
+  - **擇一** [VLM / CLIP](https://github.com/openai/CLIP)
+  - **選修** [[infra/nvidia|DeepStream / GStreamer]]、[Computer Use](https://docs.claude.com/en/docs/agents-and-tools/tool-use/computer-use-tool)
+
+</div>
 
 ### 雲與 MLOps
 
-| 分組 | 必備 | 擇一或常見替代 | 選修 |
-|---|---|---|---|
-| 雲 | [AWS（EC2/S3/RDS）](https://docs.aws.amazon.com/) | [Amazon Bedrock](https://docs.aws.amazon.com/bedrock/)、[Azure / Power Platform](https://learn.microsoft.com/power-automate/) | [[infra/keycloak\|Keycloak / SSO]] |
-| 交付 | [ECS / Kubernetes](https://kubernetes.io/docs/home/)、[Terraform / IaC](https://developer.hashicorp.com/terraform/docs)、[CI/CD](https://docs.github.com/en/actions) | — | — |
-| 營運 | [監控與告警](https://prometheus.io/docs/) | [MLflow](https://mlflow.org/docs/latest/) | [Ray](https://docs.ray.io/) |
+<div class="cards">
+
+- **雲**
+  - **必備** [AWS（EC2/S3/RDS）](https://docs.aws.amazon.com/)
+  - **擇一** [Amazon Bedrock](https://docs.aws.amazon.com/bedrock/)、[Azure / Power Platform](https://learn.microsoft.com/power-automate/)
+  - **選修** [[infra/keycloak|Keycloak / SSO]]
+- **交付**
+  - **必備** [ECS / Kubernetes](https://kubernetes.io/docs/home/)、[Terraform / IaC](https://developer.hashicorp.com/terraform/docs)、[CI/CD](https://docs.github.com/en/actions)
+- **營運**
+  - **必備** [監控與告警](https://prometheus.io/docs/)
+  - **擇一** [MLflow](https://mlflow.org/docs/latest/)
+  - **選修** [Ray](https://docs.ray.io/)
+
+</div>
 
 ## 怎麼讀這個網站
 
