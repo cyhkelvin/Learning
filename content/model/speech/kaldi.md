@@ -1,5 +1,5 @@
 ---
-title: Kaldi 工具筆記
+title: "Kaldi: 訓練與除錯紀錄"
 track: model
 stage: 語音
 type: tech
@@ -11,7 +11,7 @@ sources: []
 
 使用 Kaldi 訓練與除錯時的紀錄，背景見 [[model/speech/traditional-asr|傳統語音辨識流程]]。
 
-## kaldi tools
+## Kaldi 工具
   1. wav-reverberate: 
     egs/wsj/s5/steps/data/reverberate_data_dir.py
     egs/aspire/s5/local/nnet3/run_ivector_common.sh
@@ -36,7 +36,7 @@ sources: []
   8. draw-tree install graphiz, dot and remember to replace ":", "<", ... (some punctuation that dot didn't support.)
   9. lattice-1best --lm-scale=\$lmwt --word-ins-penalty=\$wip
 
-## next generation kaldi
+## 新一代 Kaldi
   1. **lhotse** training prepare for acoustic data [github](https://github.com/lhotse-speech/lhotse), [doc](https://lhotse.readthedocs.io/en/latest/getting-started.html)
   2. **k2** kernel training steps and utils [github](https://github.com/k2-fsa/k2), [doc](https://k2.readthedocs.io/en/latest/index.html), [google colab](https://colab.research.google.com/drive/1qbHUhNZUX7AYEpqnZyf29Lrz2IPHBGlX?usp=sharing)
   3. **icefall** example scripts [未完成，目前命名 snowfall 放在 k2 github 下]

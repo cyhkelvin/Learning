@@ -1,5 +1,5 @@
 ---
-title: NVIDIA 平台與工具
+title: "NVIDIA: 平台與工具"
 track: infra
 stage: GPU 與邊緣
 type: tech
@@ -11,14 +11,14 @@ sources: []
 
 NVIDIA 的資料中心軟體與 Metropolis 視覺平台。語音方面的 NeMo、Riva 見 [[model/speech/speech-tools|語音工具與資源]]，視覺模型見 [[model/vision/object-detection|物件偵測]]。
 
-## cloud and data center
+## 雲端與資料中心
  - [reference](https://www.nvidia.com/zh-tw/data-center/software/)
  - survey of NGC
 
-## metropolis
+## Metropolis
  - [reference](https://www.nvidia.com/zh-tw/autonomous-machines/intelligent-video-analytics-platform/)
 
-### end-to-end vision ai development
+### 端到端視覺 AI 開發
  - [reference](https://developer.nvidia.com/metropolis)
    ![NVIDIA 端到端視覺 AI 開發流程](images/nvidia_e2e_vision_ai_development.jpg)
  - [introduction article](https://blogs.nvidia.com.tw/2023/03/23/metropolis-ecosystem-growth-accelerates-vision-ai/)

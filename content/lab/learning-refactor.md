@@ -1,5 +1,5 @@
 ---
-title: 這個網站的重構過程
+title: "Learning 網站重構: 過程與學到的事"
 track: lab
 stage: 研究中
 type: case

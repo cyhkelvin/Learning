@@ -9,13 +9,13 @@ tags: [architecture, availability, observability, migration]
 sources: []
 ---
 
-架構設計常遇到的主題，以及每題的判斷重點。順序都一樣：先問需求，再分層給方案，最後講取捨；步驟見 [[system_design/architecture-process|架構設計的思考步驟]]。
+架構設計常遇到的主題，以及每題的判斷重點。順序都一樣：先問需求，再分層給方案，最後講取捨；步驟見 [[system_design/architecture-process|架構設計]]。
 
 ## 主題地圖
 
 | 主題 | 常見問題 | 判斷重點 | 相關筆記 |
 |---|---|---|---|
-| 高併發 | 流量暴增怎麼辦？瓶頸怎麼找？ | 沿請求路徑找最貴的資源，用快取、排隊、批次保護它 | [[system_design/request-path\|一個請求經過哪些元件]] |
+| 高併發 | 流量暴增怎麼辦？瓶頸怎麼找？ | 沿請求路徑找最貴的資源，用快取、排隊、批次保護它 | [[system_design/request-path\|請求路徑]] |
 | 高可用 | 服務掛了怎麼辦？ | 消除單點、健康檢查與自動切換、備份還原；先訂 RTO（多久恢復）與 RPO（最多丟多少資料） | 下方「高可用」 |
 | 服務切分 | 單體還是微服務？ | 團隊小先用模組化單體；切分依據是擴展需求不同或團隊邊界 | 下方「服務切分」 |
 | 資料庫選型 | SQL 還是 NoSQL？ | 資料形狀、交易需求、查詢方式 | [[system_design/databases\|資料庫型態比較]] |
@@ -42,7 +42,7 @@ sources: []
 
 - metrics 看趨勢、logs 看細節、traces 看一個請求經過哪些服務
 - 告警綁在 SLO（使用者感受得到的目標）上，不要對每個指標都告警
-- LLM 服務另外監控 token、延遲、成本與回答品質；agent 的追蹤見 [[agent/roadmap|Agent 學習 Roadmap]] 的維運階段
+- LLM 服務另外監控 token、延遲、成本與回答品質；agent 的追蹤見 [[agent/roadmap|Agent 學習路線]] 的維運階段
 
 ## 遷移
 

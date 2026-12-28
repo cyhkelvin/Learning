@@ -1,5 +1,5 @@
 ---
-title: RAG 架構入門
+title: "RAG: 架構入門"
 track: app_design
 stage: 管線式應用
 type: scene
@@ -74,7 +74,7 @@ flowchart TB
   class MM,BM,KG,G,RT,HY,FU,RR opt
 ```
 
-### Agentic：把整條 RAG 當成一個工具
+### Agentic: 把整條 RAG 當成一個工具
 
 上一張圖每次提問只走一遍。Agentic RAG 由 [[agent/agent-loop|agent]] 決定要不要查、查哪裡、查幾次。例如「比較去年和今年的請假規定」，要先查今年、再查去年，兩次都拿到才回答。
 
@@ -126,7 +126,7 @@ flowchart LR
 
 名稱容易混淆：圖上的 **Hybrid RAG** 指向量＋知識圖譜；許多教學說的 **hybrid search** 則是向量＋關鍵字。看到時先確認指的是哪一種。
 
-## 設定順序：從最簡單開始，看哪裡壞再加
+## 設定順序: 從最簡單開始，看哪裡壞再加
 
 1. 先做 **Naive RAG**，同時準備 20 到 50 題考題。
 2. 正確資料**沒被找到**：加關鍵字索引，或改寫 / HyDE。
@@ -146,4 +146,4 @@ flowchart LR
 | 重排 | Hit@1、MRR：正確答案排第幾 | reranker |
 | 生成 | 回答有沒有照資料講、有沒有附依據 | prompt、模型 |
 
-一個把統計資料做成摘要卡的例子，見 [[lab/receipt-rag|收據報價 RAG 構想]]。
+一個把統計資料做成摘要卡的例子，見 [[lab/receipt-rag|收據報價 RAG]]。

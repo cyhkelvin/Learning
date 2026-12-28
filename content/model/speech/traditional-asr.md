@@ -15,23 +15,23 @@ sources: []
 語音辨識（speech recognition）技術，也被稱為自動語音辨識（英語：Automatic Speech Recognition, ASR）
 、電腦語音識別（英語：Computer Speech Recognition）或是語音轉文字識別（英語：Speech To Text, STT）
 
-## acoustic feature
+## 聲學特徵
    - Linear Predictive Coefficient，LPC
    - Mel-Frequency Cepstral Coefficients，MFCCs
    - Perceptual Linear Predictive，PLP
    - Fbank
-## acoustic model
+## 聲學模型
    - tri-phone with HMM
    - GMM
    - decision tree
    - regression methods: 
-## lexicon
-## language model
+## 發音詞典
+## 語言模型
    - n-gram
    - perplexity estimation
    - smooth techniques: Katz, Kneser-Ney
    - search: viterbi-beam, n-best
-## model loss
+## 損失函數
    - Maximum Likelihood Linear Regression
    - lattice-based MLLR
    - lattice-free MLLR

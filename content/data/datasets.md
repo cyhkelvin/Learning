@@ -11,7 +11,7 @@ sources: []
 
 找資料集的入口。視覺資料集的品質要求見 [[model/vision/object-detection|物件偵測]]，追蹤資料集的比較見 [[model/vision/object-tracking|物件追蹤]]。
 
-## opensource
+## 開源資料集
  - [tensorflow datasets](https://www.tensorflow.org/datasets/catalog/tedlium)
  - [wikipedia download tutorial](https://www.techbang.com/posts/101477-wikipedia-usb-offline)
 

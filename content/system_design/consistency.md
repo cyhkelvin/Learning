@@ -1,5 +1,5 @@
 ---
-title: 一致性與可用性：ACID、BASE、CAP
+title: "一致性與可用性: ACID、BASE、CAP"
 track: system_design
 stage: 資料
 type: concept
@@ -22,7 +22,7 @@ sources: []
 
 **常見誤解**：CAP 不是「三選二」。分散式系統一定要容忍網路分割，所以真正的選擇只在分割發生時：拒絕請求保一致，或照常回應但可能不一致。
 
-## 選項：HBase 與 Cassandra 的不同取向
+## 選項: HBase 與 Cassandra 的不同取向
 
 兩者都是寬欄式資料庫，適合大量寫入，但在 CAP 上選了不同邊。
 

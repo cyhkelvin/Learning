@@ -14,7 +14,7 @@ sources:
   - https://www.elastic.co/blog/elasticsearch-is-open-source-again
 ---
 
-回答「這份資料該放哪一種資料庫、為什麼」。比較五個對象，涵蓋四種型態：PostgreSQL 與 MySQL 是關聯式、MongoDB 是文件式、Redis 是記憶體鍵值、Elasticsearch 是搜尋引擎。操作指令見 [[foundations/sql|SQL 與 PostgreSQL 指令]]。
+回答「這份資料該放哪一種資料庫、為什麼」。比較五個對象，涵蓋四種型態：PostgreSQL 與 MySQL 是關聯式、MongoDB 是文件式、Redis 是記憶體鍵值、Elasticsearch 是搜尋引擎。操作指令見 [[foundations/sql|SQL]]。
 
 > [!info] 時間與評分
 > 整理於 2026-11，版本與授權為當時的資訊。分層表的「無／弱、基本、完整、強」是定性評估，不是 benchmark。
@@ -74,7 +74,7 @@ MongoDB 在 2018 年從 AGPL 改為 SSPL，OSI 不認可它是開源授權。Ela
 - **Schema 與約束**：約束放在資料庫，錯誤資料進不來；放在應用程式，彈性高但要靠紀律。
 - **資料模型**：資料形狀決定選型：有關聯→表格；自成一包→文件；只按 key 取→鍵值；要被搜尋→倒排索引。
 
-## 選項：四種設計取向
+## 選項: 四種設計取向
 
 | 原型 | 代表 | 把能力放在哪 | 換來 | 代價 |
 | --- | --- | --- | --- | --- |
@@ -117,7 +117,7 @@ MongoDB 在 2018 年從 AGPL 改為 SSPL，OSI 不認可它是開源授權。Ela
 
 **結論**：業務資料與權限放 Postgres；資料量小就用 pgvector 一套搞定；需要關鍵字加語意的 hybrid 搜尋、或已經有 ELK，就用 Elasticsearch 做檢索層，Postgres 仍是資料來源；Redis 快取常見問題的答案。
 
-RAG 的完整流程見 [[app_design/rag|RAG 架構入門]]，索引的建立方式見 [[data/retrieval-index|檢索索引]]。
+RAG 的完整流程見 [[app_design/rag|RAG]]，索引的建立方式見 [[data/retrieval-index|檢索索引]]。
 
 ## 何時選
 

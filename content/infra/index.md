@@ -1,5 +1,5 @@
 ---
-title: Infra / DevOps（平台層）
+title: "Infra / DevOps: 平台層"
 track: infra
 stage: 總覽
 type: concept
@@ -18,20 +18,20 @@ sources: []
 ```mermaid
 flowchart LR
   subgraph s0["系統"]
-    n0["Ubuntu 操作"]
+    n0["Ubuntu"]
     n1["WSL"]
   end
   subgraph s1["容器"]
-    n2["Docker 映像與指令"]
+    n2["Docker"]
   end
   subgraph s2["GPU 與邊緣"]
-    n3["NVIDIA 平台與工具"]
+    n3["NVIDIA"]
   end
   subgraph s3["影音服務"]
     n4["媒體伺服器"]
   end
   subgraph s4["身分與權限"]
-    n5["Keycloak 單一登入"]
+    n5["Keycloak"]
   end
   n0 --> n1
   n2 --> n3
@@ -43,12 +43,12 @@ flowchart LR
 
 | 階段 | 筆記 | 類型 | 先修 | 狀態 |
 |---|---|---|---|---|
-| 系統 | [[infra/linux\|Ubuntu 操作]] | 技術 | — | 學習中 |
-| 系統 | [[infra/wsl\|WSL]] | 技術 | [[infra/linux\|Ubuntu 操作]] | 學習中 |
-| 容器 | [[infra/docker\|Docker 映像與指令]] | 技術 | — | 學習中 |
-| GPU 與邊緣 | [[infra/nvidia\|NVIDIA 平台與工具]] | 技術 | [[infra/docker\|Docker 映像與指令]] | 學習中 |
-| 影音服務 | [[infra/media-server\|媒體伺服器]] | 技術 | [[infra/docker\|Docker 映像與指令]]、[[system_design/streaming-protocols\|串流協定選擇]] | 草稿 |
-| 身分與權限 | [[infra/keycloak\|Keycloak 單一登入]] | 技術 | [[infra/docker\|Docker 映像與指令]] | 學習中 |
+| 系統 | [[infra/linux\|Ubuntu: 系統指令與快捷鍵]] | 技術 | — | 學習中 |
+| 系統 | [[infra/wsl\|WSL: 在 Windows 裡執行 Linux]] | 技術 | [[infra/linux\|Ubuntu]] | 學習中 |
+| 容器 | [[infra/docker\|Docker: 映像與指令]] | 技術 | — | 學習中 |
+| GPU 與邊緣 | [[infra/nvidia\|NVIDIA: 平台與工具]] | 技術 | [[infra/docker\|Docker]] | 學習中 |
+| 影音服務 | [[infra/media-server\|媒體伺服器]] | 技術 | [[infra/docker\|Docker]]、[[system_design/streaming-protocols\|串流協定比較]] | 草稿 |
+| 身分與權限 | [[infra/keycloak\|Keycloak: 單一登入]] | 技術 | [[infra/docker\|Docker]] | 學習中 |
 
 ## 還沒寫的主題
 

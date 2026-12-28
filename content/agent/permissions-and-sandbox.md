@@ -1,5 +1,5 @@
 ---
-title: 權限與沙箱：安裝 agent 外掛前的安全評估
+title: "權限與沙箱: 安裝 agent 外掛前的安全評估"
 track: agent
 stage: 治理
 type: concept
@@ -16,7 +16,7 @@ sources:
 
 外掛、MCP server 與 hook 讓 agent 能做更多事，也讓它出錯時的影響更大。**權限靠機制限制，不能只靠指令**：寫在 prompt 裡的「不要刪檔」不是安全邊界。
 
-## 情境：三種風險同時存在時最危險
+## 情境: 三種風險同時存在時最危險
 
 ```mermaid
 flowchart LR
@@ -28,7 +28,7 @@ flowchart LR
 
 不受信任的內容可能藏有指令（prompt injection），agent 會誤以為是使用者的要求。
 
-## 選項：工具分級
+## 選項: 工具分級
 
 | 等級 | 例子 | 處理方式 |
 |---|---|---|
@@ -76,4 +76,4 @@ flowchart LR
 - **長時間或無人看管**：一定要有沙箱、花費上限與外部的停止開關
 - **連到正式環境**：唯讀憑證；需要寫入時走既有的 API 與審核流程，並在伺服器端限制可改的範圍
 
-各框架內建的權限機制見 [[agent/harness-comparison|Agent 框架比較]]，練習方式見 [[agent/roadmap|Agent 學習 Roadmap]] 的控制階段。
+各框架內建的權限機制見 [[agent/harness-comparison|Agent 框架比較]]，練習方式見 [[agent/roadmap|Agent 學習路線]] 的控制階段。

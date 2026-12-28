@@ -10,7 +10,7 @@ sources:
   - https://ffmpeg.org/documentation.html
 ---
 
-影音資料從「取得」開始就和一般資料不同：有容器、編碼、軌道之分，也常以串流方式進來。要選哪種傳輸協定，見 [[system_design/streaming-protocols|串流協定選擇]]。
+影音資料從「取得」開始就和一般資料不同：有容器、編碼、軌道之分，也常以串流方式進來。要選哪種傳輸協定，見 [[system_design/streaming-protocols|串流協定比較]]。
 
 ## 五層分工
 
@@ -37,7 +37,7 @@ sources:
 | 幀率 | 每秒的畫面數 | 30、60 fps |
 | 編碼效率 | 同樣位元率能保留多少細節 | H.265、AV1 通常優於 H.264 |
 
-## 收錄：錄影與存檔
+## 收錄: 錄影與存檔
 
 存檔通常在伺服器端完成，因為播放端會受網路卡頓、當下畫質和中途離線影響。
 
@@ -66,7 +66,7 @@ ffmpeg -rtsp_transport tcp -i "rtsp://USER:PASS@CAMERA_IP:554/STREAM" \
 ffmpeg -i master.m3u8 -c copy archive.mp4
 ```
 
-## 比較：轉封裝與轉碼
+## 比較: 轉封裝與轉碼
 
 只換容器時用轉封裝，需要改編碼、解析度或位元率時才轉碼。
 
@@ -85,7 +85,7 @@ ffmpeg -i input.ts -map 0 -c copy output.mp4
 ffmpeg -i input.mp4 -c:v libx265 -crf 26 -c:a copy output_h265.mp4
 ```
 
-更多指令見 [[data/media/ffmpeg|FFmpeg 常用指令]]；多畫質輸出與加密見 [[infra/media-server|媒體伺服器]]。
+更多指令見 [[data/media/ffmpeg|FFmpeg]]；多畫質輸出與加密見 [[infra/media-server|媒體伺服器]]。
 
 ## 成本
 

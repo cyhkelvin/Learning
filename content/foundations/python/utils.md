@@ -11,8 +11,8 @@ sources: []
 
 常用語法、標準函式庫與第三方套件，最後附上安裝時遇過的錯誤。環境管理見 [[foundations/tools/conda|Conda]]。
 
-## grammars
-### tips
+## 語法
+### 小技巧
  - with open 
     equal to try: open(f) finally: if f: f.close()
  - a(str_list) b(str_tuple) `c = [*a, *b]` (have all elements from a and b)
@@ -20,13 +20,13 @@ sources: []
  - filter(), map(), zip(), reduce()
  - expanduser() 處理路徑中 '~' 字符, splitext() 分離路徑中副檔名, path 相關指令
  - split(), rsplit(), splitline(), strip()
-### encoding
+### 編碼
  - chinese words encoding:
     https://kknews.cc/tech/g252r48.html
     https://blog.miniasp.com/post/2019/01/02/Common-Regex-patterns-for-Unicode-characters
  - str.encode('unicode-escape') # print out unicode of string
 
-### StringIO and sys
+### StringIO 與 sys
  - [reference](https://stackoverflow.com/questions/16571150/how-to-capture-stdout-output-from-a-python-function-call)
   ```
   class Capturing(list):
@@ -45,8 +45,8 @@ sources: []
     do_something(my_object)
   ```
 
-## packages
-### basics
+## 套件
+### 基本套件
  - argparse [action types](https://docs.python.org/3/library/argparse.html#action)
  - [enum package](https://blog.louie.lu/2017/08/02/%E4%BD%A0%E6%89%80%E4%B8%8D%E7%9F%A5%E9%81%93%E7%9A%84-python-%E6%A8%99%E6%BA%96%E5%87%BD%E5%BC%8F%E5%BA%AB%E7%94%A8%E6%B3%95-07-enum/) build up variable types
  - [opencc](https://github.com/BYVoid/OpenCC)
@@ -69,13 +69,13 @@ sources: []
  - re
  - pytube3: download youtube video
 
-### pytest and linters
+### pytest 與 linter
  - linter: flake8
  - linter: pylint
  - linter: pylance
 
 
-### config, yaml, json, pkl, textgrid
+### config、yaml、json、pkl、textgrid
  - configobj configparser (讀取 .ini)
 ### collections
  - reference: [容器資料型態 collections](https://steam.oxxostudio.tw/category/python/library/collections.html)
@@ -107,25 +107,25 @@ sources: []
       print(a)  # defaultdict(<function <lambda> at 0x00000279A0ED6DD0>, {'t': 2, 'e': 1, 's': 1})
       print(a['b'])  # 0
     ```
-### pandas, numpy
+### pandas 與 numpy
  - pandas
     - [indexing and selecting data](https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#different-choices-for-indexing)
-### matplotlib, seaborn
+### matplotlib 與 seaborn
  - matplotlib [cmap](https://matplotlib.org/3.1.0/tutorials/colors/colormaps.html), [heatmap](https://matplotlib.org/3.1.1/gallery/images_contours_and_fields/image_annotated_heatmap.html)
  - seaborn [heapmap](http://seaborn.pydata.org/generated/seaborn.heatmap.html?highlight=s)
 ### kaldi-io
  - io operation of kaldi (feature, ark, ...)
 
 
-## githubs
+## GitHub 專案
 ### [kaldi-onnx](https://github.com/XiaoMi/kaldi-onnx)
   - convert model from kaldi to onnx (converter/convert.py)
 
 
-## articales
-### clean code example
+## 文章
+### clean code 範例
  - https://towardsdatascience.com/python-clean-code-6-best-practices-to-make-your-python-functions-more-readable-7ea4c6171d60
-### how to write a crawing programming
+### 怎麼寫爬蟲
  - https://www.learncodewithmike.com/2020/02/python-beautifulsoup-web-scraper.html
 
 ## 安裝錯誤紀錄

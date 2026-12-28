@@ -1,5 +1,5 @@
 ---
-title: Docker 映像與指令
+title: "Docker: 映像與指令"
 track: infra
 stage: 容器
 type: tech
@@ -24,12 +24,12 @@ sources: []
   - ....其他參考官網介紹
 
 
-## tips to compact image
+## 縮小映像的技巧
   - select a minimal base image
   - docker iterated execute "run"(start/create)->"modified"->"commit" so do as less RUN command as you can
   - delete all packages, folders that are not used at the end
 
-## build image for different architecture
+## 為不同架構建置映像
   Q: Docker : exec /usr/bin/sh: exec format error
   - types: x86(amd64), arm64(aarch64)
     Cannot run an x86 built image on an arm64/aarch64 machine.
@@ -50,6 +50,6 @@ sources: []
   - reference: https://stackoverflow.com/questions/73285601/docker-exec-usr-bin-sh-exec-format-error
   - build for multi-platform image: https://docs.docker.com/build/building/multi-platform/#build-and-run-multi-architecture-images
 
-## reference
+## 參考資料
   - https://docs.docker.com/engine/reference/builder/
   - https://wild0522.gitbooks.io/yeasy_dp/content/

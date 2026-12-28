@@ -1,5 +1,5 @@
 ---
-title: zsh 終端機配色
+title: "zsh: 終端機配色"
 track: foundations
 stage: Shell
 type: tech
@@ -10,7 +10,7 @@ sources:
   - https://github.com/eza-community/eza
 ---
 
-macOS 內建的 `ls` 預設不上色，所以資料夾、檔案、可執行檔看起來都一樣。這篇依「要不要多裝工具」比較四種做法。一般 shell 指令見 [[foundations/shell/bash|Bash 與常用指令]]。
+macOS 內建的 `ls` 預設不上色，所以資料夾、檔案、可執行檔看起來都一樣。這篇依「要不要多裝工具」比較四種做法。一般 shell 指令見 [[foundations/shell/bash|Bash]]。
 
 ## 怎麼選
 
@@ -23,7 +23,7 @@ macOS 內建的 `ls` 預設不上色，所以資料夾、檔案、可執行檔�
 
 建議先用內建方案，30 秒就能分出資料夾；需要看權限與 git 狀態時再裝 eza。兩者可以並存：`ls` 保持內建，`ll` 指向 eza。
 
-## 方案 A：內建 ls
+## 方案 A: 內建 ls
 
 ```bash
 export CLICOLOR=1
@@ -38,7 +38,7 @@ alias lt='ls -lhtF'     # 依修改時間排序
 
 `LSCOLORS` 有 22 個字元，是 11 組「前景色＋背景色」，依序為目錄、symlink、socket、pipe、可執行檔與其他特殊檔。色碼 `a` 黑、`b` 紅、`c` 綠、`d` 黃、`e` 藍、`f` 洋紅、`g` 青、`h` 淺灰，大寫為亮色，`x` 為預設。它和 Linux 的 `LS_COLORS` 格式不同，不能互相複製。
 
-## 方案 B：GNU coreutils
+## 方案 B: GNU coreutils
 
 ```bash
 brew install coreutils   # 指令是 gls，不會蓋掉系統的 ls
@@ -48,7 +48,7 @@ eval "$(gdircolors -b)"
 
 `--group-directories-first` 會把資料夾排在最上面，內建的 `ls` 做不到。
 
-## 方案 C：eza
+## 方案 C: eza
 
 eza 是 exa 的接手版本（exa 已停止維護）。
 
