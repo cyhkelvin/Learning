@@ -34,6 +34,6 @@ sources: []
 | [Codility](https://app.codility.com/programmers/) | 每課一個主題，有效能評分 |
 | [InterviewBit](https://www.interviewbit.com/mock-interview/) | 模擬練習 |
 
-我的解題紀錄在另一個 repo：[cyhkelvin/leetcode](https://github.com/cyhkelvin/leetcode)。SQL 的練習見 [[foundations/sql|SQL 與 PostgreSQL 指令]]。
+我的解題紀錄在另一個 repo：[cyhkelvin/leetcode](https://github.com/cyhkelvin/leetcode)。SQL 的練習見 [[foundations/sql|SQL]]。
 
-需要估算複雜度與資料量的設計題，見 [[system_design/architecture-process|架構設計的思考步驟]]。
+需要估算複雜度與資料量的設計題，見 [[system_design/architecture-process|架構設計]]。

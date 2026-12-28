@@ -1,5 +1,5 @@
 ---
-title: 推論伺服器比較：vLLM、SGLang 與桌面工具
+title: "推論伺服器比較: vLLM、SGLang 與桌面工具"
 track: model
 stage: 部署
 type: tech
@@ -71,7 +71,7 @@ vllm serve Qwen/Qwen3-8B --max-model-len 8192 --gpu-memory-utilization 0.9
 python -m sglang.launch_server --model-path Qwen/Qwen3-8B --context-length 8192
 ```
 
-指令未在本機測試。記憶體不足時，先縮短最大 context，再換量化版，見 [[model/quantization|量化]]。容器的跑法見 [[infra/docker|Docker 映像與指令]]。
+指令未在本機測試。記憶體不足時，先縮短最大 context，再換量化版，見 [[model/quantization|量化]]。容器的跑法見 [[infra/docker|Docker]]。
 
 ## 驗證方式
 

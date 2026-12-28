@@ -1,5 +1,5 @@
 ---
-title: LLM 評估：從 20 題開始
+title: "LLM 評估: 從 20 題開始"
 track: model
 stage: 評估
 type: concept
@@ -37,7 +37,7 @@ flowchart LR
 | Transcript | 完整過程：輸出、工具呼叫、中間結果 |
 | Outcome | 最後的真實狀態，例如資料庫裡**真的**有那筆訂位，而不是模型說「已完成」 |
 
-## 選項：三種評分方式
+## 選項: 三種評分方式
 
 | 方式 | 做法 | 適合 |
 |---|---|---|
@@ -81,8 +81,8 @@ flowchart LR
 
 - **剛起步**：20 題加程式評分，存成檔案用腳本跑就夠
 - **要比較很多 prompt 與模型**：用 promptfoo 這類工具
-- **RAG**：檢索與生成分開評，見 [[app_design/rag|RAG 架構入門]]的驗證方式
+- **RAG**：檢索與生成分開評，見 [[app_design/rag|RAG]]的驗證方式
 - **Agent**：除了結果，也看步數、費用與有沒有越權，見 [[agent/observability|追蹤與成本]]
-- **排行榜**：只用來挑出兩三個候選，最後用自己的題目決定，例子見 [[model/local-model-benchmark|本地模型實測比較]]
+- **排行榜**：只用來挑出兩三個候選，最後用自己的題目決定，例子見 [[model/local-model-benchmark|本地模型實測]]
 
 盲測的教訓見 [[lab/skill-selection|Skill 選用]]：把標準答案放進輸入，分數就作廢。

@@ -1,5 +1,5 @@
 ---
-title: 文本分類：從 TF-IDF 到 BERT
+title: "文本分類: 從 TF-IDF 到 BERT"
 track: model
 stage: 文字
 type: concept
@@ -9,7 +9,7 @@ tags: [nlp, classification]
 sources: []
 ---
 
-文字任務的演進：人工特徵加傳統模型 → 詞向量加深度學習 → 預訓練模型。現在的檢索與生成應用見 [[app_design/rag|RAG 架構入門]]。
+文字任務的演進：人工特徵加傳統模型 → 詞向量加深度學習 → 預訓練模型。現在的檢索與生成應用見 [[app_design/rag|RAG]]。
 
 ## 傳統文本分類
   [蘇格蘭摺耳貓 知乎 2019](https://zhuanlan.zhihu.com/p/50657430)

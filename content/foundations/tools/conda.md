@@ -1,5 +1,5 @@
 ---
-title: Conda 環境管理
+title: "Conda: 環境管理"
 track: foundations
 stage: 開發工具
 type: tech
@@ -11,16 +11,16 @@ sources: []
 
 用 Conda 隔離不同專案的 Python 與套件版本。Windows 上要先裝好 [[infra/wsl|WSL]]。
 
-## common usage
+## 常用指令
  - `conda env create -f <config file>`
  - `conda create -n "myenv" python=3.3.0`
  - `conda remove -n myenv --all`
  - `conda activate`, `conda deactivate`
  - `conda update conda`, `conda update -n base conda`
 
-## anaconda
+## Anaconda
 
-### steps to install anaconda on Windows Ubuntu Terminal
+### 在 Windows 的 Ubuntu 終端機安裝 Anaconda
 - If you have already install an old version, Run `$ bash Anaconda[YOUR VERSION].sh -u` to update version from previous one in step 5.
 - [reference](https://gist.github.com/kauffmanes/5e74916617f9993bc3479f401dfec7da)
 1. Install WSL (Ubuntu for Windows - can be found in Windows Store). I recommend the latest version (I'm using 18.04) because there are some bugs they worked out during 14/16 (https://github.com/Microsoft/WSL/issues/785)

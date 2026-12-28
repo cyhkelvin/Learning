@@ -1,5 +1,5 @@
 ---
-title: 技術名稱
+title: "技術名稱: 一句說明"
 track: model
 stage: 部署
 type: tech

@@ -1,5 +1,5 @@
 ---
-title: 檢索索引：切塊、向量與關鍵字
+title: "檢索索引: 切塊、向量與關鍵字"
 track: data
 stage: 儲存與提供
 type: tech
@@ -11,7 +11,7 @@ sources:
   - https://en.wikipedia.org/wiki/Okapi_BM25
 ---
 
-RAG 的離線部分：把資料整理成「找得到」的樣子。線上怎麼檢索與回答，見 [[app_design/rag|RAG 架構入門]]。
+RAG 的離線部分：把資料整理成「找得到」的樣子。線上怎麼檢索與回答，見 [[app_design/rag|RAG]]。
 
 ```mermaid
 flowchart LR
@@ -22,7 +22,7 @@ flowchart LR
 
 虛線是選配，遇到明確的問題再加。
 
-## 比較：三種索引
+## 比較: 三種索引
 
 | 索引 | 擅長 | 不擅長 | 關鍵字 |
 |---|---|---|---|
@@ -36,7 +36,7 @@ flowchart LR
 
 - 依標題或段落切，比固定字數切更容易保留完整的意思
 - 每塊帶上來源、日期、權限等欄位，檢索時先篩選再比相似度
-- 有些資料不該切塊，而是先統計成摘要，例子見 [[lab/receipt-rag|收據報價 RAG 構想]]
+- 有些資料不該切塊，而是先統計成摘要，例子見 [[lab/receipt-rag|收據報價 RAG]]
 
 ## 選 embedding 模型
 

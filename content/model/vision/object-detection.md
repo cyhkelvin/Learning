@@ -11,13 +11,13 @@ sources: []
 
 偵測找出「畫面裡有什麼、在哪裡」；要跨畫面認出同一個物體，見 [[model/vision/object-tracking|物件追蹤]]。更多資料來源見 [[data/datasets|公開資料集]]。
 
-## algorithms
+## 演算法
   - paper resources [reference](https://procjx.github.io/2020/08/04/%E3%80%90arxiv%E8%AE%BA%E6%96%87%E3%80%91%20Computer%20Vision%20and%20Pattern%20Recognition%202020-08-04/)
 
-## datasets
+## 資料集
   - paper with code [resources](https://paperswithcode.com/datasets?task=object-detection)
 
-### quality of a dataset
+### 資料集的品質
   - [reference](https://yulongtsai.medium.com/object-detection-data-collection-16d551526a33)
   - good generalization/data diversity/nothing or background/物件總類數量的平均
       - 物體: 視角，光照條件，物體形變，遮擋，混亂背景，待側物體變異

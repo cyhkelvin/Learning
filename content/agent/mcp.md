@@ -1,5 +1,5 @@
 ---
-title: MCP：工具的共通接頭
+title: "MCP: 工具的共通接頭"
 track: agent
 stage: 協定
 type: concept
@@ -39,7 +39,7 @@ MCP（Model Context Protocol）規定 AI 應用和工具之間怎麼溝通。工
 
 最後仍然變成 [[agent/tool-calling|tool calling]]：host 把 server 提供的工具定義交給模型，模型要求呼叫時，再轉給 server 執行。
 
-## 選項：連線方式
+## 選項: 連線方式
 
 | 方式 | 怎麼跑 | 適合 |
 |---|---|---|
@@ -56,7 +56,7 @@ MCP（Model Context Protocol）規定 AI 應用和工具之間怎麼溝通。工
 | 跨呼叫的狀態，由 server 發一個代號，當成一般參數傳回來 | 狀態看得見，除錯較容易 |
 | Server 需要更多資訊時，回傳 `input_required`，由 client 補上後重送 | 取代 server 主動發請求 |
 | Roots、Sampling、Logging 列為淘汰 | 新的 server 不要使用 |
-| 工具清單要用固定順序回傳 | 提高 prompt cache 的命中率，見 [[model/llm-api\|呼叫 LLM API]] |
+| 工具清單要用固定順序回傳 | 提高 prompt cache 的命中率，見 [[model/llm-api\|LLM API]] |
 
 ## 取捨
 

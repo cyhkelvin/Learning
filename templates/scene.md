@@ -1,5 +1,5 @@
 ---
-title: 場景名稱
+title: "場景名稱: 一句說明"
 track: app_design
 stage: 管線式應用
 type: scene

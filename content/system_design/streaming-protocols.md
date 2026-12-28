@@ -1,5 +1,5 @@
 ---
-title: 串流協定選擇
+title: 串流協定比較
 track: system_design
 stage: 通訊
 type: concept
@@ -15,7 +15,7 @@ sources:
 
 選協定時先問兩件事：**能接受多久的延遲、有多少人要看**。容器、編碼與軌道的觀念見 [[data/media/formats-and-ingest|影音格式與收錄]]。
 
-## 情境：三類傳輸方式
+## 情境: 三類傳輸方式
 
 | 類別 | 運作方式 | 優點 | 限制 |
 |---|---|---|---|
@@ -60,7 +60,7 @@ sources:
 
 YouTube 的 SABR 由伺服器主導畫質與資料分配。[yt-dlp 文件](https://github.com/yt-dlp/yt-dlp/wiki/PO-Token-Guide)記載，其一般網頁版用戶端只提供 SABR 格式。
 
-## 取捨：上下游是搭配，不是二選一
+## 取捨: 上下游是搭配，不是二選一
 
 ```mermaid
 flowchart LR
@@ -98,4 +98,4 @@ flowchart LR
 | HLS AES-128 | 只拿到切片的人 | 能取得金鑰的觀眾 |
 | DRM（Widevine、FairPlay、PlayReady） | 一般下載與直接解密 | 無法完全防止翻錄 |
 
-架設方式見 [[infra/media-server|媒體伺服器]]；把攝影機畫面放上網頁的組合見 [[app_design/camera-web-monitoring|攝影機畫面上網頁]]。
+架設方式見 [[infra/media-server|媒體伺服器]]；把攝影機畫面放上網頁的組合見 [[app_design/camera-web-monitoring|攝影機監看]]。

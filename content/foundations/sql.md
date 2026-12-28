@@ -1,5 +1,5 @@
 ---
-title: SQL 與 PostgreSQL 指令
+title: "SQL: PostgreSQL 常用指令"
 track: foundations
 stage: 程式語言
 type: tech
@@ -11,7 +11,7 @@ sources: []
 
 psql 與 SQL 的常用指令。要選哪一種資料庫，見 [[system_design/databases|資料庫型態比較]]。
 
-## basic commands
+## 基本指令
  - `psql -h <host ip> -d <database name> -p <port> -U <user>`
  - `EXPLAIN ANALYZE`
  - dump table: `\copy table_name to 'filename.csv' csv header` 
@@ -25,7 +25,7 @@ psql 與 SQL 的常用指令。要選哪一種資料庫，見 [[system_design/da
  - `select * from information_schema` list table
  - copy db: https://stackoverflow.com/questions/3195125/copy-a-table-from-one-database-to-another-in-postgres
    `pg_dump -t table_to_copy source_db | psql target_db`
-## psql function
+## psql 函式
  - create change to alter might be great
  - https://www.postgresqltutorial.com/postgresql-plpgsql/postgresql-create-function/
  - https://www.postgresqltutorial.com/postgresql-plpgsql/postgresql-create-function/
@@ -35,7 +35,7 @@ psql 與 SQL 的常用指令。要選哪一種資料庫，見 [[system_design/da
  - https://stackoverflow.com/questions/24757976/using-variables-in-postgresql-function
  - qsql do script: https://stackoverflow.com/questions/38174506/psql-command-line-arguments-in-do-script
 
-## convert timestamp
+## 轉換時間戳記
  - from unixtime
    `select to_timestamp(unix_time) as datetime from table;`
  - create unixtime

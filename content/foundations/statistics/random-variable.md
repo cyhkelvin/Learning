@@ -23,7 +23,7 @@ sources: []
      * P(X=Xi)=0
      * P(a<X<b) = integrate(from a to b, f(x)dx)
      * P(x from -inf to inf) = 1
-## 聯合機率分配 (joint)
+## 聯合機率分配（joint）
   - 兩組隨機變數
   - 聯合機率分配中只看單一機率變數: 邊際機率分配(marginal probability distribution)
 ## 期望值

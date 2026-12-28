@@ -1,5 +1,5 @@
 ---
-title: 概念圖 skill：把抽象機制畫成一張圖
+title: "概念圖 skill: 把抽象機制畫成一張圖"
 track: lab
 stage: 研究中
 type: concept

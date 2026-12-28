@@ -1,5 +1,5 @@
 ---
-title: 攝影機畫面上網頁
+title: "攝影機監看: 把攝影機畫面放上網頁"
 track: app_design
 stage: 管線式應用
 type: scene
@@ -36,7 +36,7 @@ flowchart LR
 
 | 需求 | 選擇 | 為什麼 | 筆記 |
 |---|---|---|---|
-| 低延遲監看 | WebRTC | 瀏覽器原生支援，延遲低於 1 秒 | [[system_design/streaming-protocols\|串流協定選擇]] |
+| 低延遲監看 | WebRTC | 瀏覽器原生支援，延遲低於 1 秒 | [[system_design/streaming-protocols\|串流協定比較]] |
 | 協定轉換 | MediaMTX | 一個設定檔就能把 RTSP 轉成 WebRTC 與 HLS | [[infra/media-server\|媒體伺服器]] |
 | 錄影 | FFmpeg `-c copy` 分段 | 不重新壓縮，幾乎不耗運算 | [[data/media/formats-and-ingest\|影音格式與收錄]] |
 | 登入 | SSO | 和其他內部系統共用帳號 | [[infra/keycloak\|Keycloak]] |
@@ -52,7 +52,7 @@ flowchart LR
 ## 什麼時候要換設計
 
 - 觀看人數上百：改以 HLS 為主，前面加 CDN，接受較高延遲
-- 攝影機上百台：在現場就地推論，只傳事件與片段，見 [[system_design/architecture-process|架構設計的思考步驟]] 的範例
+- 攝影機上百台：在現場就地推論，只傳事件與片段，見 [[system_design/architecture-process|架構設計]] 的範例
 
 ## 驗證方式
 

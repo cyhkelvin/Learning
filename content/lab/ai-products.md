@@ -1,5 +1,5 @@
 ---
-title: AI 產品討論
+title: AI 產品比較
 track: lab
 stage: 研究中
 type: concept

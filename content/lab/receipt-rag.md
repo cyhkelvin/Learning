@@ -1,5 +1,5 @@
 ---
-title: 收據報價 RAG 構想
+title: "收據報價 RAG: 先統計成摘要卡，再檢索"
 track: lab
 stage: 研究中
 type: scene
@@ -27,7 +27,7 @@ sources:
 - 價格會變，要能只更新受影響的部分
 - 收據可能含個人資料，回答只能給統計值
 
-## 核心想法：先統計成摘要卡，再檢索
+## 核心想法: 先統計成摘要卡，再檢索
 
 **不要把原始收據直接放進向量庫**。只找最像的 20 張讓 LLM 估價，結果容易偏，而且每次都要重算。改成離線先統計，每個「項目＋地區＋等級」寫成一張卡：
 
@@ -133,4 +133,4 @@ flowchart TB
 3. 現有的 agent 加一個 `search_cards` 工具
 4. 跑 20 題考題，看哪一段分數低，再決定要加什麼
 
-RAG 的通用元件見 [[app_design/rag|RAG 架構入門]]，索引的作法見 [[data/retrieval-index|檢索索引]]。
+RAG 的通用元件見 [[app_design/rag|RAG]]，索引的作法見 [[data/retrieval-index|檢索索引]]。

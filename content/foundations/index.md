@@ -1,5 +1,5 @@
 ---
-title: Foundations（先修）
+title: "Foundations: 先修"
 track: foundations
 stage: 總覽
 type: concept
@@ -21,14 +21,14 @@ flowchart LR
     n0["字元編碼"]
     n1["Python 核心概念"]
     n2["Python 工具與套件"]
-    n3["SQL 與 PostgreSQL 指令"]
+    n3["SQL"]
   end
   subgraph s1["Shell"]
-    n4["Bash 與常用指令"]
-    n5["zsh 終端機配色"]
+    n4["Bash"]
+    n5["zsh"]
   end
   subgraph s2["開發工具"]
-    n6["Conda 環境管理"]
+    n6["Conda"]
     n7["編輯器與 Notebook"]
     n8["Git 與 GitHub"]
     n9["Markdown 與 HackMD"]
@@ -64,10 +64,10 @@ flowchart LR
 | 程式語言 | [[foundations/encoding\|字元編碼]] | 概念 | — | 學習中 |
 | 程式語言 | [[foundations/python/concepts\|Python 核心概念]] | 概念 | — | 學習中 |
 | 程式語言 | [[foundations/python/utils\|Python 工具與套件]] | 技術 | [[foundations/python/concepts\|Python 核心概念]] | 學習中 |
-| 程式語言 | [[foundations/sql\|SQL 與 PostgreSQL 指令]] | 技術 | — | 學習中 |
-| Shell | [[foundations/shell/bash\|Bash 與常用指令]] | 技術 | — | 學習中 |
-| Shell | [[foundations/shell/zsh-colors\|zsh 終端機配色]] | 技術 | [[foundations/shell/bash\|Bash 與常用指令]] | 草稿 |
-| 開發工具 | [[foundations/tools/conda\|Conda 環境管理]] | 技術 | [[foundations/python/concepts\|Python 核心概念]] | 學習中 |
+| 程式語言 | [[foundations/sql\|SQL: PostgreSQL 常用指令]] | 技術 | — | 學習中 |
+| Shell | [[foundations/shell/bash\|Bash: 常用指令與腳本]] | 技術 | — | 學習中 |
+| Shell | [[foundations/shell/zsh-colors\|zsh: 終端機配色]] | 技術 | [[foundations/shell/bash\|Bash]] | 草稿 |
+| 開發工具 | [[foundations/tools/conda\|Conda: 環境管理]] | 技術 | [[foundations/python/concepts\|Python 核心概念]] | 學習中 |
 | 開發工具 | [[foundations/tools/editors\|編輯器與 Notebook]] | 技術 | — | 學習中 |
 | 開發工具 | [[foundations/tools/git\|Git 與 GitHub]] | 技術 | — | 學習中 |
 | 開發工具 | [[foundations/tools/markdown\|Markdown 與 HackMD]] | 技術 | — | 學習中 |

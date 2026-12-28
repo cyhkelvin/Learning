@@ -1,5 +1,5 @@
 ---
-title: C4 模型：畫給不同人看的架構圖
+title: "C4 模型: 畫給不同人看的架構圖"
 track: system_design
 stage: 方法
 type: concept
@@ -25,7 +25,7 @@ sources:
 
 另外可以加**動態圖**：畫出一次請求的先後順序，補充靜態圖看不出來的流程。
 
-## 範例：每日報表系統（虛構）
+## 範例: 每日報表系統（虛構）
 
 C1 系統情境：
 
@@ -65,4 +65,4 @@ flowchart LR
 - 新人接手某個服務：C2＋該服務的 C3
 - 只想說明一個流程：畫循序圖就好，不必用 C4
 
-圖要和決策放在一起才有用：每張圖旁邊寫下關鍵決策與放棄了什麼，格式見 [[system_design/architecture-process|架構設計的思考步驟]] 的 ADR。用文字產生圖的工具比較見 [[lab/skill-selection|Skill 選用]]。
+圖要和決策放在一起才有用：每張圖旁邊寫下關鍵決策與放棄了什麼，格式見 [[system_design/architecture-process|架構設計]] 的 ADR。用文字產生圖的工具比較見 [[lab/skill-selection|Skill 選用]]。

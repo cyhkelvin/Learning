@@ -1,5 +1,5 @@
 ---
-title: Agent loop 的設計
+title: "Agent loop: 七個決策點"
 track: agent
 stage: 基礎
 type: concept
@@ -78,7 +78,7 @@ afterTurn(history)               // ⑦ 存檔、memory、學習
 | 學習放哪裡 | 放在 loop 裡：即時，但拖慢回應 | Hermes：turn 結束後背景執行 | 非同步執行，保留人工審核開關 |
 | 行動格式 | JSON tool call：Hermes、pi、Claude Code，以及 smolagents 的 ToolCallingAgent | 程式碼即行動：smolagents 的 CodeAgent，一步可串多個 tool；官方稱步數約少 30% | 強模型、需要組合多步運算時用程式碼行動，但一定要放沙盒；小模型或簡單 tool 用 JSON |
 
-## 迴圈之外：評估、工具與人的角色
+## 迴圈之外: 評估、工具與人的角色
 
 這三項不在單一 turn 裡，但決定 loop 能不能長期穩定運作。
 
@@ -95,4 +95,4 @@ afterTurn(history)               // ⑦ 存檔、memory、學習
 - **需要讀大量資料再彙整**：加 subagent 隔離 context
 - **無人看管執行**：一定要有步數與花費上限，並放進沙箱，見 [[agent/permissions-and-sandbox|權限與沙箱]]
 
-從零實作的練習順序見 [[agent/roadmap|Agent 學習 Roadmap]]。
+從零實作的練習順序見 [[agent/roadmap|Agent 學習路線]]。

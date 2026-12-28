@@ -1,5 +1,5 @@
 ---
-title: App design
+title: "App design: 應用設計"
 track: app_design
 stage: 總覽
 type: concept
@@ -18,8 +18,8 @@ sources: []
 ```mermaid
 flowchart LR
   subgraph s0["管線式應用"]
-    n0["攝影機畫面上網頁"]
-    n1["RAG 架構入門"]
+    n0["攝影機監看"]
+    n1["RAG"]
   end
 ```
 
@@ -27,8 +27,8 @@ flowchart LR
 
 | 階段 | 筆記 | 類型 | 先修 | 狀態 |
 |---|---|---|---|---|
-| 管線式應用 | [[app_design/camera-web-monitoring\|攝影機畫面上網頁]] | 場景 | [[system_design/streaming-protocols\|串流協定選擇]]、[[infra/media-server\|媒體伺服器]] | 草稿 |
-| 管線式應用 | [[app_design/rag\|RAG 架構入門]] | 場景 | [[data/retrieval-index\|檢索索引]]、[[model/local-llm-serving\|地端 LLM 部署]] | 草稿 |
+| 管線式應用 | [[app_design/camera-web-monitoring\|攝影機監看: 把攝影機畫面放上網頁]] | 場景 | [[system_design/streaming-protocols\|串流協定比較]]、[[infra/media-server\|媒體伺服器]] | 草稿 |
+| 管線式應用 | [[app_design/rag\|RAG: 架構入門]] | 場景 | [[data/retrieval-index\|檢索索引]]、[[model/local-llm-serving\|本地 LLM 部署]] | 草稿 |
 
 ## 還沒寫的主題
 

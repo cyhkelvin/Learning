@@ -14,7 +14,7 @@ sources:
 
 大量資料的儲存、運算與調校。要不要用這類平台、選哪種架構，見 [[system_design/big-data-platforms|大數據平台比較]]。
 
-## 比較：HDFS 與 S3
+## 比較: HDFS 與 S3
 
 | 面向 | HDFS | S3 | 設計建議 |
 | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ sources:
 
 **結論**：雲端新專案預設用 S3（或其他雲的物件儲存）。HDFS 適合已有地端叢集、資料不能上雲、或需要極高本機吞吐的情境。Hadoop 自己也透過 S3A 連接器讀寫 S3，所以兩者不是完全互斥。
 
-## 比較：MapReduce 與 Spark
+## 比較: MapReduce 與 Spark
 
 | 面向 | MapReduce | Spark | 設計建議 |
 | --- | --- | --- | --- |
@@ -40,7 +40,7 @@ sources:
 
 **結論**：新專案用 Spark。理解 MapReduce 的價值在於它解釋了 shuffle、資料區域性、容錯這些概念，Spark 調校時會一直遇到。
 
-## 比較：批次與串流
+## 比較: 批次與串流
 
 | 面向 | 批次 | 微批次串流 | 事件級串流 | 設計建議 |
 | --- | --- | --- | --- | --- |
@@ -68,7 +68,7 @@ sources:
 - 用欄式格式與分區減少掃描量，並定期合併小檔案
 - 冷資料轉到較便宜的儲存層級，見 [[data/storage-layers|資料分類與儲存]]
 
-## 驗證方式：上線前檢查
+## 驗證方式: 上線前檢查
 
 | 類別 | 考量 | 要回答的問題 | 常見做法 | 對應層 |
 | --- | --- | --- | --- | --- |
@@ -80,7 +80,7 @@ sources:
 | 監控 | 資料品質 | 筆數、空值比例異常時會發警報嗎？ | Great Expectations、自訂檢查 | 批次運算 |
 | ML | 特徵一致性 | 訓練與線上推論的特徵算法相同嗎？ | 共用特徵程式、feature store | ML 與 AI 支援 |
 
-## 概念自測：基礎
+## 概念自測: 基礎
 
 > [!question]- HDFS 的架構是什麼？NameNode 和 DataNode 各做什麼？
 > HDFS 是主從架構。NameNode 保存檔案系統的 metadata（目錄樹、檔案由哪些區塊組成、區塊在哪些 DataNode），DataNode 實際存放區塊並定期回報心跳。讀檔時 client 先問 NameNode 區塊位置，再直接向 DataNode 讀資料；寫檔時資料以管線方式依序寫到多個副本。NameNode 是關鍵節點，正式環境要做 HA。
@@ -124,7 +124,7 @@ sources:
 > [!question]- 什麼是分區（partitioning）？分區欄位怎麼選？
 > 分區是依某個欄位把資料存到不同目錄，例如 dt=2026-11-19/。查詢條件包含該欄位時，引擎只讀相關目錄（partition pruning）。分區欄位應該是最常出現在 WHERE 的欄位，通常是日期；基數要適中。分太細（例如依 user_id）會產生大量小檔案與 metadata，反而變慢。Iceberg 的 hidden partitioning 讓使用者不必在查詢裡寫分區欄位。
 
-## 概念自測：調校與設計
+## 概念自測: 調校與設計
 
 > [!question]- 什麼是資料傾斜（data skew）？怎麼發現與處理？
 > 某些 key 的資料量遠大於其他 key，導致少數 task 跑特別久或 OOM，整個 stage 卡在最後幾個 task。從 Spark UI 看 task 時間與 shuffle read 的分布可發現。解法：開啟 AQE 的 skew join 自動切分；小表用 broadcast join 避免 shuffle；對熱門 key 加鹽（salting）打散後再聚合；先過濾掉 null 或異常 key；兩階段聚合（先局部再全域）。

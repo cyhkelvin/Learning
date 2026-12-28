@@ -1,5 +1,5 @@
 ---
-title: 資源連結
+title: "Resources: 資源連結"
 track: resources
 stage: 書籤
 type: tech
@@ -17,7 +17,7 @@ sources: []
 |---|---|---|
 | [kubernetes-adoption-hands-on](https://github.com/srcmesh-workshop/kubernetes-adoption-hands-on) | Kubernetes 實作教材 | [[infra/index\|Infra]] |
 | [NNI](https://github.com/microsoft/nni) | 自動調參與模型壓縮 | [[model/index\|Model]] |
-| [deepstream_reference_apps](https://github.com/NVIDIA-AI-IOT/deepstream_reference_apps) | NVIDIA 影像串流分析範例 | [[infra/nvidia\|NVIDIA 平台與工具]] |
+| [deepstream_reference_apps](https://github.com/NVIDIA-AI-IOT/deepstream_reference_apps) | NVIDIA 影像串流分析範例 | [[infra/nvidia\|NVIDIA]] |
 | [NodeGraphQt](https://github.com/jchanvfx/NodeGraphQt) | 節點編輯器的 Qt 介面元件 | |
 | [MediaPipe](https://github.com/google/mediapipe) | 手勢、姿勢、臉部等即時偵測 | [[model/vision/object-detection\|物件偵測]] |
 
@@ -35,7 +35,7 @@ sources: []
 
 | 專案 | 用途 | 相關筆記 |
 |---|---|---|
-| [Kaldi](https://github.com/kaldi-asr/kaldi) | 傳統語音辨識工具組 | [[model/speech/kaldi\|Kaldi 工具筆記]] |
+| [Kaldi](https://github.com/kaldi-asr/kaldi) | 傳統語音辨識工具組 | [[model/speech/kaldi\|Kaldi]] |
 | [WenetSpeech](https://github.com/wenet-e2e/WenetSpeech)、[WeNet](https://github.com/wenet-e2e/wenet) | 中文語音資料集與端到端辨識 | [[model/speech/speech-tools\|語音工具與資源]] |
 | [Vosk API](https://github.com/alphacep/vosk-api) | 離線語音辨識 | [[model/speech/speech-tools\|語音工具與資源]] |
 | [NeMo](https://github.com/NVIDIA/NeMo) | NVIDIA 的語音與語言模型框架 | [[model/speech/speech-tools\|語音工具與資源]] |

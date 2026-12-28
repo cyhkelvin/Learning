@@ -1,5 +1,5 @@
 ---
-title: 地端 LLM 部署：Ollama、LM Studio、llama.cpp
+title: "本地 LLM 部署: Ollama、LM Studio、llama.cpp"
 track: model
 stage: 部署
 type: tech
@@ -19,7 +19,7 @@ sources:
 三者在個人電腦上都跑 GGUF 量化模型，推論核心都來自 llama.cpp／ggml 生態，差別主要在**包裝方式**：Ollama 是可用指令拉取模型的服務，LM Studio 是桌面工作站，llama.cpp 是引擎本體。同一個模型檔的生成品質基本一樣，要選的是管理方式、調校深度與整合介面。
 
 > [!info] 時間
-> 整理於 2026-11，版本以 2026 年 10 月的公開資料為準。實際跑模型的數據見 [[model/local-model-benchmark|本地模型實測比較]]。
+> 整理於 2026-11，版本以 2026 年 10 月的公開資料為準。實際跑模型的數據見 [[model/local-model-benchmark|本地模型實測]]。
 
 ## 比較
 
@@ -104,7 +104,7 @@ sources:
 
 要在小 VRAM 上擠出更大的模型或更長的 context，llama.cpp 和 LM Studio 能分開控制的項目比較多；Ollama 有些設定只能全域設定。
 
-## 成本：VRAM 估算
+## 成本: VRAM 估算
 
 以 6 GB 顯示卡為例，數字為估算，依模型架構而不同，另外要預留 0.3–0.5 GB：
 

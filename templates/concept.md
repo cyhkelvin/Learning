@@ -1,5 +1,5 @@
 ---
-title: 概念名稱
+title: "概念名稱: 一句說明"
 track: system_design
 stage: 方法
 type: concept

@@ -1,5 +1,5 @@
 ---
-title: Agent 學習 Roadmap：建立、控制、維運、自我更新
+title: "Agent 學習路線: 建立、控制、維運、自我更新"
 track: agent
 stage: 學習路線
 type: concept
@@ -58,7 +58,7 @@ flowchart LR
 - [ ] 寫一個 Skill 檔並讓 agent 正確使用
 - [ ] 用一個框架重做，寫下兩種做法的差異
 
-迴圈的設計細節見 [[agent/agent-loop|Agent loop 的設計]]，工具與協定見 [[agent/tool-calling|Tool calling]] 與 [[agent/mcp|MCP]]，框架怎麼選見 [[agent/harness-comparison|Agent 框架比較]]。
+迴圈的設計細節見 [[agent/agent-loop|Agent loop]]，工具與協定見 [[agent/tool-calling|Tool calling]] 與 [[agent/mcp|MCP]]，框架怎麼選見 [[agent/harness-comparison|Agent 框架比較]]。
 
 ## ② 控制
 
@@ -140,7 +140,7 @@ flowchart LR
 
 記憶怎麼設計見 [[agent/memory-and-context|記憶與 context 管理]]，skill 的挑選與測試方法見 [[lab/skill-selection|Skill 選用]]。
 
-## 附錄：2026 年 8 月下旬到 11 月的 agent 事件
+## 附錄: 2026 年 8 月下旬到 11 月的 agent 事件
 
 整理自 GenAI Works 的 12 期每日 newsletter。newsletter 是新聞摘要、標題偏聳動，**引用前請先點原文確認**。標題後的圈號對應上面的四個階段。
 

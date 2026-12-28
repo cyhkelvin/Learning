@@ -1,5 +1,5 @@
 ---
-title: 量化：用較少的位元存模型
+title: "量化: 用較少的位元存模型"
 track: model
 stage: 部署
 type: tech
@@ -17,7 +17,7 @@ sources:
 > [!info] 時間與條件
 > 整理於 2026-12。下表是 Llama 3.1 8B 的 GGUF 格式：速度由 llama.cpp 文件在 Apple M2 Ultra 上測得，分數是論文中五項測驗的平均。兩個來源的測試環境不同，只能分開看趨勢。
 
-## 比較：位元數
+## 比較: 位元數
 
 | 格式 | 大小（GiB） | 產生速度（token/s） | 測驗平均（越高越好） | Perplexity（越低越好） |
 |---|---|---|---|---|
@@ -34,7 +34,7 @@ sources:
 
 輸出變快是因為 decode 受記憶體頻寬限制，檔案越小讀得越快，原理見 [[model/llm-inference|LLM 推論原理]]。
 
-## 比較：格式
+## 比較: 格式
 
 | 格式 | 怎麼產生 | 主要在哪裡用 |
 |---|---|---|
@@ -44,7 +44,7 @@ sources:
 | bitsandbytes | 載入時即時轉換，不必先轉檔 | 實驗、QLoRA 微調 |
 | MLX | 用 `mlx-lm` 轉檔 | Apple Silicon |
 
-KV cache 也能量化，和權重是分開的設定，見 [[model/local-llm-serving|地端 LLM 部署]]的效能調校參數。
+KV cache 也能量化，和權重是分開的設定，見 [[model/local-llm-serving|本地 LLM 部署]]的效能調校參數。
 
 ## 成本
 

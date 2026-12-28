@@ -1,5 +1,5 @@
 ---
-title: Lab（研究中）
+title: "Lab: 研究中"
 track: lab
 stage: 總覽
 type: concept
@@ -15,17 +15,17 @@ sources: []
 flowchart LR
   A["Agent"] -.-> L1["Skill 選用"]
   A -.-> L6["概念圖 skill"]
-  A -.-> L3["這個網站的重構過程"]
-  APP["App design"] -.-> L4["收據報價 RAG 構想"]
-  APP -.-> L5["AI 產品討論"]
+  A -.-> L3["Learning 網站重構"]
+  APP["App design"] -.-> L4["收據報價 RAG"]
+  APP -.-> L5["AI 產品比較"]
 ```
 
 | 頁面 | 在研究什麼 | 狀態 |
 |---|---|---|
-| [[lab/skill-selection\|Skill 選用]] | 抽象概念要用哪種圖呈現？skill 怎麼挑才客觀？ | 有初步方法 |
-| [[lab/concept-diagram-skill\|概念圖 skill]] | 怎麼讓 AI 把抽象機制畫成一張看得懂的圖？ | 有第一版，未盲測 |
-| [[lab/learning-refactor\|這個網站的重構過程]] | 多個 AI 怎麼分工？PR 怎麼拆？ | 持續補充 |
-| [[lab/receipt-rag\|收據報價 RAG 構想]] | 大量明細資料怎麼做成 RAG？ | 尚未實作 |
-| [[lab/ai-products\|AI 產品討論]] | 用過的 AI 產品比較 | 空白頁 |
+| [[lab/skill-selection\|Skill 選用: 抽象概念要用哪種方式呈現]] | 抽象概念要用哪種圖呈現？skill 怎麼挑才客觀？ | 有初步方法 |
+| [[lab/concept-diagram-skill\|概念圖 skill: 把抽象機制畫成一張圖]] | 怎麼讓 AI 把抽象機制畫成一張看得懂的圖？ | 有第一版，未盲測 |
+| [[lab/learning-refactor\|Learning 網站重構: 過程與學到的事]] | 多個 AI 怎麼分工？PR 怎麼拆？ | 持續補充 |
+| [[lab/receipt-rag\|收據報價 RAG: 先統計成摘要卡，再檢索]] | 大量明細資料怎麼做成 RAG？ | 尚未實作 |
+| [[lab/ai-products\|AI 產品比較]] | 用過的 AI 產品，哪些值得繼續用？ | 空白頁 |
 
 相關主線：[[agent/index|Agent]]、[[app_design/index|App design]]。
