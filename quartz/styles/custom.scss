@@ -175,3 +175,154 @@ article .mermaid svg {
 :root:not([saved-theme="dark"]) .callout[data-callout="question"] {
   --color: #8a5a00;
 }
+
+// ---- 筆記版型 ----
+// 用法與選擇方式見 docs/LAYOUTS.md：把清單包在 <div class="cards"> 這類外框裡。
+
+// 這些版型的項目不需要收合按鈕
+:is(.cards, .stats, .steps, .timeline) .list-collapse-indicator {
+  display: none;
+}
+
+.cards,
+.stats {
+  margin: 1.25rem 0;
+
+  > ul {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    > li {
+      margin: 0;
+      padding: 0.9rem 1rem;
+      border: 1px solid var(--lightgray);
+      border-radius: 10px;
+      line-height: 1.7;
+    }
+  }
+}
+
+// 卡片：第一行粗體是標題；第二層清單的粗體是小標
+.cards > ul {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+
+  > li > strong:first-of-type {
+    font-size: 1.05rem;
+  }
+  > li > ul {
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+
+    > li {
+      margin: 0;
+      padding: 0.45rem 0 0;
+      font-size: 0.95rem;
+      line-height: 1.65;
+
+      > strong:first-of-type {
+        margin-right: 0.35rem;
+        color: var(--secondary);
+        font-size: 0.88rem;
+      }
+    }
+  }
+}
+
+// 重點數字：開頭的粗體放大
+.stats > ul {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+
+  > li > strong:first-of-type {
+    display: block;
+    color: var(--secondary);
+    font-size: 1.9rem;
+    line-height: 1.3;
+  }
+}
+
+// 步驟：編號清單變成一條直線上的圓點
+.steps > ol,
+.timeline > ul {
+  margin: 1.25rem 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    position: relative;
+    margin: 0;
+    padding: 0 0 1.1rem 2.75rem;
+
+    // 直線
+    &:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 0.4rem;
+      bottom: -0.4rem;
+      left: 0.9rem;
+      border-left: 2px solid var(--lightgray);
+    }
+    &::before {
+      position: absolute;
+      z-index: 1;
+    }
+  }
+}
+.steps > ol {
+  counter-reset: step;
+
+  > li {
+    counter-increment: step;
+
+    &::before {
+      content: counter(step);
+      left: 0;
+      width: 1.85rem;
+      height: 1.85rem;
+      border-radius: 50%;
+      background: var(--secondary);
+      color: var(--light);
+      font-size: 0.95rem;
+      font-weight: $semiBoldWeight;
+      line-height: 1.85rem;
+      text-align: center;
+    }
+  }
+}
+
+// 時間軸：每項開頭的粗體是日期
+.timeline > ul > li {
+  padding-left: 1.75rem;
+
+  &:not(:last-child)::after {
+    left: 0.3rem;
+    top: 1rem;
+    bottom: -0.5rem;
+  }
+  &::before {
+    content: "";
+    top: 0.6rem;
+    left: 0;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: var(--secondary);
+  }
+  > strong:first-of-type {
+    margin-right: 0.4rem;
+    color: var(--secondary);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+// 嵌入的互動頁：高度由頁面自己回報
+iframe.page {
+  display: block;
+  width: 100%;
+  height: 36rem;
+  margin: 1.25rem 0 0.5rem;
+  border: 0;
+}

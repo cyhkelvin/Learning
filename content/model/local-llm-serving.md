@@ -49,11 +49,25 @@ sources:
 
 ### 設計取向
 
-| 原型 | 代表 | 能力放在哪 | 換來什麼 | 代價 |
-| --- | --- | --- | --- | --- |
-| 服務化包裝 | Ollama | registry＋背景 daemon＋自動排程，參數藏在 Modelfile 和環境變數 | 一行指令就能用，API 穩定，容易接程式 | 細部參數不好調；新模型和新功能要等它更新 |
-| 桌面工作站 | LM Studio | GUI 把載入參數做成表單，內建聊天、RAG、模型搜尋 | 試模型、比較回答最快，調參數看得到 | 閉源；伺服器化和自動化比較弱（雖然有 llmster） |
-| 引擎工具箱 | llama.cpp | 所有功能都是 CLI 參數，核心最先拿到新功能 | 控制最細，新模型最快支援，overhead 最低 | 要自己管模型檔、參數、程序；tool calling 要記得加 `--jinja` |
+<div class="cards">
+
+- **服務化包裝**
+  - **代表** Ollama
+  - **能力放在哪** registry＋背景 daemon＋自動排程，參數藏在 Modelfile 和環境變數
+  - **換來什麼** 一行指令就能用，API 穩定，容易接程式
+  - **代價** 細部參數不好調；新模型和新功能要等它更新
+- **桌面工作站**
+  - **代表** LM Studio
+  - **能力放在哪** GUI 把載入參數做成表單，內建聊天、RAG、模型搜尋
+  - **換來什麼** 試模型、比較回答最快，調參數看得到
+  - **代價** 閉源；伺服器化和自動化比較弱（雖然有 llmster）
+- **引擎工具箱**
+  - **代表** llama.cpp
+  - **能力放在哪** 所有功能都是 CLI 參數，核心最先拿到新功能
+  - **換來什麼** 控制最細，新模型最快支援，overhead 最低
+  - **代價** 要自己管模型檔、參數、程序；tool calling 要記得加 `--jinja`
+
+</div>
 
 ### Agent 與 tool calling
 
@@ -106,14 +120,28 @@ sources:
 
 ## 怎麼選
 
-| 場景 | 首選 | 原因 |
-| --- | --- | --- |
-| 第一次在筆電跑 LLM | LM Studio | 全程 GUI，看得到 VRAM 用量和速度 |
-| 寫程式串 agent、跑自動化測試 | Ollama | 背景服務常駐、API 穩定、範例最多 |
-| 剛發佈的新模型、新量化格式 | llama.cpp | 新架構最先在這裡支援 |
-| VRAM 很緊，要細調 | llama.cpp | offload、KV cache、batch 都能個別控制 |
-| 用手機遠端連到電腦上的模型 | LM Studio | LM Link＋Locally App |
-| 接 Claude Code、Codex 等 coding 工具 | Ollama | `ollama launch` 自動設定 |
+<div class="cards">
+
+- **第一次在筆電跑 LLM**
+  - **首選** LM Studio
+  - **原因** 全程 GUI，看得到 VRAM 用量和速度
+- **寫程式串 agent、跑自動化測試**
+  - **首選** Ollama
+  - **原因** 背景服務常駐、API 穩定、範例最多
+- **剛發佈的新模型、新量化格式**
+  - **首選** llama.cpp
+  - **原因** 新架構最先在這裡支援
+- **VRAM 很緊，要細調**
+  - **首選** llama.cpp
+  - **原因** offload、KV cache、batch 都能個別控制
+- **用手機遠端連到電腦上的模型**
+  - **首選** LM Studio
+  - **原因** LM Link＋Locally App
+- **接 Claude Code、Codex 等 coding 工具**
+  - **首選** Ollama
+  - **原因** `ollama launch` 自動設定
+
+</div>
 
 用問題反推：
 
