@@ -9,7 +9,7 @@ tags: [git, github]
 sources: []
 ---
 
-版本控管的日常指令，以及 reset、rebase、revert 的差別。
+版本控管的日常指令，以及 reset、rebase、revert 的差別。開發流程見 [[foundations/software-engineering|軟體工程基礎]]。
 
 ## 參考資料
  - [hackmd note](https://hackmd.io/v6gdO7sYR6GyDKN2_Ak5TA)
